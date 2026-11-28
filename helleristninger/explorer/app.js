@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  // Simplified Fennoscandian + Danish coastline polygons for offline fallback projection
+  // Simplified Global + Nordic coastline polygons for offline fallback projection
   const NORDIC_POLYS = [
     // Norway + Sweden main peninsula outline
     [
@@ -19,16 +19,25 @@
       [25.0, 60.1], [21.3, 60.5], [21.1, 62.8], [22.7, 64.0], [24.8, 65.1], [24.1, 65.8],
       [23.5, 67.6], [21.0, 68.8],
     ],
-    // Jutland + Denmark
-    [
-      [8.2, 55.1], [8.1, 56.9], [9.9, 57.7], [10.6, 57.1], [10.9, 56.3], [9.9, 55.4],
-      [9.4, 54.8], [8.5, 54.9], [8.2, 55.1],
-    ],
-    // Zealand & Bornholm
+    // Denmark + Bornholm + Gotland
+    [[8.2, 55.1], [8.1, 56.9], [9.9, 57.7], [10.6, 57.1], [10.9, 56.3], [9.9, 55.4], [9.4, 54.8], [8.5, 54.9], [8.2, 55.1]],
     [[11.1, 55.5], [12.3, 56.1], [12.6, 55.5], [11.9, 55.0], [11.1, 55.5]],
     [[14.7, 55.1], [15.1, 55.3], [15.1, 55.0], [14.7, 55.1]],
-    // Gotland
     [[18.1, 56.9], [19.1, 57.9], [18.8, 57.1], [18.1, 56.9]],
+    // UK + Ireland
+    [[-5.5, 50.1], [-3.0, 51.4], [-4.8, 55.0], [-5.8, 58.5], [-2.0, 57.6], [-1.0, 54.5], [1.7, 52.5], [1.3, 51.1], [-5.5, 50.1]],
+    [[-10.2, 51.8], [-9.5, 54.3], [-6.1, 55.2], [-6.2, 52.2], [-10.2, 51.8]],
+    // Western & Southern Europe + Eurasia schematic
+    [[-9.3, 38.7], [-9.2, 43.3], [-1.8, 43.4], [-4.5, 48.4], [2.0, 51.0], [8.5, 54.0], [19.0, 54.5], [28.0, 60.0], [45.0, 67.0], [70.0, 72.0], [110.0, 74.0], [140.0, 69.0], [170.0, 66.0], [140.0, 52.0], [129.0, 40.0], [126.0, 35.0], [121.0, 31.0], [108.0, 18.0], [103.0, 2.0], [98.0, 16.0], [88.0, 22.0], [77.0, 8.0], [68.0, 23.0], [56.0, 26.0], [48.0, 29.0], [43.0, 13.0], [34.5, 29.5], [36.0, 36.5], [27.0, 38.0], [23.5, 37.5], [16.0, 38.0], [12.5, 42.0], [7.5, 43.8], [3.2, 42.4], [-5.5, 36.0], [-9.3, 38.7]],
+    // Africa
+    [[-17.5, 14.7], [-5.5, 35.8], [10.5, 37.0], [32.5, 31.2], [43.3, 12.6], [51.3, 11.9], [40.5, -10.0], [28.0, -33.0], [18.4, -34.4], [14.5, -22.5], [9.4, 4.0], [-7.5, 4.5], [-17.5, 14.7]],
+    // North & Central America
+    [[-168.0, 65.5], [-156.0, 71.2], [-130.0, 70.0], [-82.0, 68.0], [-56.0, 52.0], [-67.0, 44.5], [-80.2, 25.8], [-90.0, 29.5], [-97.0, 22.0], [-87.0, 21.0], [-78.0, 9.0], [-84.0, 8.5], [-105.0, 20.0], [-117.0, 32.5], [-124.5, 48.0], [-150.0, 60.0], [-168.0, 65.5]],
+    // South America
+    [[-78.0, 9.0], [-62.0, 10.5], [-50.0, 1.0], [-35.0, -6.0], [-40.0, -21.0], [-53.0, -34.0], [-68.0, -54.5], [-74.5, -52.0], [-71.5, -33.0], [-70.5, -18.5], [-81.0, -5.0], [-78.0, 9.0]],
+    // Australia + NZ
+    [[114.0, -22.0], [130.0, -12.0], [142.0, -11.0], [153.5, -28.0], [147.0, -38.5], [136.0, -35.0], [115.0, -34.0], [114.0, -22.0]],
+    [[167.0, -46.0], [174.0, -35.0], [178.0, -38.0], [171.0, -43.5], [167.0, -46.0]],
   ];
 
   const state = {
@@ -170,12 +179,14 @@
   }
 
   function populateDropdowns() {
+    const countries = new Set();
     const regions = new Set();
     const families = new Set();
     const classes = new Set();
     const archives = new Set();
 
     for (const s of state.data.sites) {
+      if (s.c) countries.add(s.c);
       if (s.cr) regions.add(s.cr);
       for (const a of (s.ar || "").split(",")) {
         const t = a.trim();
@@ -183,6 +194,7 @@
       }
     }
     for (const f of state.data.figures) {
+      if (f.c) countries.add(f.c);
       if (f.cr) regions.add(f.cr);
       if (f.mf) families.add(f.mf);
       if (f.mc) classes.add(f.mc);
@@ -197,6 +209,17 @@
         sel.appendChild(opt);
       }
     };
+    const nordicOrder = ["NO", "SE", "DK", "FI", "RU"];
+    const sortedCountries = [
+      ...nordicOrder.filter((c) => countries.has(c)),
+      ...Array.from(countries).filter((c) => !nordicOrder.includes(c)).sort(),
+    ];
+    for (const c of sortedCountries) {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      els.countrySelect.appendChild(opt);
+    }
     fill(els.regionSelect, regions);
     fill(els.familySelect, families);
     fill(els.classSelect, classes);
@@ -330,20 +353,20 @@
     ctx.fillStyle = "#dce8ef";
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle graticule
-    ctx.strokeStyle = "rgba(15, 76, 92, 0.12)";
+    // Subtle global graticule
+    ctx.strokeStyle = "rgba(15, 76, 92, 0.10)";
     ctx.lineWidth = 1;
-    for (let lon = 0; lon <= 35; lon += 5) {
-      const [x0, y0] = projectLonLat(lon, 72, w, h);
-      const [x1, y1] = projectLonLat(lon, 54, w, h);
+    for (let lon = -165; lon <= 180; lon += 15) {
+      const [x0, y0] = projectLonLat(lon, 78, w, h);
+      const [x1, y1] = projectLonLat(lon, -60, w, h);
       ctx.beginPath();
       ctx.moveTo(x0, y0);
       ctx.lineTo(x1, y1);
       ctx.stroke();
     }
-    for (let lat = 55; lat <= 70; lat += 5) {
-      const [x0, y0] = projectLonLat(2, lat, w, h);
-      const [x1, y1] = projectLonLat(34, lat, w, h);
+    for (let lat = -50; lat <= 75; lat += 15) {
+      const [x0, y0] = projectLonLat(-179, lat, w, h);
+      const [x1, y1] = projectLonLat(179, lat, w, h);
       ctx.beginPath();
       ctx.moveTo(x0, y0);
       ctx.lineTo(x1, y1);

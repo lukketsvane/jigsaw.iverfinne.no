@@ -249,24 +249,26 @@ def plot_corpus_overview(summary: Dict[str, Any], out_png: Path, release_tag: st
         leg_x += 195 if p == "bronze_age_agrarian" else (165 if p == "stone_age_hunter" else 90)
 
     max_reg = max([sum(reg_data[r].values()) for r in regions] + [1])
-    bar_x0 = lx + 175
-    bar_max_w = lw - 245
-    row_h = min(52, (lh - 110) // max(1, len(regions)))
+    bar_x0 = lx + 185
+    bar_max_w = lw - 255
+    row_h = min(52, max(20, (lh - 110) // max(1, len(regions))))
+    lbl_sz = 10 if len(regions) > 10 else 12
+    bar_h = max(12, min(22, row_h - 8))
 
     for idx, reg in enumerate(regions):
         ry = ly + 92 + idx * row_h
         tot = sum(reg_data[reg].values())
-        cv.text(bar_x0 - 12, ry + 21, reg, size=12, bold=True, anchor="end")
-        cv.rect(bar_x0, ry + 6, bar_max_w, 22, fill=PALETTE["grid"], rx=3)
+        cv.text(bar_x0 - 10, ry + bar_h * 0.72 + 4, reg, size=lbl_sz, bold=True, anchor="end")
+        cv.rect(bar_x0, ry + 4, bar_max_w, bar_h, fill=PALETTE["grid"], rx=3)
         cur_x = float(bar_x0)
         for p in periods:
             val = reg_data[reg].get(p, 0)
             if val <= 0:
                 continue
             seg_w = (val / max_reg) * bar_max_w
-            cv.rect(cur_x, ry + 6, seg_w, 22, fill=period_colors[p])
+            cv.rect(cur_x, ry + 4, seg_w, bar_h, fill=period_colors[p])
             cur_x += seg_w
-        cv.text(cur_x + 8, ry + 21, str(tot), size=11, bold=True)
+        cv.text(cur_x + 8, ry + bar_h * 0.72 + 4, str(tot), size=10 if len(regions) > 10 else 11, bold=True)
 
     # Panel B
     rx, ry0, rw, rh1 = 720, 102, 512, 235
@@ -628,23 +630,36 @@ def plot_chronology_geospatial(
     cv.text(rx + 230, ry0 + 60, "Mixed", size=10)
 
     gx, gy, gw, gh = rx + 58, ry0 + 82, rw - 82, rh - 135
-    lon_min, lon_max = 3.0, 35.0
-    lat_min, lat_max = 54.0, 72.0
+    is_global = any(lat < 53.0 or lon < 2.0 or lon > 36.0 for lat, lon, _ in geo_points)
+    if is_global:
+        lon_min, lon_max = -170.0, 180.0
+        lat_min, lat_max = -55.0, 75.0
+        lat_ticks = (-40, -20, 0, 20, 40, 60)
+        lon_ticks = (-120, -60, 0, 60, 120)
+        quant = 1.5
+    else:
+        lon_min, lon_max = 3.0, 35.0
+        lat_min, lat_max = 54.0, 72.0
+        lat_ticks = (55, 60, 65, 70)
+        lon_ticks = (5, 10, 15, 20, 25, 30)
+        quant = 25.0
 
-    for lat_t in (55, 60, 65, 70):
+    for lat_t in lat_ticks:
         yv = gy + gh - ((lat_t - lat_min) / (lat_max - lat_min)) * gh
         cv.line(gx, yv, gx + gw, yv, stroke=PALETTE["grid"])
-        cv.text(gx - 8, yv + 4, f"{lat_t}°N", size=10, fill=PALETTE["muted"], anchor="end")
-    for lon_t in (5, 10, 15, 20, 25, 30):
+        lbl = f"{abs(lat_t)}°{'N' if lat_t >= 0 else 'S'}" if lat_t != 0 else "0°"
+        cv.text(gx - 8, yv + 4, lbl, size=10, fill=PALETTE["muted"], anchor="end")
+    for lon_t in lon_ticks:
         xv = gx + ((lon_t - lon_min) / (lon_max - lon_min)) * gw
         cv.line(xv, gy, xv, gy + gh, stroke=PALETTE["grid"])
-        cv.text(xv, gy + gh + 16, f"{lon_t}°E", size=10, fill=PALETTE["muted"], anchor="middle")
+        lbl = f"{abs(lon_t)}°{'E' if lon_t >= 0 else 'W'}" if lon_t != 0 else "0°"
+        cv.text(xv, gy + gh + 16, lbl, size=10, fill=PALETTE["muted"], anchor="middle")
 
-    # Deduplicate overlapping coordinates at ~0.04 deg resolution for crisp plotting
+    # Deduplicate overlapping coordinates for crisp plotting
     seen_pts: Dict[Tuple[int, int, str], Tuple[float, float, str]] = {}
     for lat, lon, per in geo_points:
         if lat_min <= lat <= lat_max and lon_min <= lon <= lon_max:
-            key = (int(round(lat * 25)), int(round(lon * 25)), per)
+            key = (int(round(lat * quant)), int(round(lon * quant)), per)
             seen_pts[key] = (lat, lon, per)
     for lat, lon, per in seen_pts.values():
         px = gx + ((lon - lon_min) / (lon_max - lon_min)) * gw

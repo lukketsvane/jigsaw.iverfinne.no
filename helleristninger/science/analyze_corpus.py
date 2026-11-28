@@ -81,6 +81,17 @@ CORE_REGION_MAP = {
     "vingen": "Vingen",
     "trondelag": "Trøndelag",
     "other": "Other Nordic",
+    "karelia_white_sea": "Karelia / White Sea",
+    "alpine_europe": "Alpine Europe",
+    "atlantic_europe": "Atlantic Europe",
+    "iberian_peninsula": "Iberian Peninsula",
+    "caucasus_central_asia": "Caucasus / Central Asia",
+    "siberia_altai": "Siberia / Altai",
+    "north_america": "North America",
+    "south_america": "South America",
+    "africa_sahara": "Africa / Sahara",
+    "middle_east": "Middle East",
+    "asia_oceania": "Asia / Oceania",
 }
 
 

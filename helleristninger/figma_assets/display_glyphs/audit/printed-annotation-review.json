@@ -1,0 +1,38 @@
+[
+  {
+    "figure_id": "hr_1c016087f079_001",
+    "index": 284,
+    "source": "sources/shfa_bw_wave3/raw/shfa_128704_1c016087.jpg",
+    "reason": "Visually confirmed printed archival annotation rather than a carving; retained as flagged for non-destructive review."
+  },
+  {
+    "figure_id": "hr_55d64284d2a0_002",
+    "index": 403,
+    "source": "sources/unimus_expansion/raw/unimus_khm_14320481_55d64284.jpg",
+    "reason": "Visually confirmed printed archival annotation rather than a carving; retained as flagged for non-destructive review."
+  },
+  {
+    "figure_id": "hr_68736c1a8a20_000",
+    "index": 449,
+    "source": "sources/norway_archives/raw/unimus_khm_15999424_68736c1a.jpg",
+    "reason": "Visually confirmed printed archival annotation rather than a carving; retained as flagged for non-destructive review."
+  },
+  {
+    "figure_id": "hr_8a5e8eec1458_015",
+    "index": 529,
+    "source": "sources/nordic_archives/raw/shfa_110118.jpg",
+    "reason": "Visually confirmed printed archival annotation rather than a carving; retained as flagged for non-destructive review."
+  },
+  {
+    "figure_id": "hr_bf98923ae9ef_004",
+    "index": 656,
+    "source": "sources/nordic_archives/raw/shfa_110125.jpg",
+    "reason": "Visually confirmed printed archival annotation rather than a carving; retained as flagged for non-destructive review."
+  },
+  {
+    "figure_id": "hr_d76c7b10cc6c_011",
+    "index": 715,
+    "source": "sources/shfa_full/raw/shfa_114777_d76c7b10.jpg",
+    "reason": "Visually confirmed printed archival annotation rather than a carving; retained as flagged for non-destructive review."
+  }
+]

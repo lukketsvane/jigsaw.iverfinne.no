@@ -529,12 +529,14 @@ def classify_motif_scientific(
 
 
 def classify_core_region(record: Dict[str, Any]) -> str:
-    """Assign canonical core-region bucket: alta, ostfold, bohuslan_tanum, namforsen, vingen, trondelag, or other."""
+    """Assign canonical core-region bucket across the 7 Nordic buckets and 11 global macro-regions."""
     blob = " ".join(
         str(record.get(k) or "")
         for k in ("core_region", "region", "site", "title", "description", "source_id")
     ).lower()
+    country = str(record.get("country") or "").strip().upper()
 
+    # Preserve existing 7 Nordic classifications first (never shift existing Nordic records).
     if any(t in blob for t in ("alta", "hjemmeluft", "kåfjord", "kafjord", "amtmannsnes", "bergbukten", "ole pedersen", "jiepmaluokta", "storsteinen", "apanes", "transfarelv", "bossekop")):
         return "alta"
     if any(t in blob for t in ("østfold", "ostfold", "begby", "solberg", "kalnes", "skjeberg", "fredrikstad", "sarpsborg", "halden", "bjørnstad", "hornes", "hafslund", "gunnarstorp", "borge")):
@@ -547,6 +549,61 @@ def classify_core_region(record: Dict[str, Any]) -> str:
         return "vingen"
     if any(t in blob for t in ("trøndelag", "trondelag", "bardal", "bøla", "bola", "steinmohaugen", "hegra", "leirfall", "stykket", "evenhus", "holtås", "stjørdal", "steinkjer", "levanger", "verdal")):
         return "trondelag"
+
+    # Global macro-regions: explicit site/region keywords first (supports mixed archives like SHFA).
+    if any(t in blob for t in ("karelia_white_sea", "onega", "besov nos", "zalavruga", "kanozero", "white sea", "belomorsk", "karelia", "karjala", "peri nos")) or re.search(r"\bvyg\b", blob):
+        return "karelia_white_sea"
+    if any(t in blob for t in ("alpine_europe", "valcamonica", "val camonica", "capo di ponte", "naquane", "foppe di nadro", "cemmo", "luine", "seradina", "bedolina", "paspardo", "mont bego", "mont bégo", "monte bego", "valle delle meraviglie", "vallée des merveilles", "vallee des merveilles", "fontanalba", "totes gebirge", "carschenna")):
+        return "alpine_europe"
+    if any(t in blob for t in ("atlantic_europe", "ilkley moor", "rombalds moor", "kilmartin", "achnabreck", "cairnbaan", "knowth", "newgrange", "dowth", "brú na bóinne", "bru na boinne", "loughcrew", "northumberland", "fowberry", "routing linn", "ballochmyle", "cup and ring", "cup-and-ring")):
+        return "atlantic_europe"
+    if any(t in blob for t in ("iberian_peninsula", "foz côa", "foz coa", "fôz côa", "vale do côa", "vale do coa", "siega verde", "campo lameiro", "mogor", "tourón", "touron", "monte tetón", "monte teton", "altamira", "el castillo", "tito bustillo", "la pasiega", "cueva de la pileta", "galicia", "cantabria", "asturias", "iberia", "iberian")):
+        return "iberian_peninsula"
+    if any(t in blob for t in ("caucasus_central_asia", "gobustan", "qobustan", "gemigaya", "tamgaly", "tanbaly", "sarmishsay", "saimaluu-tash", "saimaluu tash", "saymaly-tash", "cholpon-ata", "ughtasar", "syunik", "azerbaijan", "kazakhstan", "kyrgyzstan", "uzbekistan", "armenia", "georgia")):
+        return "caucasus_central_asia"
+    if any(t in blob for t in ("siberia_altai", "kalbak-tash", "kalbak tash", "tomskaya pisanitsa", "boyary", "bojarskaya", "shishkino", "sikachi-alyan", "sikachi alyan", "pegtymel", "minusinsk", "khakassia", "altai", "tuva", "yakutia", "chukotka", "siberia", "siberian", "tsagaan salaa", "baga oigor", "mongolia")):
+        return "siberia_altai"
+    # Match Oceania / Rapa Nui before Chile ('CL') country fallback.
+    if any(t in blob for t in ("asia_oceania", "rapa nui", "easter island", "orongo", "motu nui", "bangudae", "cheonjeon", "daegok", "ulsan", "bhimbetka", "edakkal", "kupgal", "murujuga", "burrup", "dampier", "kakadu", "arnhem land", "kimberley", "pilbara", "quinkan", "yinshan", "helanshan", "huashan", "zuojiang", "cangyuan", "fugoppe")):
+        return "asia_oceania"
+    if any(t in blob for t in ("north_america", "newspaper rock", "chaco", "fremont", "barrier canyon", "sego canyon", "petroglyph national monument", "three rivers", "coso range", "little petroglyph", "blythe intaglios", "chumash", "peterborough petroglyphs", "writing-on-stone", "aisinai'pi", "áisínai'pi", "kejimkujik", "jeffers", "pipestone", "mallery", "pu'u loa", "puu loa", "puako", "waikoloa", "caguana", "tibes", "hawaii", "utah", "arizona", "new mexico", "california", "nevada", "colorado", "baja california")):
+        return "north_america"
+    if any(t in blob for t in ("south_america", "toro muerto", "majes", "serra da capivara", "pedra furada", "atacama", "chug-chug", "chug chug", "cerros pintados", "pintados", "cueva de las manos", "quebrada de humahuaca", "chiribiquete", "guaviare", "pedra do ingá", "pedra do inga", "valle del encanto", "el médano", "el medano", "miculla", "peru", "chile", "brazil", "argentina", "colombia", "bolivia")):
+        return "south_america"
+    if any(t in blob for t in ("africa_sahara", "tassili", "tadrart", "acacus", "messak", "fezzan", "tibesti", "ennedi", "djado", "dabous", "twyfelfontein", "brandberg", "apollo 11", "drakensberg", "ukhalamba", "matobo", "tsodilo", "kondoa", "nyero", "oukaimeden", "yagour", "wadi mathendous", "sahara", "saharan", "namibia", "libya", "algeria", "niger", "chad", "morocco", "south africa", "botswana", "zimbabwe", "tanzania")):
+        return "africa_sahara"
+    if any(t in blob for t in ("middle_east", "jubbah", "shuwaymis", "bir hima", "hima cultural", "najran", "kilwa", "wadi rum", "negev", "har karkom", "timna", "dhofar", "al-ula", "alula", "tayma", "sinai", "arabia", "saudi", "jordan", "oman", "yemen")):
+        return "middle_east"
+
+    # Non-core Nordic countries remain "other" (e.g., Bornholm, Skåne, Finland).
+    if country in ("NO", "SE", "DK", "FI", "IS", "FO"):
+        return "other"
+
+    # Country fallback for remaining unambiguous ISO-3166 alpha-2 codes.
+    _COUNTRY_TO_MACRO = {
+        "IT": "alpine_europe", "FR": "alpine_europe", "CH": "alpine_europe", "AT": "alpine_europe",
+        "GB": "atlantic_europe", "IE": "atlantic_europe",
+        "ES": "iberian_peninsula", "PT": "iberian_peninsula",
+        "AZ": "caucasus_central_asia", "AM": "caucasus_central_asia", "GE": "caucasus_central_asia",
+        "KZ": "caucasus_central_asia", "KG": "caucasus_central_asia", "UZ": "caucasus_central_asia",
+        "TJ": "caucasus_central_asia", "TM": "caucasus_central_asia",
+        "MN": "siberia_altai",
+        "US": "north_america", "CA": "north_america", "MX": "north_america", "PR": "north_america",
+        "PE": "south_america", "CL": "south_america", "BR": "south_america", "AR": "south_america",
+        "CO": "south_america", "BO": "south_america", "EC": "south_america", "UY": "south_america",
+        "DZ": "africa_sahara", "LY": "africa_sahara", "MA": "africa_sahara", "TN": "africa_sahara",
+        "NE": "africa_sahara", "TD": "africa_sahara", "ML": "africa_sahara", "MR": "africa_sahara",
+        "NA": "africa_sahara", "ZA": "africa_sahara", "BW": "africa_sahara", "ZW": "africa_sahara",
+        "TZ": "africa_sahara", "EG": "africa_sahara", "SD": "africa_sahara", "ET": "africa_sahara",
+        "KE": "africa_sahara", "UG": "africa_sahara",
+        "SA": "middle_east", "JO": "middle_east", "IL": "middle_east", "PS": "middle_east",
+        "OM": "middle_east", "YE": "middle_east", "AE": "middle_east", "QA": "middle_east",
+        "KR": "asia_oceania", "JP": "asia_oceania", "CN": "asia_oceania", "IN": "asia_oceania",
+        "PK": "asia_oceania", "AU": "asia_oceania", "NZ": "asia_oceania", "ID": "asia_oceania",
+    }
+    if country in _COUNTRY_TO_MACRO:
+        return _COUNTRY_TO_MACRO[country]
+
     return "other"
 
 

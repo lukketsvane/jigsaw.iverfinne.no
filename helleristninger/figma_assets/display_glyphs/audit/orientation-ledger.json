@@ -1,0 +1,692 @@
+[
+  {
+    "figure_id": "helleristning_00064",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "28:9978",
+    "figma_vector_id": "28:9979"
+  },
+  {
+    "figure_id": "helleristning_00208",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "28:10106",
+    "figma_vector_id": "28:10107"
+  },
+  {
+    "figure_id": "helleristning_00211",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "28:10108",
+    "figma_vector_id": "28:10109"
+  },
+  {
+    "figure_id": "helleristning_00252",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "28:10170",
+    "figma_vector_id": "28:10171"
+  },
+  {
+    "figure_id": "helleristning_00289",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "28:10218",
+    "figma_vector_id": "28:10219"
+  },
+  {
+    "figure_id": "helleristning_00313",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "28:10258",
+    "figma_vector_id": "28:10259"
+  },
+  {
+    "figure_id": "helleristning_00329",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "28:10280",
+    "figma_vector_id": "28:10281"
+  },
+  {
+    "figure_id": "helleristning_00372",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "28:10352",
+    "figma_vector_id": "28:10353"
+  },
+  {
+    "figure_id": "hr_5b9e4242df47_005",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "163:382",
+    "figma_vector_id": "163:383"
+  },
+  {
+    "figure_id": "hr_a54634307f05_010",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "163:452",
+    "figma_vector_id": "163:453"
+  },
+  {
+    "figure_id": "hr_beeef6a18abe_005",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "163:380",
+    "figma_vector_id": "163:381"
+  },
+  {
+    "figure_id": "hr_bf6bc9b776a6_014",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "163:682",
+    "figma_vector_id": "163:683"
+  },
+  {
+    "figure_id": "hr_d5a031be087d_001",
+    "clockwise_rotation_degrees": 65,
+    "figma_component_id": "163:2920",
+    "figma_vector_id": "163:2921"
+  },
+  {
+    "figure_id": "hr_04c98a6f32b5_004",
+    "clockwise_rotation_degrees": -70,
+    "figma_component_id": "144:39",
+    "figma_vector_id": "144:38"
+  },
+  {
+    "figure_id": "hr_06cebcc3c787_012",
+    "clockwise_rotation_degrees": -65,
+    "figma_component_id": "142:15",
+    "figma_vector_id": "142:14"
+  },
+  {
+    "figure_id": "hr_06eff8809a6f_004",
+    "clockwise_rotation_degrees": 45,
+    "figma_component_id": "147:11",
+    "figma_vector_id": "147:10"
+  },
+  {
+    "figure_id": "hr_0c4468b24ddf_004",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "163:1792",
+    "figma_vector_id": "163:1793"
+  },
+  {
+    "figure_id": "hr_0fff40f04a6f_003",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "141:51",
+    "figma_vector_id": "141:50"
+  },
+  {
+    "figure_id": "hr_2874c274bad5_001",
+    "clockwise_rotation_degrees": -110,
+    "figma_component_id": "163:1784",
+    "figma_vector_id": "163:1785"
+  },
+  {
+    "figure_id": "hr_5da67b2637fa_006",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "139:27",
+    "figma_vector_id": "139:26"
+  },
+  {
+    "figure_id": "hr_5fc135b98bfc_001",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "163:1876",
+    "figma_vector_id": "163:1877"
+  },
+  {
+    "figure_id": "hr_64a6c4e7f671_004",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "145:9",
+    "figma_vector_id": "145:8"
+  },
+  {
+    "figure_id": "hr_6db2290e6d10_003",
+    "clockwise_rotation_degrees": -115,
+    "figma_component_id": "142:21",
+    "figma_vector_id": "142:20"
+  },
+  {
+    "figure_id": "hr_6db2290e6d10_007",
+    "clockwise_rotation_degrees": -60,
+    "figma_component_id": "140:21",
+    "figma_vector_id": "140:20"
+  },
+  {
+    "figure_id": "hr_7108c5b5d677_006",
+    "clockwise_rotation_degrees": -120,
+    "figma_component_id": "143:5",
+    "figma_vector_id": "143:4"
+  },
+  {
+    "figure_id": "hr_7d87597b9fe6_004",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "143:7",
+    "figma_vector_id": "143:6"
+  },
+  {
+    "figure_id": "hr_8ad51af48f07_005",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "140:27",
+    "figma_vector_id": "140:26"
+  },
+  {
+    "figure_id": "hr_8e9665770efa_003",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "139:37",
+    "figma_vector_id": "139:36"
+  },
+  {
+    "figure_id": "hr_92ef67da98c4_002",
+    "clockwise_rotation_degrees": -60,
+    "figma_component_id": "163:1916",
+    "figma_vector_id": "163:1917"
+  },
+  {
+    "figure_id": "hr_93d86ba2ae99_008",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "142:35",
+    "figma_vector_id": "142:34"
+  },
+  {
+    "figure_id": "hr_93d86ba2ae99_012",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "144:41",
+    "figma_vector_id": "144:40"
+  },
+  {
+    "figure_id": "hr_9dda640ff6d1_007",
+    "clockwise_rotation_degrees": 60,
+    "figma_component_id": "143:15",
+    "figma_vector_id": "143:14"
+  },
+  {
+    "figure_id": "hr_b171b8bf5672_000",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "140:7",
+    "figma_vector_id": "140:6"
+  },
+  {
+    "figure_id": "hr_bb970bcfb5df_010",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "163:1778",
+    "figma_vector_id": "163:1779"
+  },
+  {
+    "figure_id": "hr_c50a8099c3de_007",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "139:35",
+    "figma_vector_id": "139:34"
+  },
+  {
+    "figure_id": "hr_e744bd945496_010",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "143:23",
+    "figma_vector_id": "143:22"
+  },
+  {
+    "figure_id": "hr_ea8c0fef4b95_003",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "142:33",
+    "figma_vector_id": "142:32"
+  },
+  {
+    "figure_id": "hr_eec101ac2105_005",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "163:1832",
+    "figma_vector_id": "163:1833"
+  },
+  {
+    "figure_id": "helleristning_00389",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "28:10717",
+    "figma_vector_id": "28:10718"
+  },
+  {
+    "figure_id": "helleristning_00568",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "28:11001",
+    "figma_vector_id": "28:11002"
+  },
+  {
+    "figure_id": "helleristning_00589",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "28:11039",
+    "figma_vector_id": "28:11040"
+  },
+  {
+    "figure_id": "helleristning_00669",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "28:11185",
+    "figma_vector_id": "28:11186"
+  },
+  {
+    "figure_id": "helleristning_00794",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "28:11397",
+    "figma_vector_id": "28:11398"
+  },
+  {
+    "figure_id": "helleristning_00930",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "28:11615",
+    "figma_vector_id": "28:11616"
+  },
+  {
+    "figure_id": "helleristning_01075",
+    "clockwise_rotation_degrees": -45,
+    "figma_component_id": "28:11865",
+    "figma_vector_id": "28:11866"
+  },
+  {
+    "figure_id": "helleristning_01155",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "28:11939",
+    "figma_vector_id": "28:11940"
+  },
+  {
+    "figure_id": "helleristning_01267",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "28:12095",
+    "figma_vector_id": "28:12096"
+  },
+  {
+    "figure_id": "helleristning_01461",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "28:12377",
+    "figma_vector_id": "28:12378"
+  },
+  {
+    "figure_id": "hr_02b549dd9484_009",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "163:1276",
+    "figma_vector_id": "163:1277"
+  },
+  {
+    "figure_id": "hr_0d1eb79def0c_012",
+    "clockwise_rotation_degrees": 120,
+    "figma_component_id": "164:3274",
+    "figma_vector_id": "164:3275"
+  },
+  {
+    "figure_id": "hr_15eaab81ae52_013",
+    "clockwise_rotation_degrees": -50,
+    "figma_component_id": "163:1508",
+    "figma_vector_id": "163:1509"
+  },
+  {
+    "figure_id": "hr_1e6f52b89144_001",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "163:3128",
+    "figma_vector_id": "163:3129"
+  },
+  {
+    "figure_id": "hr_2af3286f0c12_005",
+    "clockwise_rotation_degrees": -40,
+    "figma_component_id": "164:3306",
+    "figma_vector_id": "164:3307"
+  },
+  {
+    "figure_id": "hr_308d216d94c2_005",
+    "clockwise_rotation_degrees": -45,
+    "figma_component_id": "163:1074",
+    "figma_vector_id": "163:1075"
+  },
+  {
+    "figure_id": "hr_4afdaa6cdfcd_003",
+    "clockwise_rotation_degrees": -55,
+    "figma_component_id": "163:1726",
+    "figma_vector_id": "163:1727"
+  },
+  {
+    "figure_id": "hr_4afdaa6cdfcd_005",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "164:3304",
+    "figma_vector_id": "164:3305"
+  },
+  {
+    "figure_id": "hr_50d9c135bdd8_005",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "163:1176",
+    "figma_vector_id": "163:1177"
+  },
+  {
+    "figure_id": "hr_528c38ce3c74_006",
+    "clockwise_rotation_degrees": -115,
+    "figma_component_id": "164:3680",
+    "figma_vector_id": "164:3681"
+  },
+  {
+    "figure_id": "hr_53610a2747ea_001",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "163:1130",
+    "figma_vector_id": "163:1131"
+  },
+  {
+    "figure_id": "hr_5451c77efb82_000",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "163:1058",
+    "figma_vector_id": "163:1059"
+  },
+  {
+    "figure_id": "hr_5f49ff715a31_006",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "164:3618",
+    "figma_vector_id": "164:3619"
+  },
+  {
+    "figure_id": "hr_63ff5c3a8754_005",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "164:3452",
+    "figma_vector_id": "164:3453"
+  },
+  {
+    "figure_id": "hr_684d768974ce_001",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "163:3182",
+    "figma_vector_id": "163:3183"
+  },
+  {
+    "figure_id": "hr_761a0dfa18a1_001",
+    "clockwise_rotation_degrees": 45,
+    "figma_component_id": "163:1280",
+    "figma_vector_id": "163:1281"
+  },
+  {
+    "figure_id": "hr_7db904578b2d_002",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "163:1618",
+    "figma_vector_id": "163:1619"
+  },
+  {
+    "figure_id": "hr_8ad51af48f07_006",
+    "clockwise_rotation_degrees": -45,
+    "figma_component_id": "164:3646",
+    "figma_vector_id": "164:3647"
+  },
+  {
+    "figure_id": "hr_9a86b52912cf_002",
+    "clockwise_rotation_degrees": -45,
+    "figma_component_id": "163:1682",
+    "figma_vector_id": "163:1683"
+  },
+  {
+    "figure_id": "hr_9dda640ff6d1_016",
+    "clockwise_rotation_degrees": 45,
+    "figma_component_id": "164:3384",
+    "figma_vector_id": "164:3385"
+  },
+  {
+    "figure_id": "hr_9dda640ff6d1_018",
+    "clockwise_rotation_degrees": 45,
+    "figma_component_id": "163:1468",
+    "figma_vector_id": "163:1469"
+  },
+  {
+    "figure_id": "hr_9dda640ff6d1_020",
+    "clockwise_rotation_degrees": 30,
+    "figma_component_id": "164:3530",
+    "figma_vector_id": "164:3531"
+  },
+  {
+    "figure_id": "hr_9e34086c8804_005",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "163:1660",
+    "figma_vector_id": "163:1661"
+  },
+  {
+    "figure_id": "hr_ae24aa990ad0_006",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "164:3736",
+    "figma_vector_id": "164:3737"
+  },
+  {
+    "figure_id": "hr_afc5dc841f6b_001",
+    "clockwise_rotation_degrees": 115,
+    "figma_component_id": "163:3198",
+    "figma_vector_id": "163:3199"
+  },
+  {
+    "figure_id": "hr_bbfb3fa8c7a1_008",
+    "clockwise_rotation_degrees": 40,
+    "figma_component_id": "164:3892",
+    "figma_vector_id": "164:3893"
+  },
+  {
+    "figure_id": "hr_c169211e3a2a_014",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "164:3938",
+    "figma_vector_id": "164:3939"
+  },
+  {
+    "figure_id": "hr_c85929c00830_005",
+    "clockwise_rotation_degrees": -65,
+    "figma_component_id": "163:888",
+    "figma_vector_id": "163:889"
+  },
+  {
+    "figure_id": "hr_dc4c31ba58cf_002",
+    "clockwise_rotation_degrees": 45,
+    "figma_component_id": "163:1070",
+    "figma_vector_id": "163:1071"
+  },
+  {
+    "figure_id": "hr_f2d0bfc0dc45_001",
+    "clockwise_rotation_degrees": 110,
+    "figma_component_id": "163:1016",
+    "figma_vector_id": "163:1017"
+  },
+  {
+    "figure_id": "hr_f2d0bfc0dc45_003",
+    "clockwise_rotation_degrees": 45,
+    "figma_component_id": "163:918",
+    "figma_vector_id": "163:919"
+  },
+  {
+    "figure_id": "hr_f2d0bfc0dc45_004",
+    "clockwise_rotation_degrees": 80,
+    "figma_component_id": "163:838",
+    "figma_vector_id": "163:839"
+  },
+  {
+    "figure_id": "hr_fc2cc08f9136_002",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "164:3526",
+    "figma_vector_id": "164:3527"
+  },
+  {
+    "figure_id": "helleristning_01578",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "28:9817",
+    "figma_vector_id": "28:9818"
+  },
+  {
+    "figure_id": "helleristning_01638",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "28:9917",
+    "figma_vector_id": "28:9918"
+  },
+  {
+    "figure_id": "hr_0197876df4e4_003",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "162:8",
+    "figma_vector_id": "162:9"
+  },
+  {
+    "figure_id": "hr_0360fa02b53d_000",
+    "clockwise_rotation_degrees": -60,
+    "figma_component_id": "163:2304",
+    "figma_vector_id": "163:2305"
+  },
+  {
+    "figure_id": "hr_0360fa02b53d_001",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "163:2468",
+    "figma_vector_id": "163:2469"
+  },
+  {
+    "figure_id": "hr_1461d4ad5232_004",
+    "clockwise_rotation_degrees": -45,
+    "figma_component_id": "163:2394",
+    "figma_vector_id": "163:2395"
+  },
+  {
+    "figure_id": "hr_154687ce3637_000",
+    "clockwise_rotation_degrees": -50,
+    "figma_component_id": "163:2086",
+    "figma_vector_id": "163:2087"
+  },
+  {
+    "figure_id": "hr_1bd4ed1e95c6_001",
+    "clockwise_rotation_degrees": 120,
+    "figma_component_id": "163:2450",
+    "figma_vector_id": "163:2451"
+  },
+  {
+    "figure_id": "hr_1cda7aa03f9b_009",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "163:2550",
+    "figma_vector_id": "163:2551"
+  },
+  {
+    "figure_id": "hr_216afe35cbaf_001",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "163:2236",
+    "figma_vector_id": "163:2237"
+  },
+  {
+    "figure_id": "hr_21d0f02b350f_003",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "163:2724",
+    "figma_vector_id": "163:2725"
+  },
+  {
+    "figure_id": "hr_23ec849d4a97_000",
+    "clockwise_rotation_degrees": 70,
+    "figma_component_id": "163:2280",
+    "figma_vector_id": "163:2281"
+  },
+  {
+    "figure_id": "hr_2ed53a647fe4_006",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "160:27",
+    "figma_vector_id": "160:26"
+  },
+  {
+    "figure_id": "hr_30f8be2c000e_005",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "160:9",
+    "figma_vector_id": "160:8"
+  },
+  {
+    "figure_id": "hr_547ee4bf0ed4_003",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "163:108",
+    "figma_vector_id": "163:109"
+  },
+  {
+    "figure_id": "hr_57ff4b1a4066_001",
+    "clockwise_rotation_degrees": 45,
+    "figma_component_id": "163:2334",
+    "figma_vector_id": "163:2335"
+  },
+  {
+    "figure_id": "hr_58762c0cdcd9_003",
+    "clockwise_rotation_degrees": -60,
+    "figma_component_id": "163:2638",
+    "figma_vector_id": "163:2639"
+  },
+  {
+    "figure_id": "hr_66653548cdfb_006",
+    "clockwise_rotation_degrees": 45,
+    "figma_component_id": "163:2410",
+    "figma_vector_id": "163:2411"
+  },
+  {
+    "figure_id": "hr_6dfd5149f4cb_000",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "163:2496",
+    "figma_vector_id": "163:2497"
+  },
+  {
+    "figure_id": "hr_792fac630421_003",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "160:45",
+    "figma_vector_id": "160:44"
+  },
+  {
+    "figure_id": "hr_7d87597b9fe6_002",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "163:2172",
+    "figma_vector_id": "163:2173"
+  },
+  {
+    "figure_id": "hr_87d6de9153ab_001",
+    "clockwise_rotation_degrees": -120,
+    "figma_component_id": "163:2640",
+    "figma_vector_id": "163:2641"
+  },
+  {
+    "figure_id": "hr_887dee7d8e4f_000",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "163:2312",
+    "figma_vector_id": "163:2313"
+  },
+  {
+    "figure_id": "hr_9203057d2fb5_001",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "163:2530",
+    "figma_vector_id": "163:2531"
+  },
+  {
+    "figure_id": "hr_99ca5e5dabf0_005",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "163:2224",
+    "figma_vector_id": "163:2225"
+  },
+  {
+    "figure_id": "hr_b36973fe3606_003",
+    "clockwise_rotation_degrees": -120,
+    "figma_component_id": "163:2256",
+    "figma_vector_id": "163:2257"
+  },
+  {
+    "figure_id": "hr_b36973fe3606_004",
+    "clockwise_rotation_degrees": -60,
+    "figma_component_id": "163:2254",
+    "figma_vector_id": "163:2255"
+  },
+  {
+    "figure_id": "hr_b77c3a5ce19a_003",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "163:2110",
+    "figma_vector_id": "163:2111"
+  },
+  {
+    "figure_id": "hr_bb970bcfb5df_002",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "163:2352",
+    "figma_vector_id": "163:2353"
+  },
+  {
+    "figure_id": "hr_bb970bcfb5df_012",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "163:2658",
+    "figma_vector_id": "163:2659"
+  },
+  {
+    "figure_id": "hr_e432905ef62e_001",
+    "clockwise_rotation_degrees": -60,
+    "figma_component_id": "163:2074",
+    "figma_vector_id": "163:2075"
+  },
+  {
+    "figure_id": "hr_e432905ef62e_002",
+    "clockwise_rotation_degrees": -90,
+    "figma_component_id": "163:2242",
+    "figma_vector_id": "163:2243"
+  },
+  {
+    "figure_id": "hr_eae45658db27_002",
+    "clockwise_rotation_degrees": 180,
+    "figma_component_id": "160:5",
+    "figma_vector_id": "160:4"
+  },
+  {
+    "figure_id": "hr_fef968707777_000",
+    "clockwise_rotation_degrees": 90,
+    "figma_component_id": "163:2532",
+    "figma_vector_id": "163:2533"
+  }
+]

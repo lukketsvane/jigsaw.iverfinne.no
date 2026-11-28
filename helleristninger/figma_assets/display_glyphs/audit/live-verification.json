@@ -1,0 +1,182 @@
+[
+  {
+    "category": "animals",
+    "start": 0,
+    "count": 260,
+    "componentCount": 524,
+    "verified": 260,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "animals",
+    "start": 260,
+    "count": 260,
+    "componentCount": 524,
+    "verified": 260,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "animals",
+    "start": 520,
+    "count": 4,
+    "componentCount": 524,
+    "verified": 4,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "human",
+    "start": 0,
+    "count": 260,
+    "componentCount": 512,
+    "verified": 260,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "human",
+    "start": 260,
+    "count": 252,
+    "componentCount": 512,
+    "verified": 252,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "symbols",
+    "start": 0,
+    "count": 82,
+    "componentCount": 82,
+    "verified": 82,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "unclassified",
+    "start": 0,
+    "count": 260,
+    "componentCount": 1919,
+    "verified": 260,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "unclassified",
+    "start": 260,
+    "count": 260,
+    "componentCount": 1919,
+    "verified": 260,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "unclassified",
+    "start": 520,
+    "count": 260,
+    "componentCount": 1919,
+    "verified": 260,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "unclassified",
+    "start": 780,
+    "count": 260,
+    "componentCount": 1919,
+    "verified": 260,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "unclassified",
+    "start": 1040,
+    "count": 260,
+    "componentCount": 1919,
+    "verified": 260,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "unclassified",
+    "start": 1300,
+    "count": 260,
+    "componentCount": 1919,
+    "verified": 260,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "unclassified",
+    "start": 1560,
+    "count": 260,
+    "componentCount": 1919,
+    "verified": 260,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "unclassified",
+    "start": 1820,
+    "count": 99,
+    "componentCount": 1919,
+    "verified": 99,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "vessels",
+    "start": 0,
+    "count": 260,
+    "componentCount": 968,
+    "verified": 260,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "vessels",
+    "start": 260,
+    "count": 260,
+    "componentCount": 968,
+    "verified": 260,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "vessels",
+    "start": 520,
+    "count": 260,
+    "componentCount": 968,
+    "verified": 260,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  },
+  {
+    "category": "vessels",
+    "start": 780,
+    "count": 188,
+    "componentCount": 968,
+    "verified": 188,
+    "issues": [],
+    "orderedMismatches": [],
+    "overlaps": []
+  }
+]

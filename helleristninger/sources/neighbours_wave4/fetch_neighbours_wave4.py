@@ -97,6 +97,7 @@ NON_NORTH_EUROPEAN_RE = re.compile(
     r"khakassia|tuva|buryatia|yenisei|ienisse[ïi]|chalabolino|tomskaya|shishkinsk|"
     r"sikachi|pegtymel|maikop|tagar|kazakhstan|tamgaly|kyrgyz|uzbek|mongolia|china|"
     r"japan|hokkaido|temiya|korea|palestine|gezer|olive\s*press|negev|arabia|oman|"
+    r"mesa\s*verde|chapin'?s\s*mesa|moccasin\s*mesa|johnson\s*canyon|moccasin\s*canyon|colorado|"
     r"bulgaria|madara\s*rider|cantabria|asturias|nova\s*scotia|kejemkoojic)\b",
     re.IGNORECASE,
 )
@@ -572,6 +573,7 @@ def inspect_raster_bytes(
     light_frac = float(np.mean((arr[..., 0] > 165) & (arr[..., 1] > 165) & (arr[..., 2] > 165)))
     dark_frac = float(np.mean((arr[..., 0] < 140) & (arr[..., 1] < 140) & (arr[..., 2] < 140) & (diff < 35)))
     red_frac = float(np.mean((arr[..., 0] >= 95) & ((arr[..., 0] - arr[..., 1]) >= 35) & ((arr[..., 0] - arr[..., 2]) >= 35) & (sat >= 0.30)))
+    muted_red_frac = float(np.mean((arr[..., 0] >= 80) & ((arr[..., 0] - arr[..., 1]) >= 18) & ((arr[..., 0] - arr[..., 2]) >= 18) & (sat >= 0.16)))
     green_frac = float(np.mean((arr[..., 1] >= 70) & ((arr[..., 1] - arr[..., 0]) >= 15) & ((arr[..., 1] - arr[..., 2]) >= 15) & (sat >= 0.20)))
     sky_top = arr[: max(1, arr.shape[0] // 4), :, :]
     sky_frac = float(np.mean((sky_top[..., 2] >= 145) & ((sky_top[..., 2] - sky_top[..., 0]) >= 25) & (sky_top.max(axis=2) >= 150)))
@@ -589,11 +591,11 @@ def inspect_raster_bytes(
     # Pure-white-background graphic tracings (including color-coded Onega tracings or alpha PNGs)
     is_clean_white_graphic = (
         has_alpha_bg
-        or (white_frac >= 0.65 and border_med_g >= 230.0 and border_mad <= 8.0 and border_med_s <= 0.10 and green_frac < 0.15)
+        or (white_frac >= 0.65 and border_med_g >= 225.0 and border_mad <= 8.0 and border_med_s <= 0.10 and green_frac < 0.05)
     )
 
-    if sky_frac > 0.38 or green_frac > 0.30:
-        if red_frac >= 0.015 and not is_rock_painting:
+    if sky_frac > 0.38 or green_frac > 0.20:
+        if (red_frac >= 0.012 or muted_red_frac >= 0.020) and not is_rock_painting:
             return True, w, h, "painted_photo", "red_paint_outdoor"
         return False, w, h, "photo_other", "outdoor_scenic_photo"
 
@@ -605,33 +607,48 @@ def inspect_raster_bytes(
             return False, w, h, "photo_other", prose_note
         return True, w, h, "bw_tracing", "clean_white_graphic"
 
+    # Reject / quarantine outdoor rock photos BEFORE bw_tracing (pale granite has light_frac >= 0.44!)
+    if not has_drawing_signal and white_frac < 0.45:
+        if (red_frac >= 0.008 or muted_red_frac >= 0.015) and not is_rock_painting:
+            return True, w, h, "painted_photo", "red_paint_granite"
+        return False, w, h, "photo_other", f"granite_or_rock_photo:white={white_frac:.2f},mad={border_mad:.1f}"
+
     if declared_mt == "rubbing_frottage":
-        if red_frac >= 0.015 and not is_rock_painting:
+        if (red_frac >= 0.012 or muted_red_frac >= 0.020) and not is_rock_painting:
             return True, w, h, "painted_photo", "painted_rubbing"
-        if mean_sat < 0.13:
+        if mean_sat < 0.12 and green_frac < 0.02:
             return True, w, h, "rubbing_frottage", "ok"
         return False, w, h, "photo_other", f"color_not_rubbing:sat={mean_sat:.2f}"
 
     # Inverted white-on-black archival tracing/rubbing (e.g. Brandskogsskeppet)
-    if has_drawing_signal and mean_sat < 0.08 and dark_frac >= 0.60 and light_frac >= 0.015:
+    if has_drawing_signal and mean_sat < 0.08 and dark_frac >= 0.60 and light_frac >= 0.015 and green_frac < 0.01:
         return True, w, h, "rubbing_frottage", "inverted_dark_plate"
 
-    # Historical engraving / lithograph plate (e.g. Bohuslän Som. 10.)
-    if has_drawing_signal and mean_sat < 0.12 and light_frac >= 0.35 and dark_frac >= 0.02:
+    # Historical engraving / lithograph plate (e.g. Bohuslän Som. 10., Wellcome Duinish)
+    if has_drawing_signal and mean_sat < 0.11 and light_frac >= 0.35 and dark_frac >= 0.02 and green_frac < 0.01 and muted_red_frac < 0.012:
         is_prose, prose_note = is_text_only_sheet(raw_bytes)
         if is_prose:
             return False, w, h, "photo_other", prose_note
         return True, w, h, "bw_tracing", "historical_plate"
 
-    # Standard grayscale B&W line tracing on light paper
-    if mean_sat < 0.13 and light_frac >= 0.44 and dark_frac >= 0.0004 and white_frac <= 0.9995:
+    # Standard grayscale B&W line tracing on light/white paper (uniform paper border or high white_frac)
+    if (
+        mean_sat < 0.10
+        and white_frac >= 0.48
+        and light_frac >= 0.55
+        and dark_frac >= 0.0004
+        and white_frac <= 0.9995
+        and green_frac < 0.01
+        and muted_red_frac < 0.010
+        and (border_mad <= 14.0 or white_frac >= 0.60)
+    ):
         is_prose, prose_note = is_text_only_sheet(raw_bytes)
         if is_prose:
             return False, w, h, "photo_other", prose_note
         return True, w, h, "bw_tracing", "ok"
 
     # Quarantine outdoor rock photos with modern red/ochre paint
-    if red_frac >= 0.014 and not is_rock_painting:
+    if (red_frac >= 0.010 or muted_red_frac >= 0.018) and not is_rock_painting:
         return True, w, h, "painted_photo", "red_paint_detected"
 
     return False, w, h, "photo_other", f"not_tracing:sat={mean_sat:.2f},light={light_frac:.2f},white={white_frac:.2f}"
@@ -839,6 +856,10 @@ def collect_wikimedia_deep(
             is_svg = mime == "image/svg+xml"
             has_rub = bool(RUBBING_SIGNAL_RE.search(combo))
             has_draw = bool(DRAWING_SIGNAL_RE.search(combo)) or ("drawings of petroglyphs" in cats.lower())
+            is_non_jpg = mime in ("image/svg+xml", "image/png", "image/tiff", "image/gif")
+            # Skip obvious outdoor .jpg photographs that carry zero drawing/rubbing/plate signals to avoid Wikimedia 429s
+            if not (is_svg or has_rub or has_draw or is_non_jpg):
+                continue
             mt = "svg_vector" if is_svg else ("rubbing_frottage" if has_rub else "bw_tracing")
 
             chint = titles.get(title, "NORDIC")
@@ -921,7 +942,7 @@ def collect_europeana_neighbours(
         ("kalmar", 'DATA_PROVIDER:"Kalmar County Museum" AND (hällristning OR hällmålning OR skålgrop)', 100),
         ("vastergotland", 'DATA_PROVIDER:"Västergötlands Museum" AND (hällristning OR hällmålning OR skålgrop)', 100),
         ("skelleftea", 'DATA_PROVIDER:"Skelleftea museum" AND (hällristning OR hällmålning OR skålgrop)', 250),
-        ("other_se", '(DATA_PROVIDER:"Malmö Museum" OR DATA_PROVIDER:"Blekinge Museum" OR DATA_PROVIDER:"Museum of Gothenburg" OR DATA_PROVIDER:"Kulturparken Småland" OR DATA_PROVIDER:"Västernorrlands museum") AND (hällristning OR hällmålning OR skålgrop OR kopparstick)', 100),
+        ("other_se", '(DATA_PROVIDER:"Malmö Museum" OR DATA_PROVIDER:"Blekinge Museum" OR DATA_PROVIDER:"Museum of Gothenburg" OR DATA_PROVIDER:"Kulturparken Småland" OR DATA_PROVIDER:"Västernorrlands museum") AND (hällristning OR hällmålning OR skålgrop)', 100),
         ("fi_museovirasto", 'DATA_PROVIDER:"Finnish Heritage Agency" AND (kalliomaalaus OR kalliopiirros OR kuppikivi)', 950),
         ("fi_lusto", 'DATA_PROVIDER:"Lusto - The Finnish Forest Museum" AND (kalliopiirros OR kalliomaalaus)', 50),
         ("dk_kuas", 'DATA_PROVIDER:"The Danish Agency for Culture" AND (helleristning OR skåltegn OR Madsebakke OR Bornholm)', 200),
@@ -1029,6 +1050,8 @@ def collect_europeana_neighbours(
                 ("EE" if "estonia" in eu_countries else "SE")))))
         )
         site, region, country, period = infer_country_site_period(combo, def_c)
+        if "scandinavia" in low and country == "GB":
+            country, site, region = "NORDIC", "Scandinavia", "Scandinavia"
         if country not in ALLOWED_COUNTRIES:
             continue
 
@@ -1236,16 +1259,22 @@ def main() -> int:
         is_svg = c["media_type"] == "svg_vector" or c["download_url"].split("?")[0].lower().endswith(".svg")
 
         sess = make_session()
+        is_wm = "wikimedia.org" in c["download_url"]
         resp = None
-        for attempt in range(3):
+        for attempt in range(4):
             try:
-                time.sleep(0.06)
+                time.sleep(0.45 if is_wm else 0.08)
                 r = sess.get(c["download_url"], timeout=30)
                 if r.status_code == 200:
                     resp = r
                     break
-                if r.status_code in (403, 429):
-                    return "rate_limit", None, f"http_{r.status_code}"
+                if r.status_code == 429:
+                    if is_wm and attempt < 3:
+                        time.sleep(2.5 * (attempt + 1))
+                        continue
+                    return "rate_limit", None, "http_429"
+                if r.status_code == 403:
+                    return "rate_limit", None, "http_403"
                 if r.status_code in (500, 502, 503, 504):
                     time.sleep(1.5 * (attempt + 1))
                     continue
@@ -1316,21 +1345,34 @@ def main() -> int:
         return "ok", out, "ok"
 
     done = 0
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        futs = [pool.submit(process_one, c) for c in uniq_cands]
+    wm_cands = [c for c in uniq_cands if "wikimedia.org" in c["download_url"]]
+    other_cands = [c for c in uniq_cands if "wikimedia.org" not in c["download_url"]]
+
+    def handle_result(st: str, rec: Optional[Dict[str, Any]], reason: str) -> None:
+        if st != "ok" or rec is None:
+            stats[f"reject_{reason}"] += 1
+            return
+        sha = rec["sha256"]
+        if sha in existing_shas:
+            (HELLER_DIR / rec["raw_path"]).unlink(missing_ok=True)
+            stats["dedup_sha256"] += 1
+            return
+        existing_shas.add(sha)
+        manifest_records.append(rec)
+
+    for c in wm_cands:
+        done += 1
+        st, rec, reason = process_one(c)
+        handle_result(st, rec, reason)
+        if done % 50 == 0:
+            print(f"  Progress (Wikimedia): {done}/{len(uniq_cands)} | kept={len(manifest_records)} ({time.time()-t0:.1f}s)", flush=True)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futs = [pool.submit(process_one, c) for c in other_cands]
         for fut in as_completed(futs):
             done += 1
             st, rec, reason = fut.result()
-            if st != "ok" or rec is None:
-                stats[f"reject_{reason}"] += 1
-                continue
-            sha = rec["sha256"]
-            if sha in existing_shas:
-                (HELLER_DIR / rec["raw_path"]).unlink(missing_ok=True)
-                stats["dedup_sha256"] += 1
-                continue
-            existing_shas.add(sha)
-            manifest_records.append(rec)
+            handle_result(st, rec, reason)
             if done % 100 == 0 or done == len(uniq_cands):
                 print(f"  Progress: {done}/{len(uniq_cands)} | kept={len(manifest_records)} ({time.time()-t0:.1f}s)", flush=True)
 

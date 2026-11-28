@@ -1,0 +1,14 @@
+{
+  "stats": {
+    "baseline_compared": 1433,
+    "archival_compared": 2559
+  },
+  "skips": {
+    "outline_enclosed_not_confident": 47,
+    "baseline_unreadable": 13
+  },
+  "counts": {
+    "raw_baseline": 192,
+    "archival_detail": 12
+  }
+}

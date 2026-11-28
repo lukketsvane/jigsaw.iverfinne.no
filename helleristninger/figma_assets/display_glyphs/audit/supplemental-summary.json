@@ -1,0 +1,15 @@
+{
+  "stats": {
+    "supplemental_baseline_compared": 48,
+    "wave_source_compared": 2483
+  },
+  "skips": {
+    "outline_source_unreadable": 1
+  },
+  "counts": {
+    "outline_gap": 28,
+    "direct_archival_ink": 565
+  },
+  "eligible_wave": 2483,
+  "found_wave": 2483
+}

@@ -1,0 +1,36 @@
+{
+  "candidates_selected": 741,
+  "aborted_rate_limit": false,
+  "concurrent_dups_pruned": 0,
+  "manifest_total": 731,
+  "manifest_traceable": 728,
+  "manifest_quarantined": 3,
+  "by_media_type": {
+    "rubbing_frottage": 696,
+    "painted_photo": 3,
+    "rti_3d": 25,
+    "bw_tracing": 7
+  },
+  "by_country": {
+    "SE": 695,
+    "ES": 23,
+    "IT": 12,
+    "IE": 1
+  },
+  "by_doc_type": {
+    "Frottage": 698,
+    "3d-laserskanning": 23,
+    "Ritning": 4,
+    "Kalkering (Plast)": 4,
+    "Foto av SfM modell": 2
+  },
+  "with_epsg4326_coords": 708,
+  "download_stats": {
+    "http_requests": 741,
+    "downloaded_ok": 728,
+    "sha256_duplicate_skipped": 9,
+    "quarantined_painted": 3,
+    "rejected_too_small_226x1001": 1
+  },
+  "elapsed_sec": 53.3
+}

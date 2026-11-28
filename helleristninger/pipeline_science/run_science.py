@@ -127,9 +127,10 @@ def load_verified_source_records(
                 rec["licence_url"] = str(rec.get("licence_url") or rec.get("license_url") or "").strip()
                 rec["rights_holder"] = str(rec.get("rights_holder") or rec.get("creator") or "Unknown").strip() or "Unknown"
                 rec["commercial_ok"] = validate_commercial_ok(rec["licence"], rec.get("commercial_ok"))
-                rec["country"] = str(rec.get("country") or "NORDIC").upper()
-                if rec["country"] not in ("NO", "SE", "DK", "FI", "NORDIC"):
-                    rec["country"] = "NORDIC"
+                country_code = str(rec.get("country") or "").strip().upper()
+                if not (re.fullmatch(r"[A-Z]{2}", country_code) or country_code in ("NORDIC", "INTL")):
+                    country_code = "NORDIC" if not country_code else "INTL"
+                rec["country"] = country_code
                 accepted.append(rec)
 
     return accepted, {

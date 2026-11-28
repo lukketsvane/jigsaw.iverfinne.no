@@ -424,20 +424,23 @@ def _consolidate_sites(
         has_coords = lat is not None and lon is not None
         geo_prec_m, geo_level = parse_geo_precision(precision_str, coord_source, has_coords=has_coords)
 
-        core_guess = "other"
-        blob = f"{region_or_fylke} {parish_or_kommune} {site_name}".lower()
-        if "alta" in blob or "finnmark" in blob:
-            core_guess = "alta"
-        elif "østfold" in blob or "ostfold" in blob or "sarpsborg" in blob or "fredrikstad" in blob or "halden" in blob:
-            core_guess = "ostfold"
-        elif "tanum" in blob or "bohusl" in blob:
-            core_guess = "bohuslan_tanum"
-        elif "nämfors" in blob or "namfors" in blob or "ådals" in blob:
-            core_guess = "namforsen"
-        elif "vingen" in blob:
-            core_guess = "vingen"
-        elif "trøndelag" in blob or "trondelag" in blob:
-            core_guess = "trondelag"
+        core_guess = _clean_str((raw_rec or {}).get("core_region"), "other").lower()
+        if core_guess in ("", "other"):
+            blob = f"{region_or_fylke} {parish_or_kommune} {site_name}".lower()
+            if "alta" in blob or "finnmark" in blob:
+                core_guess = "alta"
+            elif "østfold" in blob or "ostfold" in blob or "sarpsborg" in blob or "fredrikstad" in blob or "halden" in blob:
+                core_guess = "ostfold"
+            elif "tanum" in blob or "bohusl" in blob:
+                core_guess = "bohuslan_tanum"
+            elif "nämfors" in blob or "namfors" in blob or "ådals" in blob:
+                core_guess = "namforsen"
+            elif "vingen" in blob:
+                core_guess = "vingen"
+            elif "trøndelag" in blob or "trondelag" in blob:
+                core_guess = "trondelag"
+            else:
+                core_guess = "other"
 
         rec_for_date = dict(raw_rec or {})
         rec_for_date.setdefault("site", site_name)
