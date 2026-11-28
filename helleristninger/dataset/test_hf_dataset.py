@@ -161,3 +161,11 @@ def test_explorer_bundle_ready() -> None:
     assert len(data["figures"]) == data["stats"]["figures_count"]
     chunks = list((EXPLORER_DIR / "chunks").glob("svgs_*.json"))
     assert len(chunks) >= 1
+
+
+def test_no_file_exceeds_github_limit() -> None:
+    max_bytes = 95 * 1024 * 1024  # Safe margin below GitHub 100 MiB limit
+    for folder in (DATASET_DIR, EXPLORER_DIR):
+        for p in folder.rglob("*"):
+            if p.is_file():
+                assert p.stat().st_size <= max_bytes, f"File exceeds 95 MiB GitHub safety threshold: {p} ({p.stat().st_size} bytes)"

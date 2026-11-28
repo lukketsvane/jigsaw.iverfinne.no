@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "elapsed_seconds": 211.65,
+  "baseline_manifests_checked": 19,
+  "candidates_discovered": 321,
+  "candidates_after_id_url_dedup": 309,
+  "manifest_total": 26,
+  "traceable_total": 9,
+  "quarantined_painted_photo": 17,
+  "geolocated_epsg4326": 6,
+  "dated_total": 13,
+  "by_country": {
+    "DK": 2,
+    "FI": 2,
+    "NO": 6,
+    "SE": 16
+  },
+  "by_archive": {
+    "zenodo": 10,
+    "ksamsok": 13,
+    "nasjonalbiblioteket": 3
+  },
+  "by_media_type": {
+    "rti_3d": 6,
+    "painted_photo": 17,
+    "bw_tracing": 3
+  },
+  "by_license": {
+    "CC BY 4.0": 23,
+    "Public Domain": 3
+  },
+  "sha256_integrity": {
+    "verified_ok": 26,
+    "sha256_mismatch": 0
+  },
+  "unimus_note": "www.unimus.no/felles/bilder/web_hent_bilde.php returned HTTP 403 on polite test probe (102 strict tracing candidates in unimus_full/catalog_all.jsonl respected, never bypassed).",
+  "nb_no_note": "api.nb.no catalog audited: Gjessing 1932/1936, Fett & Fett 1941, Marstrander 1963, and Hallström 1938 are isPublicDomain=False on NB.no (copyrighted, respected). Public Domain (isPublicDomain=True) rock-art monographs (Rygh 1873, K. Rygh 1914, Petersen 1913/1930, Bing 1937) harvested and strictly plate-filtered.",
+  "reject_and_dedup_stats": {
+    "reject_nearly_blank": 8,
+    "reject_color_textured_3d_photo": 2,
+    "reject_too_small_157x374": 1,
+    "reject_too_small_176x200": 1,
+    "reject_not_bw_tracing": 6,
+    "dedup_sha256": 1,
+    "reject_nb_prose_text_page": 254,
+    "reject_nb_ink_out_of_range": 7
+  }
+}

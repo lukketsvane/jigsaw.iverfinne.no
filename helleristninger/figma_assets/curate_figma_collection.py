@@ -503,18 +503,23 @@ def _is_open_or_detached_north_arrow(mask_256: np.ndarray) -> bool:
             widths[i] = float(pmin.max() - pmin.min())
             centers[i] = float(np.mean(pmin))
     for w_arr, c_arr in ((widths, centers), (widths[::-1], centers[::-1])):
-        shaft_w = w_arr[1:12]
-        head_w = w_arr[12:20]
-        med_shaft = float(np.median(shaft_w))
-        if med_shaft <= 1.0:
-            continue
-        shaft_cv = float(np.std(shaft_w)) / med_shaft
-        shaft_straight = float(np.std(c_arr[1:12])) / max(span_l, 1.0)
-        head_max = float(np.max(head_w))
-        flare_ratio = head_max / med_shaft
-        # Open/filled arrowheads flare >=2.0x at one end while keeping a straight uniform shaft
-        if shaft_cv < 0.34 and shaft_straight < 0.032 and flare_ratio >= 2.05 and float(np.max(w_arr[13:19])) >= 1.8 * med_shaft:
-            return True
+        # Check both standard short-head arrows (shaft bins 1:12) and long-head arrows (shaft bins 1:9)
+        for shaft_end in (12, 9):
+            shaft_w = w_arr[1:shaft_end]
+            head_w = w_arr[shaft_end:20]
+            med_shaft = float(np.median(shaft_w))
+            if med_shaft <= 1.0:
+                continue
+            shaft_cv = float(np.std(shaft_w)) / med_shaft
+            shaft_straight = float(np.std(c_arr[1:shaft_end])) / max(span_l, 1.0)
+            head_max = float(np.max(head_w))
+            flare_ratio = head_max / med_shaft
+            min_cv = 0.34 if shaft_end == 12 else 0.22
+            min_str = 0.032 if shaft_end == 12 else 0.018
+            min_flare = 2.05 if shaft_end == 12 else 2.60
+            # Open/filled arrowheads flare strongly at one end while keeping a straight uniform shaft
+            if shaft_cv < min_cv and shaft_straight < min_str and flare_ratio >= min_flare and float(np.max(w_arr[shaft_end + 1 : 19])) >= 1.8 * med_shaft:
+                return True
     return False
 
 

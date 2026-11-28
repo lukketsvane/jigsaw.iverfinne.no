@@ -21,10 +21,12 @@ _COMMERCIAL_ALLOWED_RE = re.compile(
 _SHFA_MOTIFS_RE = re.compile(r"Motifs:\s*([^\n]+)")
 
 _PLACE_STRIP_RE = re.compile(
-    r"(?i)\b(?:amtmannsnes\w*|bjørnstad(?!skip)\w*|sundløkken\w*|sundvollen\w*|"
+    r"(?i)(?:\b(?:amtmannsnes\w*|bjørnstad(?!skip)\w*|sundløkken\w*|sundvollen\w*|"
     r"solberg\w*|solbakk\w*|hornes\w*|skien\w*|oppland\w*|nordland\w*|nordre\s+land|"
     r"vestland\w*|hordaland\w*|gretteland\w*|småland\w*|södermanland\w*|västmanland\w*|"
-    r"rogaland\w*|sjælland\w*|valla\w*|valdersrud\w*|etnedal\w*|topografisk\w*|tegning\w*)\b"
+    r"rogaland\w*|sjælland\w*|valla\w*|valdersrud\w*|etnedal\w*|topografisk\w*|tegning\w*|"
+    r"lur(?!(?:blås|blas|horn))\w*|svanhalla\w*|fiskeby\w*|hästholmarna\w*)\b|"
+    r"\bgrown\s+with\s+trees(?:\s+and\s+grass)?\b)"
 )
 
 _SAFE_COMPOUND_ROOTS = {
@@ -33,22 +35,23 @@ _SAFE_COMPOUND_ROOTS = {
     "hvithval", "spekkhogger", "hvalfigur",
     "halibut", "kveite", "hälleflundra", "flyndre", "fiskefigur",
     "sjøfugl", "sjofugl", "waterfowl", "seabird", "fuglefigur", "fågelfigur",
-    "svinhäll", "svinhall", "kronhjort", "hjortedyr", "dyrefigur", "fyrfotadjur", "firbeint", "villsvin",
+    "svinhäll", "svinhall", "kronhjort", "hjortedyr", "dyrefigur", "dyrefigurer", "fyrfotadjur", "firbeint", "villsvin",
     "solhest", "hestefigur", "hästfigur",
     "skipsfigur", "skipsfigurer", "hällristningsskepp", "helleristningsskip",
     "bronsealderskip", "skeppsbild", "långskepp", "bjørnstadskipet", "bjørnstadskip",
-    "brandskogschiff", "båtritual", "båtfigur", "båtmotiv", "skinnbåt", "skinnbaat", "elghodebåt",
+    "onsøyskipet", "onsøyskip",
+    "brandskogschiff", "båtritual", "båtfigur", "båtfigurer", "båtmotiv", "skinnbåt", "skinnbaat", "elghodebåt", "älghuvudbåt",
     "skiløper", "skiloper", "skidåkare", "skidakare", "rødøymannen", "rodoymannen", "bølamannen", "bolamannen",
     "lurblåser", "lurblaser", "lurblåsare", "lurblasare", "hornblower",
     "bueskytter", "bågskytt", "spjutguden", "spearman",
     "akrobat", "acrobat", "danser", "danseren", "dansare", "brudparet", "bridal_couple", "adorant", "vaulter", "saltomortal",
     "rytter", "ryttare", "horseman", "equestrian",
-    "menneskefigur", "mennesker", "menneske", "människa", "människor", "manniska", "anthropomorph",
+    "menneskefigur", "menneskefigurer", "mennesker", "menneske", "människa", "människor", "manniska", "människofigur", "människofigurer", "anthropomorph",
     "solhjul", "solkors", "hjulkors", "solskive", "solskiva", "ringkors", "wheel cross", "sun wheel",
     "fotsåle", "fotsåler", "fotsale", "fotsula", "fotsulor", "fotspor", "fodspor", "footprint",
     "håndavtrykk", "handavtryck", "handprint",
     "ardplog", "chariot", "plough", "plog",
-    "saksefigur", "rammefigur", "labyrint", "labyrinth", "spiral", "geometrisk",
+    "saksefigur", "rammefigur", "rammefigurer", "ramfigur", "ramfigurer", "labyrint", "labyrinth", "spiral", "geometrisk",
 }
 
 _BLOCKED_TEXT_KEYWORDS = {
@@ -58,7 +61,7 @@ _BLOCKED_TEXT_KEYWORDS = {
     "næmforsen", "aspeberget", "fossum", "litsleby", "himmelstalund", "simrishamn",
     "simris", "kivik", "madsebakke", "bornholm", "skavberget", "møllerstufossen",
     "forselv", "kåfjord", "strand", "drammen", "skjeberg", "alstahaug", "zalavruga",
-    "kalleby", "tegneby", "frännarp", "frannarp", "finntorp", "sotts",
+    "kalleby", "tegneby", "frännarp", "frannarp", "finntorp", "sotts", "lur",
     "bronze", "bronse", "veideristning", "figur", "figure",
     "and", "ski", "sun", "sol", "tegn", "man", "mann", "hand", "tre", "horn", "hi", "den",
     "ko", "ku", "ren", "val", "bat", "ring", "circle", "sirkel", "cirkel", "net", "nett",
@@ -70,37 +73,38 @@ _BLOCKED_TEXT_KEYWORDS = {
 }
 
 _EXTRA_CLASS_KEYWORDS: Dict[str, List[str]] = {
-    "reindeer": ["reinsdyr", "bølareinen", "bølarein", "reinen", "renhjord", "reindeer"],
-    "elk_moose": ["elks", "elg", "elgen", "elger", "älg", "älgen", "älgar", "moose", "alces"],
+    "reindeer": ["reinsdyr", "bølareinen", "bølarein", "reinen", "renhjord", "reindeer", "peura"],
+    "elk_moose": ["elks", "elg", "elgen", "elger", "elgfigur", "elghode", "älg", "älgen", "älgar", "älgfigur", "moose", "alces", "hirvi"],
     "bear": ["bears", "bjørn", "bjørnen", "björn", "isbjørn"],
-    "whale_cetacean": ["whales", "hval", "hvalen", "hvaler", "nise", "spekkhogger", "hvithval", "porpoise", "beluga", "delfin", "dolphin", "sel", "säl", "seal", "seals"],
-    "fish": ["fishes", "fisk", "fisken", "fisker", "kveite", "halibut", "hälleflundra", "laks", "lax", "salmon", "flyndre", "torsk"],
-    "bird": ["birds", "fugl", "fugler", "fågel", "fåglar", "svane", "svan", "swan", "swans", "trane", "crane", "gås", "goose", "skarv", "ørn", "eagle", "sjøfugl"],
-    "horse": ["horses", "hest", "hesten", "hester", "häst", "hästar", "stallion", "hingst"],
+    "whale_cetacean": ["whales", "hval", "hvalen", "hvaler", "hvalfigur", "nise", "spekkhogger", "hvithval", "porpoise", "beluga", "delfin", "dolphin", "sel", "säl", "seal", "seals"],
+    "fish": ["fishes", "fisk", "fisken", "fisker", "fiskar", "fiskefigur", "kveite", "halibut", "hälleflundra", "laks", "lax", "salmon", "flyndre", "torsk"],
+    "bird": ["birds", "fugl", "fugler", "fuglefigur", "fågel", "fåglar", "fågelfigur", "svane", "svaner", "svan", "swan", "swans", "trane", "crane", "gås", "goose", "skarv", "ørn", "eagle", "sjøfugl", "lintu"],
+    "horse": ["horses", "hest", "hesten", "hester", "hestefigur", "häst", "hästar", "hästfigur", "stallion", "hingst"],
     "dog_wolf": ["dogs", "hund", "hunder", "wolf", "ulv", "varg", "canine", "canid"],
-    "snake": ["snakes", "slange", "huggorm", "serpent", "viper"],
-    "quadruped_other": ["svinhällen", "svinhäll", "hjort", "hjorten", "hjortedyr", "kronhjort", "dyrefigur", "animals", "okse", "oxen", "cattle", "boar", "pig", "svin", "villsvin", "fyrfotadjur"],
-    "bronze_age_ship": ["ships", "skipsfigurer", "skipsfigur", "hällristningsskepp", "helleristningsskip", "bronsealderskip", "bjørnstadskipet", "bjørnstadskip", "långskepp", "skeppsbild", "brandskogschiff", "båtmotiv", "skip", "skipet", "skepp", "skeppet", "skib"],
-    "stone_age_boat": ["boats", "skinnbåt", "skinnbaat", "elghodebåt", "båtritual", "båtfigur", "båt", "båten", "båter", "båtar", "umiak", "canoe"],
-    "skier": ["skiers", "skiløper", "skiloper", "skidåkare", "skidakare", "rødøymannen", "bølamannen", "truger"],
-    "hunter_warrior": ["warriors", "hunters", "archers", "kriger", "krigare", "jeger", "jägare", "bueskytter", "bågskytt", "spjutguden", "spearman", "axe_bearer", "spear_bearer", "shield_bearer"],
-    "lur_blower": ["lurblåser", "lurblåsare", "hornblower", "lur_blower"],
+    "snake": ["snakes", "slange", "orm", "ormen", "ormar", "huggorm", "serpent", "viper"],
+    "quadruped_other": ["svinhällen", "svinhäll", "hjort", "hjorten", "hjortedyr", "kronhjort", "dyrefigur", "dyrefigurer", "animals", "okse", "oxen", "cattle", "boar", "pig", "svin", "villsvin", "fyrfotadjur"],
+    "bronze_age_ship": ["ships", "skipsfigurer", "skipsfigur", "hällristningsskepp", "helleristningsskip", "bronsealderskip", "bjørnstadskipet", "bjørnstadskip", "onsøyskipet", "onsøyskip", "långskepp", "skeppsbild", "brandskogschiff", "båtmotiv", "skip", "skipet", "skepp", "skeppet", "skeppen", "skib"],
+    "stone_age_boat": ["boats", "skinnbåt", "skinnbaat", "elghodebåt", "älghuvudbåt", "båtritual", "båtfigur", "båtfigurer", "båt", "båten", "båter", "båtar", "umiak", "canoe"],
+    "skier": ["skiers", "skiløper", "skiløpere", "skiloper", "skidåkare", "skidakare", "rødøymannen", "bølamannen", "truger"],
+    "hunter_warrior": ["warriors", "hunters", "archers", "kriger", "krigere", "krigare", "jeger", "jägare", "bueskytter", "bågskytt", "bågskyttar", "spjutguden", "spearman", "axe_bearer", "spear_bearer", "shield_bearer"],
+    "lur_blower": ["lurblåser", "lurblåsere", "lurblåsare", "hornblower", "lur_blower", "lurhorn"],
     "acrobat_dancer": ["dancers", "acrobats", "danseren", "danser", "dansare", "akrobat", "brudparet", "bridal_couple", "adorant", "vaulter", "acrobat_vaulter"],
-    "rider": ["riders", "rytter", "ryttare", "horseman", "equestrian"],
-    "anthropomorph": ["humans", "menneske", "mennesker", "menneskefigur", "människa", "människor", "anthropomorph", "shaman", "sjaman"],
-    "sun_wheel": ["solhjul", "solkors", "hjulkors", "solskive", "solskiva", "ringkors", "wheel cross", "sun wheel", "sun_wheel"],
-    "footprint": ["footprints", "fotsåle", "fotsåler", "fotsula", "fotsulor", "fotspor", "fodspor", "foot sole", "shoe sole"],
-    "handprint": ["handprints", "håndavtrykk", "handavtryck"],
-    "axe_weapon": ["axes", "weapons", "øks", "yxa", "halberd", "dolk", "dagger", "sverd", "svärd", "sword", "våpen", "vapen"],
+    "rider": ["riders", "rytter", "ryttere", "rytterfigur", "ryttare", "horseman", "equestrian"],
+    "anthropomorph": ["humans", "menneske", "mennesker", "menneskefigur", "menneskefigurer", "människa", "människor", "människofigur", "människofigurer", "anthropomorph", "shaman", "sjaman"],
+    "sun_wheel": ["solhjul", "solhjulet", "solkors", "solkorset", "hjulkors", "hjulkorset", "solskive", "solskiva", "ringkors", "wheel cross", "sun wheel", "sun_wheel"],
+    "footprint": ["footprints", "fotsåle", "fotsåler", "fotsålen", "fotsula", "fotsulor", "fotsulan", "fotspor", "fodspor", "foot sole", "shoe sole"],
+    "handprint": ["handprints", "håndavtrykk", "handavtryck", "håndtegn", "handtecken"],
+    "axe_weapon": ["axes", "weapons", "øks", "øksa", "yxa", "yxan", "yxor", "stridsøks", "stridsyxa", "halberd", "dolk", "dagger", "sverd", "svärd", "sword", "våpen", "vapen"],
     "chariot_plough": ["chariots", "wagons", "ploughs", "vogn", "vagn", "plog", "ardplog", "ård", "chariot_wagon"],
     "tree": ["trees", "träd"],
-    "geometric_spiral": ["spirals", "spiral", "double_spiral", "triple_spiral", "labyrint", "labyrinth", "saksefigur", "rammefigur", "frame_figure", "net_figure", "concentric_circle", "geometrisk"],
+    "geometric_spiral": ["spirals", "spiral", "spiraler", "double_spiral", "triple_spiral", "labyrint", "labyrinter", "labyrinth", "saksefigur", "rammefigur", "rammefigurer", "ramfigur", "ramfigurer", "frame_figure", "net_figure", "concentric_circle", "geometrisk", "korsform"],
 }
 
 _SHFA_TAG_TO_CLASS: Dict[str, Optional[str]] = {
     "ship or boat": "bronze_age_ship",
     "sun ship": "bronze_age_ship",
     "unspecified animal": "quadruped_other",
+    "animal figure procession": "quadruped_other",
     "deer": "quadruped_other",
     "cattle": "quadruped_other",
     "pig": "quadruped_other",
@@ -124,6 +128,8 @@ _SHFA_TAG_TO_CLASS: Dict[str, Optional[str]] = {
     "female": "anthropomorph",
     "male": "anthropomorph",
     "human figure procession": "anthropomorph",
+    "human with indeterminate object": "anthropomorph",
+    "moose-head staff bearer": "anthropomorph",
     "axe bearer": "hunter_warrior",
     "spear bearer": "hunter_warrior",
     "shield bearer": "hunter_warrior",
@@ -136,11 +142,15 @@ _SHFA_TAG_TO_CLASS: Dict[str, Optional[str]] = {
     "vaulter": "acrobat_dancer",
     "bridal couple": "acrobat_dancer",
     "sun holder": "acrobat_dancer",
+    "dancer": "acrobat_dancer",
+    "sword lifter": "acrobat_dancer",
+    "ship bearer": "acrobat_dancer",
     "rider": "rider",
     "foot sole or shoe sole": "footprint",
     "footprint": "footprint",
     "hand": "handprint",
     "handprint": "handprint",
+    "hand sign": "handprint",
     "wheel cross": "sun_wheel",
     "sun wheel": "sun_wheel",
     "wagon": "chariot_plough",
@@ -151,6 +161,12 @@ _SHFA_TAG_TO_CLASS: Dict[str, Optional[str]] = {
     "unspecified weapon": "axe_weapon",
     "weapon": "axe_weapon",
     "sword": "axe_weapon",
+    "spear": "axe_weapon",
+    "shield": "axe_weapon",
+    "bow and arrow": "axe_weapon",
+    "dagger": "axe_weapon",
+    "halberd": "axe_weapon",
+    "club": "axe_weapon",
     "spiral": "geometric_spiral",
     "double spiral": "geometric_spiral",
     "triple spiral": "geometric_spiral",
@@ -159,6 +175,10 @@ _SHFA_TAG_TO_CLASS: Dict[str, Optional[str]] = {
     "net": "geometric_spiral",
     "net figure": "geometric_spiral",
     "unspecified geometric figure": "geometric_spiral",
+    "cross": "geometric_spiral",
+    "labyrinth": "geometric_spiral",
+    "wave pattern": "geometric_spiral",
+    "zig-zag": "geometric_spiral",
     "cupmarks": None,
     "cupmark": None,
     "circle": None,
@@ -173,6 +193,10 @@ _SHFA_TAG_TO_CLASS: Dict[str, Optional[str]] = {
     "hook": None,
     "line": None,
     "later carving": None,
+    "historic carving": None,
+    "rune carving": None,
+    "grave carving": None,
+    "sharpening furrow": None,
     "equipment": None,
     "animal tracks": None,
     "mantel": None,
@@ -180,6 +204,21 @@ _SHFA_TAG_TO_CLASS: Dict[str, Optional[str]] = {
     "carving on blocks": None,
     "painted": None,
     "object": None,
+    "horn": None,
+    "ingot": None,
+    "fibula": None,
+    "vulva": None,
+    "house": None,
+    "fishing scene": None,
+    "megalithic tomb": None,
+    "working photo": None,
+    "chalked": None,
+    "rock painting": None,
+    "rock painting environment": None,
+    "rock carving environment": None,
+    "environment image": None,
+    "landscape": None,
+    "memorial inscription": None,
 }
 
 _STONE_AGE_SHFA_SITES = (
@@ -360,12 +399,24 @@ def classify_motif_scientific(
     period = str(record.get("period") or "unknown").lower()
 
     if archive == "shfa":
+        raw_tags: List[str] = []
         m = _SHFA_MOTIFS_RE.search(desc)
         if m:
+            raw_tags = [t.strip().rstrip(".").lower() for t in m.group(1).split(",") if t.strip()]
+        elif isinstance(record.get("motif_tags"), list) and record["motif_tags"]:
+            for mt in record["motif_tags"]:
+                if isinstance(mt, dict):
+                    en = str(mt.get("english_translation") or mt.get("text") or "").strip().rstrip(".").lower()
+                    if en:
+                        raw_tags.append(en)
+                elif isinstance(mt, str) and mt.strip():
+                    raw_tags.append(mt.strip().rstrip(".").lower())
+
+        if m or raw_tags:
             site_l = site.lower()
             is_stone = any(tok in site_l for tok in _STONE_AGE_SHFA_SITES)
             classes: Set[str] = set()
-            for tag in [t.strip().rstrip(".").lower() for t in m.group(1).split(",") if t.strip()]:
+            for tag in raw_tags:
                 if tag.startswith("ship (boat)") or tag.startswith("ship or boat") or tag == "sun ship":
                     classes.add("stone_age_boat" if is_stone else "bronze_age_ship")
                 elif tag in _SHFA_TAG_TO_CLASS and _SHFA_TAG_TO_CLASS[tag]:
@@ -435,16 +486,19 @@ def classify_motif_scientific(
         for c in set(h_sc) | set(t_sc) | set(d_sc)
     }
 
+    td_low = f"{title} {desc}".lower()
     if "bronze_age_ship" in comb and "stone_age_boat" in comb:
         if "stone_age" in period:
             comb["stone_age_boat"] += 2.0
             if len(comb) == 2:
                 comb.pop("bronze_age_ship", None)
-        elif "bronze_age" in period:
+        elif "bronze_age" in period or any(tok in td_low for tok in ("bronze age", "bronsålder", "bronsealder", "bronzealder")):
             comb["bronze_age_ship"] += 2.0
             if len(comb) == 2:
                 comb.pop("stone_age_boat", None)
-    elif "stone_age_boat" in comb and "bronze_age" in period:
+    elif "stone_age_boat" in comb and (
+        "bronze_age" in period or any(tok in td_low for tok in ("bronze age", "bronsålder", "bronsealder", "bronzealder"))
+    ):
         comb["bronze_age_ship"] = comb.pop("stone_age_boat")
 
     if num_extracted_from_source <= 1:

@@ -19,7 +19,13 @@ from .extract_layers import (
     retrace_figure_method_b_otsu_marching_squares,
     trace_panel_scientific,
 )
-from .provenance import classify_core_region, resolve_scale_calibration, resolve_site_and_coords
+from .provenance import (
+    classify_core_region,
+    classify_motif_scientific,
+    load_taxonomy_index,
+    resolve_scale_calibration,
+    resolve_site_and_coords,
+)
 from .run_science import run_science_pipeline
 from .schema import validate_figure_record
 
@@ -384,4 +390,129 @@ def test_rti_normal_map_and_stratified_sampling(tmp_path: Path) -> None:
     assert len(sample) >= 5
     sampled_regions = {r["core_region"] for r in sample}
     assert sampled_regions == set(regions)
+
+
+def test_classify_motif_scientific_explicit_nordic_terms_and_no_false_positives() -> None:
+    """Verify deterministic Nordic motif mapping, SHFA motif_tags support, and strict zero-guessing guards."""
+    taxonomy_path = Path(__file__).resolve().parent.parent / "taxonomy.json"
+    taxonomy, class_index = load_taxonomy_index(taxonomy_path)
+
+    valid_pairs = {
+        (fam_id, cls_id)
+        for fam_id, fam_data in taxonomy["families"].items()
+        for cls_id in fam_data["classes"].keys()
+    }
+
+    # Explicit unambiguous Norwegian/Swedish/Danish/English rock-art terms
+    explicit_cases = [
+        ({"source_archive": "unimus", "title": "Kalkering av solhjul", "period": "bronze_age_agrarian"}, ("symbol", "sun_wheel")),
+        ({"source_archive": "unimus", "title": "Tegning av fotsåle", "period": "bronze_age_agrarian"}, ("symbol", "footprint")),
+        ({"source_archive": "unimus", "title": 'Råhaugen, "Onsøyskipet", Fredrikstad', "period": "bronze_age_agrarian"}, ("vessel", "bronze_age_ship")),
+        ({"source_archive": "wikimedia", "title": "Bronze Age boats", "description": "Bardal, Norway", "period": "mixed", "motif_hints": ["bronze_age_ship", "stone_age_boat"]}, ("vessel", "bronze_age_ship")),
+        ({"source_archive": "unimus", "title": "Skiløper fra Rødøy", "period": "stone_age_hunter"}, ("human", "skier")),
+        ({"source_archive": "unimus", "title": "Lurblåsare i Tanum", "period": "bronze_age_agrarian"}, ("human", "lur_blower")),
+        ({"source_archive": "unimus", "title": "Bueskytter", "period": "bronze_age_agrarian"}, ("human", "hunter_warrior")),
+        ({"source_archive": "unimus", "title": "Rytterfigur", "period": "bronze_age_agrarian"}, ("human", "rider")),
+        ({"source_archive": "unimus", "title": "Bronseøks og dolk", "period": "bronze_age_agrarian"}, ("symbol", "axe_weapon")),
+        ({"source_archive": "unimus", "title": "Orm på berg", "period": "bronze_age_agrarian"}, ("animal", "snake")),
+        ({"source_archive": "unimus", "title": "Elgfigur", "period": "stone_age_hunter"}, ("animal", "elk_moose")),
+        ({"source_archive": "unimus", "title": "Reinsdyr på berg", "period": "stone_age_hunter"}, ("animal", "reindeer")),
+        ({"source_archive": "unimus", "title": "Håndavtrykk", "period": "bronze_age_agrarian"}, ("symbol", "handprint")),
+    ]
+    for rec, expected in explicit_cases:
+        fam, cls, conf = classify_motif_scientific(rec, class_index, num_extracted_from_source=1)
+        assert (fam, cls) in valid_pairs
+        assert (fam, cls) == expected, f"Failed for {rec}: got {(fam, cls)}"
+        assert conf >= 0.70
+
+    # SHFA structured motif_tags when Motifs: is absent from description
+    fam, cls, _ = classify_motif_scientific(
+        {
+            "source_archive": "shfa",
+            "title": "Nämforsen Laxön A10 / Ådals-Liden 193:1 — 3d SfM (2016)",
+            "site": "Nämforsen Laxön A10",
+            "description": "SHFA 3d SfM.",
+            "motif_tags": [{"english_translation": "Ship or Boat"}, {"english_translation": "Cupmarks"}],
+        },
+        class_index,
+        num_extracted_from_source=2,
+    )
+    assert (fam, cls) == ("vessel", "stone_age_boat")
+
+    fam, cls, _ = classify_motif_scientific(
+        {
+            "source_archive": "shfa",
+            "title": "Kville 28:1 — 3d visualisation (2024)",
+            "description": "SHFA 3d visualisation.",
+            "motif_tags": [{"english_translation": "Sword"}, {"english_translation": "Cupmarks"}],
+        },
+        class_index,
+        num_extracted_from_source=3,
+    )
+    assert (fam, cls) == ("symbol", "axe_weapon")
+
+    fam, cls, _ = classify_motif_scientific(
+        {
+            "source_archive": "shfa",
+            "title": "Djupedal Tossene / Tossene 88:1 — Tracing (Plastic) (2002)",
+            "description": "SHFA Tracing.",
+            "motif_tags": [{"english_translation": "Cross"}, {"english_translation": "Tracing"}],
+        },
+        class_index,
+        num_extracted_from_source=2,
+    )
+    assert (fam, cls) == ("symbol", "geometric_spiral")
+
+    # False-positive & zero-guessing guards:
+    # 1. 'Lur' parish in Bohuslän must NOT trigger lur_blower
+    fam, cls, _ = classify_motif_scientific(
+        {
+            "source_archive": "shfa",
+            "title": "Lursäng Lur / Lur 210:1 — Tracing (Plastic) (2017)",
+            "site": "Lursäng Lur / Lur 210:1",
+            "description": "SHFA Tracing from Lursäng Lur / Lur 210:1 (Lur, SE).",
+            "motif_tags": [{"english_translation": "Tracing"}, {"english_translation": "Cupmarks"}],
+        },
+        class_index,
+        num_extracted_from_source=2,
+    )
+    assert (fam, cls) == ("scene_or_unclassified", "unclassified_motif")
+
+    # 2. Modern vegetation phrase ('grown with trees and grass') must NOT trigger tree
+    fam, cls, _ = classify_motif_scientific(
+        {
+            "source_archive": "kuas_europeana",
+            "title": "Enemmarked",
+            "description": "Rectangular chamber grown with trees and grass.",
+        },
+        class_index,
+        num_extracted_from_source=1,
+    )
+    assert (fam, cls) == ("scene_or_unclassified", "unclassified_motif")
+
+    # 3. Cupmarks-only and generic multi-motif panels without figure-level match must NOT guess
+    fam, cls, _ = classify_motif_scientific(
+        {
+            "source_archive": "unimus",
+            "title": "Foto av helleristninger: to skålgroper",
+            "description": "Fra Østfolds helleristninger",
+        },
+        class_index,
+        num_extracted_from_source=2,
+    )
+    assert (fam, cls) == ("scene_or_unclassified", "unclassified_motif")
+
+    fam, cls, _ = classify_motif_scientific(
+        {
+            "source_archive": "unimus",
+            "title": "Kalkering av helleristninger: ett skip og tre solkors",
+            "description": "Kalkering av helleristninger: ett skip og tre solkors",
+            "period": "bronze_age_agrarian",
+        },
+        class_index,
+        num_extracted_from_source=4,
+        shape_metrics={"aspect_ratio": 1.0, "solidity": 0.4, "circularity": 0.3},
+    )
+    assert (fam, cls) == ("scene_or_unclassified", "unclassified_motif")
+
 

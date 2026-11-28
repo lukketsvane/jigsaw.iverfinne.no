@@ -140,7 +140,7 @@ def test_open_chevron_arrow_and_parallel_bars_rejected() -> None:
     """Open-chevron north arrows ('-->') and parallel bars ('||') must be rejected cleanly."""
     from shapely.ops import unary_union
 
-    # Open chevron arrow
+    # Open chevron arrow (standard short head)
     arr_cv = np.zeros((256, 256), dtype=np.uint8)
     cv2.line(arr_cv, (30, 128), (210, 128), 255, 8)
     cv2.line(arr_cv, (155, 85), (215, 128), 255, 8)
@@ -152,6 +152,19 @@ def test_open_chevron_arrow_and_parallel_bars_rejected() -> None:
     m256 = _rasterize_geom_mask(g80, 256, 0.10)
     ok_a, r_a, _ = _evaluate_candidate(_dummy_rec(), g80, w80, h80, nh, nv, np_, m256, category="symbols")
     assert ok_a is False and "arrow" in r_a
+
+    # Long-head thin diagonal arrow (~45% arrowhead length, 55% straight shaft)
+    arr_long = np.zeros((256, 256), dtype=np.uint8)
+    cv2.line(arr_long, (25, 225), (225, 25), 255, 7)
+    cv2.line(arr_long, (118, 82), (225, 25), 255, 7)
+    cv2.line(arr_long, (174, 138), (225, 25), 255, 7)
+    cnts_l, _ = cv2.findContours(arr_long, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    poly_l = Polygon([(float(p[0][0]), float(p[0][1])) for p in cnts_l[0]]).buffer(0)
+    g80_l, w80_l, h80_l, nh_l = _normalize_to_80px(poly_l)
+    _, nv_l, np_l, _ = _geom_to_svg_d_and_stats(g80_l)
+    m256_l = _rasterize_geom_mask(g80_l, 256, 0.10)
+    ok_l, r_l, _ = _evaluate_candidate(_dummy_rec(motif_class="bronze_age_ship", family="vessel"), g80_l, w80_l, h80_l, nh_l, nv_l, np_l, m256_l, category="vessels")
+    assert ok_l is False and "arrow" in r_l
 
     # Parallel straight bars ('||')
     bars = unary_union([Polygon([(0, 0), (8, 0), (8, 120), (0, 120)]), Polygon([(28, 0), (36, 0), (36, 120), (28, 120)])])

@@ -1,0 +1,56 @@
+{
+  "candidates_selected": 1223,
+  "rti_3d_selected": 423,
+  "rubbing_frottage_selected": 800,
+  "aborted_rate_limit": false,
+  "concurrent_dups_pruned": 0,
+  "manifest_total": 1217,
+  "manifest_traceable": 1204,
+  "manifest_quarantined": 13,
+  "by_media_type": {
+    "rubbing_frottage": 797,
+    "painted_photo": 13,
+    "rti_3d": 407
+  },
+  "by_doc_type": {
+    "Frottage": 798,
+    "3d-SfM": 13,
+    "Foto av SfM modell": 30,
+    "Ortofoto (SfM)": 45,
+    "3d-laserskanning": 173,
+    "3d-visualisering": 158
+  },
+  "by_country": {
+    "SE": 1166,
+    "NO": 8,
+    "DK": 43
+  },
+  "symbol_tagged_traceable": 359,
+  "human_animal_tagged_traceable": 798,
+  "with_epsg4326_coords": 1211,
+  "top_25_parishes": {
+    "Tanum": 915,
+    "Kville": 103,
+    "Tossene": 57,
+    "Denmark": 43,
+    "Brastad": 36,
+    "Simrishamn": 18,
+    "Östra Eneby": 15,
+    "Bottna": 9,
+    "Norway": 8,
+    "Bro": 4,
+    "Svarteborg": 3,
+    "Hogdal": 2,
+    "Boglösa": 1,
+    "Skee": 1,
+    "Lyse": 1,
+    "Askum": 1
+  },
+  "download_stats": {
+    "http_requests": 1223,
+    "downloaded_ok": 1204,
+    "quarantined_painted": 13,
+    "sha256_duplicate_skipped": 6
+  },
+  "elapsed_sec": 140.2
+}

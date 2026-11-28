@@ -214,3 +214,96 @@ def test_output_collision_preflight_and_safe_refresh(tmp_path):
     assert (tmp_path / name).read_bytes() == original
     for filename, code in scripts.items():
         assert (tmp_path / filename).read_text(encoding="utf-8") == code
+
+
+def test_isolated_wave_c_output_dir_preserves_waves_a_and_b(tmp_path, monkeypatch):
+    import sys
+    from helleristninger.figma_sync import build_collection_batches as mod
+
+    wave_a = json.loads((ASSETS / "curated_wave_a.json").read_text(encoding="utf-8"))
+    dup_from_a = wave_a["assets"][0]
+    net_new = _sample_item("hr_wave_c_test_001", "symbols", "M0 0 L40 0 L40 40 L0 40Z")
+    curated_c_path = tmp_path / "curated_wave_c_mock.json"
+    curated_c_path.write_text(json.dumps({"assets": [dup_from_a, net_new]}), encoding="utf-8")
+
+    out_dir = tmp_path / "collection_batches_wave_c"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "build_collection_batches.py",
+            "--curated", str(curated_c_path),
+            "--dedup-against", str(ASSETS / "curated_wave_a.json"), str(ASSETS / "curated_wave_b.json"),
+            "--start-batch", "101",
+            "--manifest-name", "batch_manifest_wave_c.json",
+            "--output-dir", str(out_dir),
+        ],
+    )
+    mod.main()
+
+    manifest = json.loads((out_dir / "batch_manifest_wave_c.json").read_text(encoding="utf-8"))
+    assert [b["file"] for b in manifest["batches"]] == ["batch_101_symbols.js"]
+    assert manifest["batches"][0]["count"] == 1
+    script = (out_dir / "batch_101_symbols.js").read_text(encoding="utf-8")
+    assert 's.name === "Ink"' in script
+    assert "await vec.setFillStyleIdAsync(inkStyle.id)" in script
+    assert "M 0 0 L 40 0 L 40 40 L 0 40 Z" in script
+    items = read_items(script)
+    assert [i["figure_id"] for i in items] == ["hr_wave_c_test_001"]
+
+    node = shutil.which("node")
+    if node is not None:
+        res = subprocess.run(
+            [
+                node, "-e",
+                "const fs=require('fs'),AsyncFn=Object.getPrototypeOf(async function(){}).constructor;"
+                "new AsyncFn(fs.readFileSync(process.argv[1],'utf8'));",
+                str(out_dir / "batch_101_symbols.js"),
+            ],
+            capture_output=True, text=True, timeout=15, check=False,
+        )
+        assert res.returncode == 0, res.stderr
+
+
+def test_wave_c_batches_if_generated():
+    wave_c_dir = SYNC / "collection_batches_wave_c"
+    manifest_path = wave_c_dir / "batch_manifest_wave_c.json"
+    curated_path = ASSETS / "curated_wave_c.json"
+    if not manifest_path.exists() or not curated_path.exists():
+        pytest.skip("Wave C batches not generated yet")
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    curated = json.loads(curated_path.read_text(encoding="utf-8"))
+    by_id = {asset["figure_id"]: normalize_item(asset) for asset in curated["assets"]}
+
+    # Verify zero overlap with Waves A & B
+    prior_ids = set()
+    prior_variants = set()
+    for wave in MANIFESTS:
+        for entry in load_wave(wave)["batches"]:
+            for item in read_items((BATCHES / entry["file"]).read_text(encoding="utf-8")):
+                prior_ids.add(item["figure_id"])
+                prior_variants.add((entry["set_id"], item["variant_name"]))
+
+    seen = set()
+    counts = Counter()
+    for entry in manifest["batches"]:
+        filename = entry["file"]
+        assert re.match(r"^batch_(\d{3})_", filename)
+        assert int(re.match(r"^batch_(\d{3})_", filename).group(1)) >= 101
+        script = (wave_c_dir / filename).read_text(encoding="utf-8")
+        assert len(script) == entry["chars"] <= MAX_SCRIPT_CHARS
+        assert 's.name === "Ink"' in script
+        assert "await vec.setFillStyleIdAsync(inkStyle.id)" in script
+        assert "vec.fills = " not in script
+        items = read_items(script)
+        assert len(items) == entry["count"]
+        for item in items:
+            fid = item["figure_id"]
+            assert fid not in seen and fid not in prior_ids
+            assert (entry["set_id"], item["variant_name"]) not in prior_variants
+            assert item == {k: by_id[fid][k] for k in ("figure_id", "variant_name", "description", "d")}
+            seen.add(fid)
+        counts[entry["category"]] += len(items)
+    assert seen == set(by_id)
+    assert dict(counts) == curated["summary"]["accepted_by_category"]

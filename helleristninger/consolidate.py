@@ -142,6 +142,11 @@ def build_release_manifest(release_dir: Path) -> Dict[str, object]:
     missing_metadata = [name for name in required_metadata if not (release_dir / name).is_file()]
     if missing_metadata:
         raise FileNotFoundError(f"Draft release needs prepared metadata: {missing_metadata}")
+    findings_md_name = f"findings_{release_dir.name}.md"
+    findings_md_src = HELLER_DIR / "science" / findings_md_name
+    if not findings_md_src.is_file():
+        findings_md_name = "findings_v2026.W48.md"
+        findings_md_src = HELLER_DIR / "science" / findings_md_name
     snapshot_pairs = [
         (HELLER_DIR / "scientific_record" / "figures.jsonl", release_dir / "data" / "figures.jsonl"),
         (HELLER_DIR / "scientific_record" / "figures.csv", release_dir / "data" / "figures.csv"),
@@ -152,7 +157,7 @@ def build_release_manifest(release_dir: Path) -> Dict[str, object]:
         (HELLER_DIR / "qa" / "dual_trace_report.json", release_dir / "data" / "dual_trace_report.json"),
         (HELLER_DIR / "qa" / "dual_trace_disagreements.jsonl", release_dir / "data" / "dual_trace_disagreements.jsonl"),
         (HELLER_DIR / "science" / "findings_metrics.json", release_dir / "data" / "findings_metrics.json"),
-        (HELLER_DIR / "science" / "findings_v2026.W48.md", release_dir / "data" / "findings_v2026.W48.md"),
+        (findings_md_src, release_dir / "data" / findings_md_name),
         (HELLER_DIR / "docs" / "selected-750-catalog.json", release_dir / "data" / "selected-750-catalog.json"),
         (HELLER_DIR / "docs" / "rights-inventory.csv", release_dir / "data" / "rights-inventory.csv"),
         (HELLER_DIR / "puzzle_750" / "production-audit.json", release_dir / "data" / "puzzle_750_production_audit.json"),

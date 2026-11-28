@@ -166,3 +166,25 @@ def test_unknown_and_enrichment() -> None:
     assert enriched["date_from_year"] == d["date_from_year"]
     assert enriched["dating_method"] in VALID_DATING_METHODS
     assert json.dumps(enriched)
+
+
+def test_vingen_subpanels_and_askeladden_raw_dating() -> None:
+    for sub in ("Teigen 7:1a", "Bak Vehammaren 2:4g", "Nedste Lægda 13:2", "Vingelven 17:1", "Hardbakken 6:1b"):
+        res = resolve_chronology(site=sub, region="Norway", country="NO")
+        assert res["dating_method"] == "radiocarbon_14c"
+        assert res["date_from_year"] == -5000
+        assert res["date_to_year"] == -4000
+
+    utenga = resolve_chronology(site="Utengen, Lier", region="Buskerud", country="NO")
+    assert utenga["dating_method"] == "shoreline_displacement"
+    assert utenga["date_from_year"] == -6000
+
+    ask_es = resolve_chronology(site="Unlisted Panel", region="Innlandet", country="NO", raw_dating="Eldre steinalder")
+    assert ask_es["dating_method"] == "composite_archival"
+    assert ask_es["date_from_year"] == -9000
+    assert ask_es["date_to_year"] == -4000
+
+    ask_ba = resolve_chronology(site="Storvollia, Tynset", region="Innlandet", country="NO", raw_dating="Bronsealder - jernalder")
+    assert ask_ba["dating_method"] == "composite_archival"
+    assert ask_ba["date_from_year"] == -1800
+    assert ask_ba["date_to_year"] == 500

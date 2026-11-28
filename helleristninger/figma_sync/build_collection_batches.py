@@ -504,18 +504,22 @@ def main() -> None:
             existing.setdefault(SET_IDS[item["category"]], set()).add(item["variant_name"])
             existing_ids.add(item["figure_id"])
 
-    # Do not silently duplicate previously prepared waves in this directory.
+    # Do not silently duplicate previously prepared waves in this directory (or baseline BATCH_DIR).
     owned_files = set()
-    for prior in directory.glob("batch_manifest*.json"):
-        if prior.name == manifest_name:
-            continue
-        prior_manifest = json.loads(prior.read_text(encoding="utf-8"))
-        for entry in prior_manifest["batches"]:
-            name = checked_filename(entry["file"])
-            owned_files.add(name)
-            items = read_batch_items((directory / name).read_text(encoding="utf-8"))
-            existing.setdefault(entry["set_id"], set()).update(i["variant_name"] for i in items)
-            existing_ids.update(i["figure_id"] for i in items)
+    prior_dirs = [directory]
+    if directory.resolve() != BATCH_DIR.resolve() and args.ledger.resolve() == LEDGER_PATH.resolve() and BATCH_DIR.exists():
+        prior_dirs.append(BATCH_DIR)
+    for prior_dir in prior_dirs:
+        for prior in sorted(prior_dir.glob("batch_manifest*.json")):
+            if prior_dir == directory and prior.name == manifest_name:
+                continue
+            prior_manifest = json.loads(prior.read_text(encoding="utf-8"))
+            for entry in prior_manifest["batches"]:
+                name = checked_filename(entry["file"])
+                owned_files.add(name)
+                items = read_batch_items((prior_dir / name).read_text(encoding="utf-8"))
+                existing.setdefault(entry["set_id"], set()).update(i["variant_name"] for i in items)
+                existing_ids.update(i["figure_id"] for i in items)
 
     manifest, outputs = plan_batches(load_curated_items(args.curated), existing, args.start_batch, existing_ids)
     if owned_files.intersection(outputs):

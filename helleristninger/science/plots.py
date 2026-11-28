@@ -212,14 +212,14 @@ def _footer(cv: DualCanvas, caption: str) -> None:
     cv.text(48, cv.h - 18, caption, size=11, fill=PALETTE["muted"])
 
 
-def plot_corpus_overview(summary: Dict[str, Any], out_png: Path) -> None:
+def plot_corpus_overview(summary: Dict[str, Any], out_png: Path, release_tag: str = "v2026.W48") -> None:
     """Figure 1: Two-panel corpus distribution by core region & period, plus calibration/licence split."""
     w, h = 1280, 680
     cv = DualCanvas(w, h)
     _header(
         cv,
         "Nordic Rock-Art Scientific Corpus — Geographic, Chronological & Archival Coverage",
-        f"N = {summary['total_figures']} traced figures (painted_photo excluded) · Release v2026.W48",
+        f"N = {summary['total_figures']} traced figures (painted_photo excluded) · Release {release_tag}",
     )
 
     lx, ly, lw, lh = 48, 102, 650, 510

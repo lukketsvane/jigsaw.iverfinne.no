@@ -915,7 +915,7 @@ def _write_jsonl(rows: List[Dict[str, Any]], out_path: Path, drop_keys: Tuple[st
     with open(out_path, "w", encoding="utf-8") as f:
         for r in rows:
             payload = {k: v for k, v in r.items() if k not in drop_keys} if drop_keys else r
-            f.write(json.dumps(payload, ensure_ascii=False) + "\n")
+            f.write(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
 def _write_csv(rows: List[Dict[str, Any]], fieldnames: List[str], out_path: Path) -> None:
@@ -947,7 +947,7 @@ def _write_geojson(rows: List[Dict[str, Any]], out_path: Path, drop_keys: Tuple[
         "features": features,
     }
     with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(fc, f, ensure_ascii=False)
+        json.dump(fc, f, ensure_ascii=False, separators=(",", ":"))
 
 
 _FIGURES_SCHEMA = pa.schema([
@@ -1121,7 +1121,7 @@ def _build_explorer_bundle(
         batch = {fid: svg_payloads[fid] for fid in sorted_fids[idx:idx + chunk_size]}
         for fid in batch:
             fig_to_chunk[fid] = f"chunks/{chunk_id}"
-        (chunks_dir / chunk_id).write_text(json.dumps(batch, ensure_ascii=False), encoding="utf-8")
+        (chunks_dir / chunk_id).write_text(json.dumps(batch, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # Intern repeated long strings (period_label, dating_citation, coord_source) to keep bundle compact
     intern_tables: Dict[str, List[str]] = {"pl": [], "dc": [], "cs": []}
@@ -1223,7 +1223,7 @@ def _build_explorer_bundle(
         "figures": compact_figures,
     }
     bundle_path = explorer_dir / "explorer_data.json"
-    bundle_path.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+    bundle_path.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     chunks_bytes = sum(p.stat().st_size for p in chunks_dir.glob("svgs_*.json"))
     return {
@@ -1402,7 +1402,23 @@ def build_all(
     _write_jsonl(figure_rows, dataset_dir / "figures.jsonl", drop_keys=("svg_figures_d", "literature_json"))
     fig_csv_cols = [f.name for f in _FIGURES_SCHEMA if f.name not in ("svg_figures_d", "literature_json")]
     _write_csv(figure_rows, fig_csv_cols, dataset_dir / "figures.csv")
-    _write_geojson(figure_rows, dataset_dir / "figures.geojson", drop_keys=("svg_figures_d", "literature_json"))
+    _write_geojson(
+        figure_rows,
+        dataset_dir / "figures.geojson",
+        drop_keys=(
+            "svg_figures_d",
+            "literature_json",
+            "literature_refs",
+            "site_panel_id_provenance",
+            "coordinates_provenance",
+            "geo_precision_label",
+            "scale_source",
+            "raw_path",
+            "method",
+            "tracer",
+            "licence_url",
+        ),
+    )
 
     # Write sites outputs
     _write_parquet(site_rows, _SITES_SCHEMA, dataset_dir / "sites.parquet")

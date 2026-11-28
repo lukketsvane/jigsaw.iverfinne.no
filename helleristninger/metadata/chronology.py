@@ -76,7 +76,7 @@ _ARCHAEOLOGICAL_RULES: Tuple[ChronologyRule, ...] = (
     ),
     ChronologyRule(
         rule_id="vingen_14c",
-        pattern=r"\b(vingen|vingeneset|vindbakken|brattbakken|bakka.*vingen)\b",
+        pattern=r"\b(vingen|vingeneset|vindbakken|brattbakken|brattebakken|bak\s*vehammaren|vehammaren|nedste\s*l[æa]gda|vingelven|bakkane|hardbakken|teigen|hola\s*15|elva\s*14|fura\s*18|urane|leitet|stor[åa]keren|ved\s*vatnet|lyngrabben|bakka.*vingen)\b",
         date_from_year=-5000,
         date_to_year=-4000,
         dating_method="radiocarbon_14c",
@@ -281,7 +281,7 @@ _ARCHAEOLOGICAL_RULES: Tuple[ChronologyRule, ...] = (
     ),
     ChronologyRule(
         rule_id="eastern_norway_hunter",
-        pattern=r"\b(ekeberg|sj[øo]mannsskolen|skogerveien|m[øo]llerstufossen|drotten|geithus|kl[øo]ftefoss|åskollen)\b",
+        pattern=r"\b(ekeberg|sj[øo]mannsskolen|skogerveien|m[øo]llerstufossen|drotten|geithus|kl[øo]ftefoss|åskollen|utenga|utengen|lierelgene)\b",
         date_from_year=-6000,
         date_to_year=-2500,
         dating_method="shoreline_displacement",
@@ -379,7 +379,7 @@ _ARCHAEOLOGICAL_RULES: Tuple[ChronologyRule, ...] = (
     # --- 11. OTHER NORWEGIAN BRONZE AGE ---
     ChronologyRule(
         rule_id="norway_west_south_ba",
-        pattern=r"\b(austre\s*[åa]m[øo]y|[åa]m[øo]y|rogaland|rudl[åa]|revheim|fluberget|pennefeltet|penne|agder|lambertseter|sundvollen|åkersetervollen|telemark|vestfold|sporanes)\b",
+        pattern=r"\b(austre\s*[åa]m[øo]y|[åa]m[øo]y|rogaland|rudl[åa]|revheim|fluberget|pennefeltet|penne|agder|lambertseter|sundvollen|åkersetervollen|telemark|vestfold|sporanes|vangdal)\b",
         date_from_year=-1700,
         date_to_year=-500,
         dating_method="typological_stylistic",
@@ -657,6 +657,70 @@ def resolve_chronology(
             elevation_m_asl=elev,
             dating_citation="Archival catalogue record",
         )
+
+    # 5b. Official Norwegian/Swedish heritage-register period labels (Askeladden / RAÄ Fornsök)
+    rd_low = raw_dating_val.strip().lower()
+    if rd_low:
+        if "eldre steinalder" in rd_low or "mesolit" in rd_low:
+            return _make_result(
+                date_from_year=-9000,
+                date_to_year=-4000,
+                dating_method="composite_archival",
+                period_label="Older Stone Age / Mesolithic (Askeladden Register)",
+                radiocarbon_refs=[],
+                elevation_m_asl=elev,
+                dating_citation="Riksantikvaren Askeladden; Lødøen & Mandt 2010",
+            )
+        if "yngre steinalder" in rd_low or "neolit" in rd_low:
+            return _make_result(
+                date_from_year=-4000,
+                date_to_year=-1800,
+                dating_method="composite_archival",
+                period_label="Younger Stone Age / Neolithic (Askeladden Register)",
+                radiocarbon_refs=[],
+                elevation_m_asl=elev,
+                dating_citation="Riksantikvaren Askeladden; Lødøen & Mandt 2010",
+            )
+        if "steinalder - bronsealder" in rd_low or "stenålder - bronsålder" in rd_low:
+            return _make_result(
+                date_from_year=-5000,
+                date_to_year=-500,
+                dating_method="composite_archival",
+                period_label="Stone Age to Bronze Age (Heritage Register)",
+                radiocarbon_refs=[],
+                elevation_m_asl=elev,
+                dating_citation="Riksantikvaren Askeladden; Lødøen & Mandt 2010",
+            )
+        if "steinalder" in rd_low or "stenålder" in rd_low:
+            return _make_result(
+                date_from_year=-7000,
+                date_to_year=-1800,
+                dating_method="composite_archival",
+                period_label="Stone Age (Heritage Register)",
+                radiocarbon_refs=[],
+                elevation_m_asl=elev,
+                dating_citation="Riksantikvaren Askeladden / RAÄ Fornsök",
+            )
+        if "bronsealder - jernalder" in rd_low or "bronsålder - järnålder" in rd_low:
+            return _make_result(
+                date_from_year=-1800,
+                date_to_year=500,
+                dating_method="composite_archival",
+                period_label="Bronze Age to Iron Age (Heritage Register)",
+                radiocarbon_refs=[],
+                elevation_m_asl=elev,
+                dating_citation="Riksantikvaren Askeladden; Malmer 1981",
+            )
+        if "bronsealder" in rd_low or "bronsålder" in rd_low:
+            return _make_result(
+                date_from_year=-1800,
+                date_to_year=-500,
+                dating_method="typological_stylistic",
+                period_label="Nordic Bronze Age (Heritage Register)",
+                radiocarbon_refs=[],
+                elevation_m_asl=elev,
+                dating_citation="Riksantikvaren Askeladden / RAÄ Fornsök; Kaul 1998",
+            )
 
     # 6. Tradition-level period / motif fallback
     if period_val == "stone_age_hunter":

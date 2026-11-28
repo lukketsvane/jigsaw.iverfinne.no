@@ -778,12 +778,13 @@ def build_markdown_report(metrics: Dict[str, Any]) -> str:
     reg = metrics["regional_iconography"]
     qa = metrics["dual_trace_reliability"]
     env = metrics["reproducibility"]
+    rel_tag = str(metrics.get("release") or "v2026.W48")
 
     lines: List[str] = []
-    lines.append("# Nordic Helleristninger Corpus — Scientific Findings Report (v2026.W48)")
+    lines.append(f"# Nordic Helleristninger Corpus — Scientific Findings Report ({rel_tag})")
     lines.append("")
     lines.append(f"**Generated:** {env['generated_utc']}  ")
-    lines.append(f"**Corpus Release:** `v2026.W48` (`N = {ov['total_figures']}` verified carved figures; `painted_photo` strictly excluded)  ")
+    lines.append(f"**Corpus Release:** `{rel_tag}` (`N = {ov['total_figures']}` verified carved figures; `painted_photo` strictly excluded)  ")
     lines.append(f"**Random Seed:** `{env['random_seed']}` (`n_boot = {env['n_bootstrap']}`) · **Environment:** Python `{env['python_version']}`, SciPy `{env['scipy_version']}`, NumPy `{env['numpy_version']}`")
     lines.append("")
     lines.append("---")
@@ -986,6 +987,7 @@ def analyze(
     disagreements_path: Path,
     gazetteer_path: Path,
     out_dir: Path,
+    release_tag: str = "v2026.W48",
 ) -> Dict[str, Any]:
     raw_figures = _load_jsonl(figures_path)
     qa_report = json.loads(qa_report_path.read_text(encoding="utf-8")) if qa_report_path.exists() else {}
@@ -1146,7 +1148,7 @@ def analyze(
     chrono_geo_results, geo_points = run_chronological_and_geospatial_analysis(enriched_records)
 
     metrics = {
-        "release": "v2026.W48",
+        "release": release_tag,
         "reproducibility": {
             "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "random_seed": RANDOM_SEED,
@@ -1166,14 +1168,14 @@ def analyze(
     fig_dir = out_dir / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
 
-    plot_corpus_overview(corpus_overview, fig_dir / "fig1_corpus_regions_periods.png")
+    plot_corpus_overview(corpus_overview, fig_dir / "fig1_corpus_regions_periods.png", release_tag=release_tag)
     plot_morphometric_comparison(morph_results, raw_groups, fig_dir / "fig2_morphometrics_veide_vs_jordbruk.png")
     plot_regional_iconography(regional_results, fig_dir / "fig3_regional_iconography_heatmap.png")
     plot_dual_trace_reliability(qa_results, fig_dir / "fig4_dual_trace_reliability.png")
     plot_chronology_geospatial(chrono_geo_results, geo_points, fig_dir / "fig5_chronology_geospatial.png")
 
     (out_dir / "findings_metrics.json").write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
-    (out_dir / "findings_v2026.W48.md").write_text(build_markdown_report(metrics), encoding="utf-8")
+    (out_dir / f"findings_{release_tag}.md").write_text(build_markdown_report(metrics), encoding="utf-8")
     return metrics
 
 
@@ -1184,6 +1186,7 @@ def main() -> None:
     parser.add_argument("--disagreements", type=Path, default=ROOT / "helleristninger" / "qa" / "dual_trace_disagreements.jsonl")
     parser.add_argument("--gazetteer", type=Path, default=ROOT / "helleristninger" / "metadata" / "site_gazetteer.json")
     parser.add_argument("--out-dir", type=Path, default=ROOT / "helleristninger" / "science")
+    parser.add_argument("--release", type=str, default="v2026.W48")
     args = parser.parse_args()
 
     metrics = analyze(
@@ -1192,6 +1195,7 @@ def main() -> None:
         disagreements_path=args.disagreements,
         gazetteer_path=args.gazetteer,
         out_dir=args.out_dir,
+        release_tag=args.release,
     )
     ov = metrics["corpus_overview"]
     qa = metrics["dual_trace_reliability"]["overall"]
