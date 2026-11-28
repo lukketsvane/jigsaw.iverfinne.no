@@ -82,6 +82,15 @@ payload, figure identity, or batch number:
 
 Respect the documented collection boundaries and preserve existing assets.
 
+The editorial generator also requires the five existing palette styles. It
+refuses to delete an existing named section, skips duplicate specimen cards,
+and links newly created solid paints to the palette. Use a fresh `--output-dir`
+for new scientific content. To refresh existing script wrappers without
+changing their embedded data payloads, use
+`python helleristninger/figma_sync/build_figma_sync.py --refresh-existing`.
+The wrapper tests simulate the API and check JavaScript syntax; they are not
+an instruction to rebuild the live Figma page.
+
 The dataset statistics are recorded in `helleristninger/dataset/dataset_stats.json`.
 The commercial-safe split is a license-metadata filter, not institutional
 clearance for commercial sale.

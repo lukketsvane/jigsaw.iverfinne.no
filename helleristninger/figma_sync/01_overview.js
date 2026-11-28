@@ -8,6 +8,16 @@ if (!page || page.type !== "PAGE") {
 }
 await figma.setCurrentPageAsync(page);
 
+// Refuse to build against an unconfigured palette before changing any nodes.
+const localStyles = await figma.getLocalPaintStylesAsync();
+const palette = new Map();
+for (const name of ["Ink", "Slate", "Muted", "Line", "Paper"]) {
+  const matches = localStyles.filter(s => s.name === name);
+  if (matches.length !== 1 || matches[0].paints.length !== 1 || matches[0].paints[0].type !== "SOLID")
+    throw new Error("Missing or invalid local palette style: " + name);
+  palette.set(name, matches[0].id);
+}
+
 await Promise.all([
   figma.loadFontAsync({ family: "Newsreader", style: "Regular" }),
   figma.loadFontAsync({ family: "Newsreader", style: "SemiBold" }),
@@ -41,7 +51,54 @@ const C = {
   crackRed: { r: 0.863, g: 0.149, b: 0.149 }
 };
 
+const roles = {
+  stoneBg: "Paper", cardBg: "Paper", subtleBg: "Line", viewportBg: "Paper",
+  border: "Line", ink: "Ink", inkSec: "Slate", inkMuted: "Muted",
+  ochre: "Slate", ochreTint: "Line", fjord: "Slate", fjordTint: "Line",
+  pine: "Muted", pineTint: "Line", amber: "Muted", amberTint: "Line",
+  crackRed: "Slate"
+};
+function colorKey(c) {
+  return [c.r, c.g, c.b].map(n => Math.round(n * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+const sourceRoles = new Map(Object.entries(C).map(([key, color]) => [colorKey(color), roles[key]]));
+for (const [hex, name] of Object.entries({
+  "000000": "Ink", "111111": "Ink", "111827": "Ink", "18181B": "Ink",
+  "9A3412": "Slate", "DC2626": "Slate", "6B7280": "Muted",
+  "FFFFFF": "Paper", "F5F4EF": "Paper", "E5E7EB": "Line"
+})) sourceRoles.set(hex, name);
+
 const createdNodeIds = [];
+async function linkCreatedPaintStyles() {
+  // Scope only to newly created nodes, including descendants imported from SVG.
+  const seen = new Set(), pending = [...createdNodeIds];
+  const operations = [];
+  while (pending.length) {
+    const id = pending.pop();
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const n = await figma.getNodeByIdAsync(id);
+    if (!n) throw new Error("Created node missing: " + id);
+    if ("children" in n) for (const child of n.children) pending.push(child.id);
+    for (const [prop, setter] of [["fills", "setFillStyleIdAsync"], ["strokes", "setStrokeStyleIdAsync"]]) {
+      if (!(prop in n) || !Array.isArray(n[prop]) || n[prop].length === 0) continue;
+      const paints = n[prop];
+      if (paints.length !== 1 || paints[0].type !== "SOLID")
+        throw new Error("Unsupported new paint stack on " + n.id);
+      const paint = paints[0];
+      if (paint.visible === false) { operations.push({n, prop, clear: true}); continue; }
+      const role = (paint.opacity ?? 1) < 0.999 ? "Line" : sourceRoles.get(colorKey(paint.color));
+      if (!role || typeof n[setter] !== "function") throw new Error("Unmapped or unsupported paint on " + n.id);
+      operations.push({n, prop, setter, styleId: palette.get(role)});
+    }
+  }
+  for (const op of operations) {
+    if (op.clear) op.n[op.prop] = [];
+    else await op.n[op.setter](op.styleId);
+  }
+  return operations.length;
+}
+
 function track(node) {
   createdNodeIds.push(node.id);
   return node;
@@ -154,11 +211,12 @@ function makeBadge(parent, label, fgColor, bgColor) {
   return b;
 }
 
+function normalizedName(name) {
+  return name.replace(/[\u2013\u2014]/g, "-").replace(/\s+/g, " ").trim().toLowerCase();
+}
 function createEditorialSection(name, x, y, width) {
-  for (const ch of [...page.children]) {
-    if (!PROTECTED_IDS.has(ch.id) && ch.name === name) {
-      ch.remove();
-    }
+  if (page.children.some(ch => normalizedName(ch.name) === normalizedName(name))) {
+    throw new Error("Editorial section already exists; preserve it and use an explicitly reviewed update: " + name);
   }
   const section = track(figma.createSection());
   section.name = name;
@@ -412,9 +470,11 @@ sciCols.layoutSizingVertical = "HUG";
 addKeyValCard(sciCols, "Morphometric: Veideristninger vs Jordbruksristninger", DATA.morpho_rows, 618);
 addKeyValCard(sciCols, "Regional Diversity, Coverage & Limitations", DATA.regional_sci_rows, 618);
 
+const linkedPaintSlots = await linkCreatedPaintStyles();
 section.resizeWithoutConstraints(1400, Math.ceil(root.height));
 return {
   success: true,
+  linkedPaintSlots,
   sectionId: section.id,
   sectionName: section.name,
   bounds: { x: section.x, y: section.y, width: section.width, height: section.height },

@@ -203,6 +203,16 @@ if (!page || page.type !== "PAGE") {
 }
 await figma.setCurrentPageAsync(page);
 
+// Refuse to build against an unconfigured palette before changing any nodes.
+const localStyles = await figma.getLocalPaintStylesAsync();
+const palette = new Map();
+for (const name of ["Ink", "Slate", "Muted", "Line", "Paper"]) {
+  const matches = localStyles.filter(s => s.name === name);
+  if (matches.length !== 1 || matches[0].paints.length !== 1 || matches[0].paints[0].type !== "SOLID")
+    throw new Error("Missing or invalid local palette style: " + name);
+  palette.set(name, matches[0].id);
+}
+
 await Promise.all([
   figma.loadFontAsync({ family: "Newsreader", style: "Regular" }),
   figma.loadFontAsync({ family: "Newsreader", style: "SemiBold" }),
@@ -236,7 +246,54 @@ const C = {
   crackRed: { r: 0.863, g: 0.149, b: 0.149 }
 };
 
+const roles = {
+  stoneBg: "Paper", cardBg: "Paper", subtleBg: "Line", viewportBg: "Paper",
+  border: "Line", ink: "Ink", inkSec: "Slate", inkMuted: "Muted",
+  ochre: "Slate", ochreTint: "Line", fjord: "Slate", fjordTint: "Line",
+  pine: "Muted", pineTint: "Line", amber: "Muted", amberTint: "Line",
+  crackRed: "Slate"
+};
+function colorKey(c) {
+  return [c.r, c.g, c.b].map(n => Math.round(n * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+const sourceRoles = new Map(Object.entries(C).map(([key, color]) => [colorKey(color), roles[key]]));
+for (const [hex, name] of Object.entries({
+  "000000": "Ink", "111111": "Ink", "111827": "Ink", "18181B": "Ink",
+  "9A3412": "Slate", "DC2626": "Slate", "6B7280": "Muted",
+  "FFFFFF": "Paper", "F5F4EF": "Paper", "E5E7EB": "Line"
+})) sourceRoles.set(hex, name);
+
 const createdNodeIds = [];
+async function linkCreatedPaintStyles() {
+  // Scope only to newly created nodes, including descendants imported from SVG.
+  const seen = new Set(), pending = [...createdNodeIds];
+  const operations = [];
+  while (pending.length) {
+    const id = pending.pop();
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const n = await figma.getNodeByIdAsync(id);
+    if (!n) throw new Error("Created node missing: " + id);
+    if ("children" in n) for (const child of n.children) pending.push(child.id);
+    for (const [prop, setter] of [["fills", "setFillStyleIdAsync"], ["strokes", "setStrokeStyleIdAsync"]]) {
+      if (!(prop in n) || !Array.isArray(n[prop]) || n[prop].length === 0) continue;
+      const paints = n[prop];
+      if (paints.length !== 1 || paints[0].type !== "SOLID")
+        throw new Error("Unsupported new paint stack on " + n.id);
+      const paint = paints[0];
+      if (paint.visible === false) { operations.push({n, prop, clear: true}); continue; }
+      const role = (paint.opacity ?? 1) < 0.999 ? "Line" : sourceRoles.get(colorKey(paint.color));
+      if (!role || typeof n[setter] !== "function") throw new Error("Unmapped or unsupported paint on " + n.id);
+      operations.push({n, prop, setter, styleId: palette.get(role)});
+    }
+  }
+  for (const op of operations) {
+    if (op.clear) op.n[op.prop] = [];
+    else await op.n[op.setter](op.styleId);
+  }
+  return operations.length;
+}
+
 function track(node) {
   createdNodeIds.push(node.id);
   return node;
@@ -349,11 +406,12 @@ function makeBadge(parent, label, fgColor, bgColor) {
   return b;
 }
 
+function normalizedName(name) {
+  return name.replace(/[\u2013\u2014]/g, "-").replace(/\s+/g, " ").trim().toLowerCase();
+}
 function createEditorialSection(name, x, y, width) {
-  for (const ch of [...page.children]) {
-    if (!PROTECTED_IDS.has(ch.id) && ch.name === name) {
-      ch.remove();
-    }
+  if (page.children.some(ch => normalizedName(ch.name) === normalizedName(name))) {
+    throw new Error("Editorial section already exists; preserve it and use an explicitly reviewed update: " + name);
   }
   const section = track(figma.createSection());
   section.name = name;
@@ -612,9 +670,11 @@ sciCols.layoutSizingVertical = "HUG";
 addKeyValCard(sciCols, "Morphometric: Veideristninger vs Jordbruksristninger", DATA.morpho_rows, 618);
 addKeyValCard(sciCols, "Regional Diversity, Coverage & Limitations", DATA.regional_sci_rows, 618);
 
+const linkedPaintSlots = await linkCreatedPaintStyles();
 section.resizeWithoutConstraints(1400, Math.ceil(root.height));
 return {
   success: true,
+  linkedPaintSlots,
   sectionId: section.id,
   sectionName: section.name,
   bounds: { x: section.x, y: section.y, width: section.width, height: section.height },
@@ -669,9 +729,11 @@ grid.resize(1304, 100);
 grid.layoutSizingHorizontal = "FIXED";
 grid.layoutSizingVertical = "HUG";
 
+const linkedPaintSlots = await linkCreatedPaintStyles();
 section.resizeWithoutConstraints(1400, Math.ceil(root.height));
 return {
   success: true,
+  linkedPaintSlots,
   sectionId: section.id,
   rootId: root.id,
   gridId: grid.id,
@@ -686,16 +748,23 @@ def build_specimens_batch_js(batch_specs: list[dict]) -> str:
     body = r"""
 const SPECS = __PAYLOAD__;
 const SECTION_NAME = "True-Scale Multi-Layer Specimens (mm)";
-const section = page.children.find(n => n.type === "SECTION" && n.name === SECTION_NAME && !PROTECTED_IDS.has(n.id));
-if (!section) throw new Error("Section not found: " + SECTION_NAME);
+const candidates = page.children.filter(n => n.type === "SECTION" &&
+  normalizedName(n.name) === normalizedName(SECTION_NAME) && !PROTECTED_IDS.has(n.id));
+if (candidates.length !== 1) throw new Error("Expected one editable specimen section: " + SECTION_NAME);
+const section = candidates[0];
 const root = section.findOne(n => n.type === "FRAME" && n.name === "ContentRoot");
 const grid = section.findOne(n => n.type === "FRAME" && n.name === "SpecimenGrid");
 if (!root || !grid) throw new Error("SpecimenGrid or ContentRoot not found");
 
 const importedSummary = [];
+const existingCards = new Set(grid.children.map(n => n.name));
+const skippedSpecimens = [];
 
 for (const s of SPECS) {
-  const card = makeCard(grid, "Specimen/" + s.figure_id, { pad: 20, gap: 14, width: 640 });
+  const name = "Specimen/" + s.figure_id;
+  if (existingCards.has(name)) { skippedSpecimens.push(s.figure_id); continue; }
+  existingCards.add(name);
+  const card = makeCard(grid, name, { pad: 20, gap: 14, width: 640 });
 
   const badgeRow = track(figma.createAutoLayout("HORIZONTAL", { name: "Badges", itemSpacing: 8 }));
   badgeRow.fills = [];
@@ -812,10 +881,13 @@ for (const s of SPECS) {
   importedSummary.push({ figure_id: s.figure_id, svgNodeId: svgNode.id, layers: layerNames });
 }
 
+const linkedPaintSlots = await linkCreatedPaintStyles();
 section.resizeWithoutConstraints(1400, Math.ceil(root.height));
 return {
   success: true,
+  linkedPaintSlots,
   imported: importedSummary,
+  skipped: skippedSpecimens,
   sectionBounds: { x: section.x, y: section.y, width: section.width, height: section.height },
   createdCount: createdNodeIds.length
 };
@@ -897,9 +969,11 @@ for (const d of DATA.dirs) {
   });
 }
 
+const linkedPaintSlots = await linkCreatedPaintStyles();
 section.resizeWithoutConstraints(1400, Math.ceil(root.height));
 return {
   success: true,
+  linkedPaintSlots,
   sectionId: section.id,
   sectionName: section.name,
   bounds: { x: section.x, y: section.y, width: section.width, height: section.height },
@@ -937,9 +1011,11 @@ midRow.layoutSizingVertical = "HUG";
 addKeyValCard(midRow, "Dating Methods (9000 BCE–500 CE)", DATA.dating_rows, 642, ["CHRONOLOGY ENGINE", "ochre", "ochreTint"]);
 addKeyValCard(midRow, "Nordic Sites, Parquet & Explorer Splits", DATA.dataset_rows, 642, ["HUGGING FACE READY", "pine", "pineTint"]);
 
+const linkedPaintSlots = await linkCreatedPaintStyles();
 section.resizeWithoutConstraints(1400, Math.ceil(root.height));
 return {
   success: true,
+  linkedPaintSlots,
   sectionId: section.id,
   sectionName: section.name,
   bounds: { x: section.x, y: section.y, width: section.width, height: section.height },
@@ -1172,10 +1248,61 @@ def _extract_regional_rows(findings: dict, cov: dict) -> list[dict]:
     return rows[:8]
 
 
+def refresh_existing_scripts(directory: Path = OUT_DIR) -> dict:
+    """Refresh wrappers around existing payloads without rebuilding scientific data."""
+    manifest_path = directory / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    outputs = {}
+    seen = set()
+    for entry in manifest["scripts"]:
+        name = entry["file"]
+        if name in seen or Path(name).name != name or not re.fullmatch(r"[A-Za-z0-9_]+\.js", name):
+            raise ValueError(f"Unsafe or duplicate editorial script name: {name}")
+        seen.add(name)
+        previous = (directory / name).read_text(encoding="utf-8")
+        if len(previous) != entry["chars"]:
+            raise ValueError(f"Manifest size mismatch: {name}")
+        if name == "02a_specimens_shell.js":
+            content = build_specimens_shell_js(manifest["wave"].upper())
+        else:
+            marker = "SPECS" if name.startswith("02b_specimens_batch") else "DATA"
+            match = re.search(r"^const " + marker + r" = (.+);$", previous, re.MULTILINE)
+            if not match:
+                raise ValueError(f"Missing payload in {name}")
+            payload = json.loads(match.group(1))
+            if name == "01_overview.js":
+                content = build_overview_js(payload)
+            elif re.fullmatch(r"02b_specimens_batch[0-9]+\.js", name):
+                content = build_specimens_batch_js(payload)
+            elif name == "03_puzzle750.js":
+                content = build_puzzle750_js(payload)
+            elif name == "04_chronology_dataset.js":
+                content = build_chronology_dataset_js(payload)
+            else:
+                raise ValueError(f"Unrecognized editorial script {name}")
+        if len(content) > MAX_SCRIPT_CHARS:
+            raise ValueError(f"Refreshed script exceeds safe size: {name}")
+        outputs[name] = content
+        entry.update(chars=len(content), bytes_utf8=len(content.encode("utf-8")))
+    for name, content in outputs.items():
+        path = directory / name
+        if path.read_text(encoding="utf-8") != content:
+            temp = path.with_suffix(".js.tmp")
+            temp.write_text(content, encoding="utf-8", newline="\n")
+            temp.replace(path)
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8", newline="\n")
+    return manifest
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--wave", default="wave1")
+    parser.add_argument("--refresh-existing", action="store_true")
+    parser.add_argument("--output-dir", type=Path, default=OUT_DIR)
     args = parser.parse_args()
+    if args.refresh_existing:
+        print(json.dumps(refresh_existing_scripts(args.output_dir), indent=2))
+        return
 
     overview_data, specimens, puzzle_data, chrono_data = gather_verified_data(args.wave)
 
@@ -1210,13 +1337,18 @@ def main() -> None:
         "scripts": [],
     }
     for fname, content in scripts:
-        if len(content) > 65000:
+        if len(content) > MAX_SCRIPT_CHARS:
             raise ValueError(f"Generated script {fname} exceeds safe size ({len(content)} chars)")
-        out_path = OUT_DIR / fname
-        out_path.write_text(content, encoding="utf-8")
         manifest["scripts"].append({"file": fname, "chars": len(content), "bytes_utf8": len(content.encode("utf-8"))})
-
-    (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    outputs = dict(scripts)
+    outputs["manifest.json"] = json.dumps(manifest, indent=2)
+    for name, content in outputs.items():
+        path = args.output_dir / name
+        if path.exists() and path.read_text(encoding="utf-8") != content:
+            raise FileExistsError(f"Refusing to overwrite {path}; use a fresh --output-dir")
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    for name, content in outputs.items():
+        (args.output_dir / name).write_text(content, encoding="utf-8", newline="\n")
     print("Generated Figma sync scripts:", json.dumps(manifest, indent=2))
 
 
