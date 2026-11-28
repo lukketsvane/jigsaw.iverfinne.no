@@ -270,7 +270,7 @@ def test_end_to_end_pipeline_science_and_disagreement_logging(tmp_path: Path) ->
         metadata_dir=meta_dir,
         record_dir=base / "scientific_record",
         qa_dir=base / "qa",
-        taxonomy_path=Path(__file__).resolve().parent.parent.parent / "hellerisninger" / "taxonomy.json",
+        taxonomy_path=Path(__file__).resolve().parent.parent / "taxonomy.json",
         qa_min_fraction=0.50,  # Force multiple dual-trace QA runs across regions
     )
 
@@ -325,7 +325,7 @@ def test_end_to_end_pipeline_science_and_disagreement_logging(tmp_path: Path) ->
         metadata_dir=meta_dir,
         record_dir=base / "scientific_record",
         qa_dir=base / "qa",
-        taxonomy_path=Path(__file__).resolve().parent.parent.parent / "hellerisninger" / "taxonomy.json",
+        taxonomy_path=Path(__file__).resolve().parent.parent / "taxonomy.json",
         qa_min_fraction=0.50,
         reuse_existing=True,
     )

@@ -1,0 +1,19 @@
+{
+  "out_dir": "runs\\helleristning-750",
+  "elapsed_seconds": 1953.9,
+  "piece_count": 750,
+  "dimensions_mm": [
+    970.65,
+    680.4
+  ],
+  "digital_screen_pass": true,
+  "lock_margin_mm": 3.421875,
+  "worst_tip_loss_mm": 5.9274,
+  "min_segment_mm": 0.06037,
+  "mean_iou": 0.7209,
+  "min_iou": 0.354,
+  "mean_fidelity": 0.7667,
+  "min_fidelity": 0.3746,
+  "zero_filler_verified": true,
+  "all_commercial_ok_flagged": true
+}

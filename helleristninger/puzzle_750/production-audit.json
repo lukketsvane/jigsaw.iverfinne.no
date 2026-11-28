@@ -1,0 +1,58 @@
+{
+  "geometry_pass": true,
+  "failed_geometry_gates": [],
+  "n": 750,
+  "outline_bounds_mm": [
+    0.0,
+    0.0,
+    970.65,
+    680.4
+  ],
+  "outline_area_mm2": 438190.2954,
+  "min_segment_mm": 0.06037,
+  "min_segment_gate_mm": 0.05,
+  "lock_margin_mm": 3.421875,
+  "unlocked_directions_at_1mm": 0,
+  "unlocked_directions_at_2mm": 0,
+  "unlocked_directions_at_3mm": 0,
+  "kerf_0.10": {
+    "kerf_pass": 750,
+    "neck_pass": 750,
+    "kerf_failed_faces": [],
+    "neck_failed_faces": []
+  },
+  "kerf_0.15": {
+    "kerf_pass": 750,
+    "neck_pass": 750,
+    "kerf_failed_faces": [],
+    "neck_failed_faces": []
+  },
+  "kerf_0.20": {
+    "kerf_pass": 750,
+    "neck_pass": 750,
+    "kerf_failed_faces": [],
+    "neck_failed_faces": []
+  },
+  "kerf_0.25": {
+    "kerf_pass": 750,
+    "neck_pass": 750,
+    "kerf_failed_faces": [],
+    "neck_failed_faces": []
+  },
+  "worst_tip_loss_mm": 5.9274,
+  "pieces_tip_loss_over_3mm": 265,
+  "pieces_tip_loss_over_6mm": 0,
+  "translation_unblocked_by_distance": {
+    "0.5": 6,
+    "1.0": 0,
+    "2.0": 0,
+    "3.0": 0
+  },
+  "rigid_pieces_rot4": null,
+  "rigid_pieces_trans3": null,
+  "zero_filler_verified": true,
+  "all_commercial_ok_flagged": true,
+  "digital_screen_pass": true,
+  "physical_test": "not performed",
+  "commercial_release": "not cleared \u2014 requires physical cutting test, safety confirmation, and legal rights sign-off"
+}

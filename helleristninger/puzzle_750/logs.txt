@@ -1,0 +1,54 @@
+[   0.0s] Loading catalog docs\helleristning-750\selected-750-catalog.json
+[  13.9s] Loaded 750 verified commercial_ok rock-art motifs (ZERO NC-SA, ZERO filler)
+[  34.5s]   docked 150/750 motifs (13.0s)
+[  50.4s]   docked 300/750 motifs (28.9s)
+[  71.7s]   docked 450/750 motifs (50.2s)
+[  98.8s]   docked 600/750 motifs (77.3s)
+[ 134.0s]   docked 750/750 motifs (112.6s)
+[ 134.1s]   zero-overlap hole-aware docking done: 750 motifs, bounds=982.5x692.5mm, organic_fill=0.715 (112.6s)
+[ 144.7s]   compact    0 E=1.092 overlap_mm2=762.5
+[ 147.0s]   compact   50 E=0.745 overlap_mm2=5843.8
+[ 149.2s]   compact  100 E=0.739 overlap_mm2=4718.8
+[ 151.5s]   compact  150 E=0.755 overlap_mm2=3971.9
+[ 153.6s]   compact  199 E=0.772 overlap_mm2=3304.7
+[ 156.1s]   restart 0: organic_covered=0.762 rms_gap=0.57mm overlap=5841.0mm2 max_ovl_depth=1.83mm score=5.517 (134.7s)
+[ 167.3s]   docked 150/750 motifs (11.1s)
+[ 180.3s]   docked 300/750 motifs (24.1s)
+[ 197.6s]   docked 450/750 motifs (41.5s)
+[ 217.5s]   docked 600/750 motifs (61.3s)
+[ 243.0s]   docked 750/750 motifs (86.8s)
+[ 243.0s]   zero-overlap hole-aware docking done: 750 motifs, bounds=985.0x695.0mm, organic_fill=0.713 (86.8s)
+[ 258.4s]   restart 1: organic_covered=0.763 rms_gap=0.62mm overlap=5724.0mm2 max_ovl_depth=1.79mm score=5.509 (102.3s)
+[ 258.6s] Partitioning 750 motifs on 2217x1571 grid (px=0.45mm, window=285x285, bay=18.0)
+[ 322.8s] Extracted PlanarPartition: 750 faces, 2246 edges, bounds=970.7x680.4mm (64.4s)
+[ 337.2s] Repair pass 1: 75 pieces to fix (neck_fails=21, tips>6.0mm=56)
+[ 948.0s] Repair pass 2: 41 pieces to fix (neck_fails=6, tips>6.0mm=35)
+[1233.2s] Repair pass 3: 17 pieces to fix (neck_fails=2, tips>6.0mm=15)
+[1309.7s] Repair pass 4: 5 pieces to fix (neck_fails=0, tips>6.0mm=5)
+[1402.9s] Repair complete: 79 edits, remaining neck_fails=0, tips>6.0mm=0, worst_tip=5.93mm (1080.1s)
+[1403.9s] Locking 750 pieces via 360-deg SCC graph: 72/72 coarse directions unlocked at 3.45mm
+[1511.1s]   proposal pool built: 1476 candidate seams from 1976 edges (108.1s)
+[1532.0s] Locking finished: 44 tabs added, lock_margin=3.422mm, unlocked@3mm=0 (129.0s)
+[1567.6s] Repair complete: 0 edits, remaining neck_fails=0, tips>6.0mm=0, worst_tip=5.93mm (34.4s)
+[1582.3s] Area-ratio rebalance: 1 edits, ratio=3.849 (target <= 3.85)
+[1593.3s] Micro-segment cleanup: min_segment_mm=0.0604mm (>= 0.05mm)
+[1593.4s] Exporting common-line SVG bundle (cut.svg, partition.json, quality.json)...
+Exported bundle to: runs\helleristning-750
+All hard gates passed: True
+  gate[piece_count_exact] = True
+  gate[all_faces_valid] = True
+  gate[no_interior_holes] = True
+  gate[coverage_exact] = True
+  gate[no_overlaps] = True
+  gate[planar_edge_incidence] = True
+  gate[no_slivers_or_tiny_segments] = True
+  gate[kerf_erosion_survival] = True
+  gate[neck_thickness_survival] = True
+  gate[interlocking_pass] = True
+  gate[required_bundle_files_present] = True
+  gate[cut_svg_mm_units] = True
+  gate[cut_svg_no_labels_or_fills] = True
+  gate[cut_svg_unique_edges_no_duplicates] = True
+  gate[cut_svg_reimport_exact_n] = True
+  gate[cut_svg_reimport_coverage] = True
+  gate[cut_vs_pieces_svg_correspondence] = True

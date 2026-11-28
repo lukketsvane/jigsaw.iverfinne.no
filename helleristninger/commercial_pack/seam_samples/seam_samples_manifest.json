@@ -1,0 +1,199 @@
+{
+  "source_partition": "runs/helleristning-750/partition.json",
+  "preview_contact_sheet": "runs/helleristning-750-commercial/seam_samples/seam_samples_preview.png",
+  "sample_count": 6,
+  "samples": [
+    {
+      "sample_index": 1,
+      "svg_path": "runs/helleristning-750-commercial/seam_samples/seam_sample_01.svg",
+      "preview_png_path": "runs/helleristning-750-commercial/seam_samples/seam_sample_01_preview.png",
+      "target_piece_number": 127,
+      "target_asset_id": "helleristning_01560",
+      "cluster_piece_numbers": [
+        127,
+        724,
+        738
+      ],
+      "width_mm": 81.95,
+      "height_mm": 72.88,
+      "interior_seam_count": 2,
+      "exterior_edge_count": 13,
+      "target_stress_metrics": {
+        "face_idx": 126,
+        "face_id": 126,
+        "asset_id": "helleristning_01560",
+        "motif_class": "bronze_age_ship",
+        "stress_score": 17.9318,
+        "tip_loss_mm": 4.728,
+        "core_survival": 0.415,
+        "max_inscribed_diam_mm": 8.944,
+        "secondary_lobe_mm2": 13.671,
+        "neck_pass": true,
+        "worst_tip_mm": [
+          879.0242,
+          415.7527
+        ]
+      }
+    },
+    {
+      "sample_index": 2,
+      "svg_path": "runs/helleristning-750-commercial/seam_samples/seam_sample_02.svg",
+      "preview_png_path": "runs/helleristning-750-commercial/seam_samples/seam_sample_02_preview.png",
+      "target_piece_number": 181,
+      "target_asset_id": "helleristning_01613",
+      "cluster_piece_numbers": [
+        181,
+        691,
+        232
+      ],
+      "width_mm": 117.35,
+      "height_mm": 75.01,
+      "interior_seam_count": 2,
+      "exterior_edge_count": 14,
+      "target_stress_metrics": {
+        "face_idx": 180,
+        "face_id": 180,
+        "asset_id": "helleristning_01613",
+        "motif_class": "bronze_age_ship",
+        "stress_score": 17.6002,
+        "tip_loss_mm": 4.452,
+        "core_survival": 0.4535,
+        "max_inscribed_diam_mm": 9.899,
+        "secondary_lobe_mm2": 19.907,
+        "neck_pass": true,
+        "worst_tip_mm": [
+          699.1781,
+          565.4607
+        ]
+      }
+    },
+    {
+      "sample_index": 3,
+      "svg_path": "runs/helleristning-750-commercial/seam_samples/seam_sample_03.svg",
+      "preview_png_path": "runs/helleristning-750-commercial/seam_samples/seam_sample_03_preview.png",
+      "target_piece_number": 356,
+      "target_asset_id": "helleristning_01035",
+      "cluster_piece_numbers": [
+        356,
+        428,
+        147
+      ],
+      "width_mm": 119.36,
+      "height_mm": 94.62,
+      "interior_seam_count": 2,
+      "exterior_edge_count": 11,
+      "target_stress_metrics": {
+        "face_idx": 355,
+        "face_id": 355,
+        "asset_id": "helleristning_01035",
+        "motif_class": "unclassified_motif",
+        "stress_score": 17.4013,
+        "tip_loss_mm": 5.702,
+        "core_survival": 0.6183,
+        "max_inscribed_diam_mm": 18.385,
+        "secondary_lobe_mm2": 20.043,
+        "neck_pass": true,
+        "worst_tip_mm": [
+          117.7933,
+          497.5003
+        ]
+      }
+    },
+    {
+      "sample_index": 4,
+      "svg_path": "runs/helleristning-750-commercial/seam_samples/seam_sample_04.svg",
+      "preview_png_path": "runs/helleristning-750-commercial/seam_samples/seam_sample_04_preview.png",
+      "target_piece_number": 414,
+      "target_asset_id": "helleristning_01059",
+      "cluster_piece_numbers": [
+        414,
+        199,
+        92
+      ],
+      "width_mm": 83.11,
+      "height_mm": 79.6,
+      "interior_seam_count": 3,
+      "exterior_edge_count": 12,
+      "target_stress_metrics": {
+        "face_idx": 413,
+        "face_id": 413,
+        "asset_id": "helleristning_01059",
+        "motif_class": "unclassified_motif",
+        "stress_score": 17.1491,
+        "tip_loss_mm": 4.558,
+        "core_survival": 0.4876,
+        "max_inscribed_diam_mm": 10.63,
+        "secondary_lobe_mm2": 18.376,
+        "neck_pass": true,
+        "worst_tip_mm": [
+          113.5479,
+          286.9197
+        ]
+      }
+    },
+    {
+      "sample_index": 5,
+      "svg_path": "runs/helleristning-750-commercial/seam_samples/seam_sample_05.svg",
+      "preview_png_path": "runs/helleristning-750-commercial/seam_samples/seam_sample_05_preview.png",
+      "target_piece_number": 115,
+      "target_asset_id": "helleristning_00139",
+      "cluster_piece_numbers": [
+        115,
+        517,
+        670
+      ],
+      "width_mm": 91.78,
+      "height_mm": 117.09,
+      "interior_seam_count": 3,
+      "exterior_edge_count": 13,
+      "target_stress_metrics": {
+        "face_idx": 114,
+        "face_id": 114,
+        "asset_id": "helleristning_00139",
+        "motif_class": "quadruped_other",
+        "stress_score": 17.1236,
+        "tip_loss_mm": 5.23,
+        "core_survival": 0.4163,
+        "max_inscribed_diam_mm": 8.944,
+        "secondary_lobe_mm2": 0.0,
+        "neck_pass": true,
+        "worst_tip_mm": [
+          208.3916,
+          149.7219
+        ]
+      }
+    },
+    {
+      "sample_index": 6,
+      "svg_path": "runs/helleristning-750-commercial/seam_samples/seam_sample_06.svg",
+      "preview_png_path": "runs/helleristning-750-commercial/seam_samples/seam_sample_06_preview.png",
+      "target_piece_number": 610,
+      "target_asset_id": "helleristning_00879",
+      "cluster_piece_numbers": [
+        610,
+        294,
+        379
+      ],
+      "width_mm": 84.45,
+      "height_mm": 87.73,
+      "interior_seam_count": 3,
+      "exterior_edge_count": 15,
+      "target_stress_metrics": {
+        "face_idx": 609,
+        "face_id": 609,
+        "asset_id": "helleristning_00879",
+        "motif_class": "unclassified_motif",
+        "stress_score": 17.0925,
+        "tip_loss_mm": 5.649,
+        "core_survival": 0.4866,
+        "max_inscribed_diam_mm": 10.817,
+        "secondary_lobe_mm2": 0.0,
+        "neck_pass": true,
+        "worst_tip_mm": [
+          216.2759,
+          276.6426
+        ]
+      }
+    }
+  ]
+}

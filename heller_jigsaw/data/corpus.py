@@ -1,4 +1,4 @@
-"""Load curated Nordic helleristninger silhouettes from `hellerisninger/processed/catalog.json`.
+"""Load curated Nordic helleristninger silhouettes from `helleristninger/jigsaw_corpus/processed/catalog.json`.
 
 Also includes clean synthetic Nordic rock-art test silhouettes strictly for unit tests.
 """
@@ -69,8 +69,25 @@ def compute_sdf_from_mask(mask: np.ndarray) -> np.ndarray:
     return (d_out - d_in).astype(np.float32)
 
 
+def _remap_legacy_path(path: Path) -> Path:
+    """Transparently remap legacy `hellerisninger/` and `docs/helleristning-750/` paths into `helleristninger/`."""
+    if path.exists():
+        return path
+    repo_root = Path(__file__).resolve().parents[2]
+    norm = path.as_posix().lstrip("./")
+    if norm.startswith("hellerisninger/"):
+        cand = repo_root / "helleristninger" / "jigsaw_corpus" / norm[len("hellerisninger/"):]
+        if cand.exists():
+            return cand
+    if norm.startswith("docs/helleristning-750/"):
+        cand = repo_root / "helleristninger" / "docs" / norm[len("docs/helleristning-750/"):]
+        if cand.exists():
+            return cand
+    return path
+
+
 def resolve_recorded_path(value: str | Path) -> Path:
-    path = Path(value)
+    path = _remap_legacy_path(Path(value))
     if path.exists():
         return path
     recorded = PureWindowsPath(str(value))
@@ -80,7 +97,7 @@ def resolve_recorded_path(value: str | Path) -> Path:
             if part.casefold() == "jigsaw.iverfinne.no":
                 suffix = parts[i + 1:]
                 if ".." not in suffix:
-                    candidate = Path(__file__).resolve().parents[2].joinpath(*suffix)
+                    candidate = _remap_legacy_path(Path(__file__).resolve().parents[2].joinpath(*suffix))
                     if candidate.exists():
                         return candidate
     return path
@@ -88,12 +105,15 @@ def resolve_recorded_path(value: str | Path) -> Path:
 
 def _resolve_asset_path(base_dir: Path, rel_path: str) -> Path:
     p = resolve_recorded_path(rel_path)
-    if p.is_absolute() and p.exists():
+    if p.exists():
         return p
-    for root in (base_dir, base_dir.parent, base_dir.parent.parent):
-        cand = root / rel_path
-        if cand.exists():
-            return cand
+    rel_clean = str(rel_path).replace("\\", "/").lstrip("./")
+    if rel_clean.startswith("hellerisninger/"):
+        rel_clean = rel_clean[len("hellerisninger/"):]
+    for root in (base_dir, base_dir.parent, base_dir.parent.parent, Path(__file__).resolve().parents[2] / "helleristninger" / "jigsaw_corpus"):
+        for cand in (root / rel_path, root / rel_clean):
+            if cand.exists():
+                return cand
     return base_dir / rel_path
 
 

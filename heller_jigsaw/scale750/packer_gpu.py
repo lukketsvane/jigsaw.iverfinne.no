@@ -73,7 +73,7 @@ def get_device(prefer_cuda: bool = True) -> torch.device:
 
 def load_selected_catalog(
     catalog_path: str | Path,
-    base_catalog_path: str | Path = "hellerisninger/processed/catalog.json",
+    base_catalog_path: str | Path = "helleristninger/jigsaw_corpus/processed/catalog.json",
     enforce_commercial: bool = True,
 ) -> Tuple[List[MotifAsset], List[Dict[str, Any]], Path]:
     """Load an ordered motif catalog (either standard catalog.json or curated selected-750-catalog.json)."""

@@ -45,7 +45,7 @@ Run these commands from the repository root on Windows with the existing virtual
 
 Open `pieces_contact_sheet.png` to compare the carved motifs with the generated pieces, or `pieces_unlabeled_sheet.png` to judge recognition from the outlines alone. `cut.svg` contains the shared cut lines in millimetres. `quality.json` records the geometry and SVG checks. `metrics.csv` records silhouette overlap per piece. The recognizer checkpoint and its held-out evaluation are written to the encoder output folder.
 
-The [corpus pipeline](hellerisninger/pipeline/README.md) builds the catalog and masks. Add `--synthetic` to exercise generation with built-in test shapes.
+The [corpus pipeline](helleristninger/jigsaw_corpus/pipeline/README.md) builds the catalog and masks. Add `--synthetic` to exercise generation with built-in test shapes.
 
 ## APHEX PathNet
 

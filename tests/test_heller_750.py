@@ -55,7 +55,9 @@ def test_sparse_audit_exact_parity_vs_production_audit() -> None:
 
 def test_end_to_end_small_gpu_pipeline(tmp_path: Path) -> None:
     """Run the complete scale750 pipeline on 16 synthetic/real commercial motifs and verify all hard gates."""
-    cat_path = ROOT / "hellerisninger" / "processed" / "catalog.json"
+    cat_path = ROOT / "helleristninger" / "jigsaw_corpus" / "processed" / "catalog.json"
+    if not cat_path.exists():
+        cat_path = ROOT / "hellerisninger" / "processed" / "catalog.json"
     if not cat_path.exists():
         pytest.skip("Processed hellerisninger catalog not available")
     rows = json.loads(cat_path.read_text(encoding="utf-8"))

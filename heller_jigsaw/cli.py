@@ -485,7 +485,7 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--height-mm", type=float, default=None, help="Optional target height in mm")
     g.add_argument("--outline", type=str, default="organic", help="circle | rectangle | organic | <path.svg>")
     g.add_argument("--seed", type=int, default=42, help="Random seed")
-    g.add_argument("--corpus", type=str, default="hellerisninger/processed/catalog.json", help="Path to processed catalog.json")
+    g.add_argument("--corpus", type=str, default="helleristninger/jigsaw_corpus/processed/catalog.json", help="Path to processed catalog.json")
     source = g.add_mutually_exclusive_group()
     source.add_argument("--synthetic", action="store_true", help="Use built-in synthetic Nordic test motifs")
     source.add_argument("--shape-model", help="Sample motifs from a trained conditional SDF VAE (.pt)")
@@ -525,7 +525,7 @@ def build_parser() -> argparse.ArgumentParser:
     e.set_defaults(func=cmd_evaluate)
 
     t = sub.add_parser("train-encoder", help="Train & evaluate Model A silhouette recognizer on leak-free splits")
-    t.add_argument("--corpus", type=str, default="hellerisninger/processed/catalog.json")
+    t.add_argument("--corpus", type=str, default="helleristninger/jigsaw_corpus/processed/catalog.json")
     t.add_argument("--out", "-o", type=str, default="runs/encoder_baseline")
     t.add_argument("--epochs", type=int, default=24)
     t.add_argument("--batch-size", type=int, default=32)
@@ -539,7 +539,7 @@ def build_parser() -> argparse.ArgumentParser:
     t.set_defaults(func=cmd_train_encoder)
 
     s = sub.add_parser("train-shapes", help="Train a conditional generator on animal silhouettes")
-    s.add_argument("--corpus", default="hellerisninger/processed/catalog.json")
+    s.add_argument("--corpus", default="helleristninger/jigsaw_corpus/processed/catalog.json")
     s.add_argument("--out", "-o", default="runs/animal-shapes-42")
     s.add_argument("--epochs", type=int, default=120)
     s.add_argument("--batch-size", type=int, default=32)

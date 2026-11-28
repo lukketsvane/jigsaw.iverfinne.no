@@ -291,7 +291,7 @@ def build_puzzle(
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build 750-piece all-figurative Helleristning wooden jigsaw")
-    ap.add_argument("--catalog", type=Path, default=Path("docs/helleristning-750/selected-750-catalog.json"))
+    ap.add_argument("--catalog", type=Path, default=Path("helleristninger/docs/selected-750-catalog.json"))
     ap.add_argument("--out", type=Path, default=Path("runs/helleristning-750"))
     ap.add_argument("--width-mm", type=float, default=860.0)
     ap.add_argument("--height-mm", type=float, default=570.0)

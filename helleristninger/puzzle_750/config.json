@@ -1,0 +1,35 @@
+{
+  "engine": "heller_jigsaw.scale750",
+  "version": "0.1.0",
+  "edition": "Helleristning 750 Exclusive Wooden Jigsaw",
+  "timestamp_utc": "2026-11-28T11:23:18.289097+00:00",
+  "seed": 750,
+  "num_pieces": 750,
+  "outline_type": "edge_extended_organic",
+  "dimensions_mm": [
+    970.65,
+    680.4
+  ],
+  "kerf_mm": 0.15,
+  "min_neck_mm": 3.0,
+  "max_tip_mm": 6.0,
+  "min_segment_mm_gate": 0.05,
+  "bay_penalty": 18.0,
+  "eikonal_px_mm": 0.45,
+  "corpus_source": "docs\\helleristning-750\\selected-750-catalog.json",
+  "catalog_sha256": "dbc69785c85c3dcf1822f76e793cee33775627b83f58fc2102485ab415e2e1ba",
+  "packing_metrics": {
+    "organic_covered": 0.7632804628151569,
+    "rms_gap_mm": 0.6223726272583008,
+    "max_gap_mm": 11.267611503601074,
+    "overlap_mm2": 5724.0,
+    "max_overlap_depth_mm": 1.7934993505477905,
+    "packing_score": 5.509403370955162,
+    "packing_seconds": 244.56
+  },
+  "locking_tabs_added": 44,
+  "pre_lock_repairs": 79,
+  "post_lock_repairs": 0,
+  "area_rebalances": 1,
+  "zero_filler": true
+}

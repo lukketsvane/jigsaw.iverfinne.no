@@ -1,0 +1,18 @@
+{
+  "kerf_mm": 0.25,
+  "directions": 360,
+  "displacements_mm": [
+    0.5,
+    1.0,
+    2.0,
+    3.0
+  ],
+  "intersection_area_threshold_mm2": 0.01,
+  "unblocked_directions_by_distance": {
+    "0.5": 6,
+    "1.0": 0,
+    "2.0": 0,
+    "3.0": 0
+  },
+  "all_proper_groups_blocked_within_3mm": true
+}

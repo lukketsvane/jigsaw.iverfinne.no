@@ -40,7 +40,7 @@ if str(ROOT) not in sys.path:
 from heller_jigsaw.data.corpus import load_corpus_catalog, load_motif_asset  # noqa: E402
 from scripts import build_commercial_pack as bcp  # noqa: E402
 
-DOCS_DIR = ROOT / "docs" / "helleristning-750"
+DOCS_DIR = ROOT / "helleristninger" / "docs"
 COMM_DIR = ROOT / "runs" / "helleristning-750-commercial"
 LIVE_RUN_DIR = ROOT / "runs" / "helleristning-750"
 LIVE_PARTITION = LIVE_RUN_DIR / "partition.json"

@@ -1,0 +1,91 @@
+{
+  "generated_utc": "2026-11-28T14:31:23Z",
+  "consolidated_root": "helleristninger",
+  "legacy_paths_moved_to_helleristninger": true,
+  "runs_build_outputs_mirrored": true,
+  "folders": {
+    "puzzle_750": {
+      "source_repo_path": "runs/helleristning-750",
+      "consolidated_path": "helleristninger/puzzle_750",
+      "mode": "mirrored_copy",
+      "file_count": 1535,
+      "total_bytes": 31260892
+    },
+    "commercial_pack": {
+      "source_repo_path": "runs/helleristning-750-commercial",
+      "consolidated_path": "helleristninger/commercial_pack",
+      "mode": "mirrored_copy",
+      "file_count": 18,
+      "total_bytes": 964474
+    },
+    "docs": {
+      "legacy_repo_path": "docs/helleristning-750",
+      "consolidated_path": "helleristninger/docs",
+      "mode": "physical_move",
+      "file_count": 53,
+      "total_bytes": 17413074
+    },
+    "jigsaw_corpus": {
+      "legacy_repo_path": "hellerisninger",
+      "consolidated_path": "helleristninger/jigsaw_corpus",
+      "mode": "physical_move",
+      "file_count": 6814,
+      "total_bytes": 1508525510
+    },
+    "sources": {
+      "consolidated_path": "helleristninger/sources",
+      "file_count": 4927,
+      "total_bytes": 8579764785
+    },
+    "metadata": {
+      "consolidated_path": "helleristninger/metadata",
+      "file_count": 12,
+      "total_bytes": 1077760
+    },
+    "scientific_record": {
+      "consolidated_path": "helleristninger/scientific_record",
+      "file_count": 14749,
+      "total_bytes": 192664314
+    },
+    "qa": {
+      "consolidated_path": "helleristninger/qa",
+      "file_count": 3,
+      "total_bytes": 634094
+    },
+    "pipeline_science": {
+      "consolidated_path": "helleristninger/pipeline_science",
+      "file_count": 17,
+      "total_bytes": 591488
+    },
+    "science": {
+      "consolidated_path": "helleristninger/science",
+      "file_count": 14,
+      "total_bytes": 1350639
+    },
+    "dataset": {
+      "consolidated_path": "helleristninger/dataset",
+      "file_count": 22,
+      "total_bytes": 195132890
+    },
+    "explorer": {
+      "consolidated_path": "helleristninger/explorer",
+      "file_count": 24,
+      "total_bytes": 83681524
+    },
+    "atlas": {
+      "consolidated_path": "helleristninger/atlas",
+      "file_count": 3,
+      "total_bytes": 54362
+    },
+    "figma_sync": {
+      "consolidated_path": "helleristninger/figma_sync",
+      "file_count": 12,
+      "total_bytes": 700783
+    },
+    "releases": {
+      "consolidated_path": "helleristninger/releases",
+      "file_count": 4,
+      "total_bytes": 10446
+    }
+  }
+}

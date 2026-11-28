@@ -1,7 +1,9 @@
 """Consolidate all Helleristninger deliverables into helleristninger/ and assemble v2026.W48 release.
 
-Preserves all existing repo paths (runs/, docs/, hellerisninger/) so backward-compatible
-tests continue to pass 100%.
+Moves legacy `docs/helleristning-750/` -> `helleristninger/docs/` and
+`hellerisninger/` -> `helleristninger/jigsaw_corpus/` cleanly, and mirrors
+`runs/helleristning-750/` -> `helleristninger/puzzle_750/` and
+`runs/helleristning-750-commercial/` -> `helleristninger/commercial_pack/`.
 """
 
 from __future__ import annotations
@@ -29,9 +31,23 @@ def sha256_file(path: Path) -> str:
 def copy_tree_clean(src: Path, dst: Path) -> Dict[str, int]:
     if not src.exists():
         raise FileNotFoundError(f"Source directory missing: {src}")
-    if dst.exists():
-        shutil.rmtree(dst)
-    shutil.copytree(src, dst)
+    shutil.copytree(src, dst, dirs_exist_ok=True)
+    files = [p for p in dst.rglob("*") if p.is_file()]
+    return {
+        "file_count": len(files),
+        "total_bytes": sum(p.stat().st_size for p in files),
+    }
+
+
+def move_tree_clean(src: Path, dst: Path) -> Dict[str, int]:
+    """Physically move `src` to `dst` if `src` exists (idempotent if already moved)."""
+    if src.exists():
+        if dst.exists():
+            shutil.rmtree(dst)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(src), str(dst))
+    if not dst.exists():
+        raise FileNotFoundError(f"Neither source {src} nor consolidated {dst} exists")
     files = [p for p in dst.rglob("*") if p.is_file()]
     return {
         "file_count": len(files),
@@ -40,27 +56,50 @@ def copy_tree_clean(src: Path, dst: Path) -> Dict[str, int]:
 
 
 def consolidate() -> Dict[str, object]:
-    mappings = [
+    copy_mappings = [
         ("puzzle_750", ROOT / "runs" / "helleristning-750", HELLER_DIR / "puzzle_750"),
         ("commercial_pack", ROOT / "runs" / "helleristning-750-commercial", HELLER_DIR / "commercial_pack"),
-        ("docs", ROOT / "docs" / "helleristning-750", HELLER_DIR / "docs"),
-        ("jigsaw_corpus", ROOT / "hellerisninger" / "processed", HELLER_DIR / "jigsaw_corpus"),
     ]
+    move_mappings = [
+        ("docs", ROOT / "docs" / "helleristning-750", HELLER_DIR / "docs"),
+        ("jigsaw_corpus", ROOT / "hellerisninger", HELLER_DIR / "jigsaw_corpus"),
+    ]
+
     inventory: Dict[str, object] = {
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "consolidated_root": "helleristninger",
-        "backward_compatible_originals_preserved": True,
+        "legacy_paths_moved_to_helleristninger": True,
+        "runs_build_outputs_mirrored": True,
         "folders": {},
     }
-    for name, src, dst in mappings:
+
+    for name, src, dst in copy_mappings:
         stats = copy_tree_clean(src, dst)
         inventory["folders"][name] = {
             "source_repo_path": str(src.relative_to(ROOT)).replace("\\", "/"),
             "consolidated_path": str(dst.relative_to(ROOT)).replace("\\", "/"),
+            "mode": "mirrored_copy",
             **stats,
         }
 
-    for existing_name in ("sources", "metadata", "scientific_record", "qa", "pipeline_science", "science", "dataset", "explorer", "atlas", "releases"):
+    for name, src, dst in move_mappings:
+        stats = move_tree_clean(src, dst)
+        inventory["folders"][name] = {
+            "legacy_repo_path": str(src.relative_to(ROOT)).replace("\\", "/"),
+            "consolidated_path": str(dst.relative_to(ROOT)).replace("\\", "/"),
+            "mode": "physical_move",
+            **stats,
+        }
+
+    # Remove empty parent docs/ if nothing else remains inside it
+    docs_parent = ROOT / "docs"
+    if docs_parent.exists() and not any(docs_parent.iterdir()):
+        try:
+            docs_parent.rmdir()
+        except OSError:
+            pass
+
+    for existing_name in ("sources", "metadata", "scientific_record", "qa", "pipeline_science", "science", "dataset", "explorer", "atlas", "figma_sync", "releases"):
         p = HELLER_DIR / existing_name
         if p.exists():
             files = [f for f in p.rglob("*") if f.is_file()]

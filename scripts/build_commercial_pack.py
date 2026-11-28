@@ -50,8 +50,8 @@ from heller_jigsaw.production.audit import measure as tip_measure  # noqa: E402
 SVG_NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NS)
 
-SOURCE_CATALOG_PATH = ROOT / "hellerisninger" / "processed" / "catalog.json"
-DOCS_DIR = ROOT / "docs" / "helleristning-750"
+SOURCE_CATALOG_PATH = ROOT / "helleristninger" / "jigsaw_corpus" / "processed" / "catalog.json"
+DOCS_DIR = ROOT / "helleristninger" / "docs"
 COMMERCIAL_RUN_DIR = ROOT / "runs" / "helleristning-750-commercial"
 SELECTED_CATALOG_PATH = DOCS_DIR / "selected-750-catalog.json"
 DEFAULT_PUZZLE_RUN_DIR = ROOT / "runs" / "helleristning-750"
@@ -248,7 +248,9 @@ def evaluate_candidate(rec: Dict[str, Any]) -> Tuple[Optional[Dict[str, Any]], O
         return None, f"extreme aspect ratio ({ar_sym:.2f} > {SCREENING_MAX_ASPECT_RATIO:.2f})"
 
     mask_rel = str(rec["mask_path"])
-    mask_path = ROOT / "hellerisninger" / mask_rel
+    mask_path = ROOT / "helleristninger" / "jigsaw_corpus" / mask_rel
+    if not mask_path.exists():
+        mask_path = ROOT / "hellerisninger" / mask_rel
     if not mask_path.exists():
         return None, f"mask file missing: {mask_rel}"
 
