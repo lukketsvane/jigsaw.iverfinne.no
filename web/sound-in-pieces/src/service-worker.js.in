@@ -1,0 +1,92 @@
+// Generated from src/service-worker.js.in. Do not edit public/sw.js directly.
+const VERSION = __VERSION__;
+const CORE = __CORE__;
+const ASSETS = new Set(__ASSETS__);
+const SCOPE = self.registration.scope;
+const PREFIX = "sip:" + SCOPE + ":";
+const CACHE = PREFIX + VERSION;
+
+const absolute = path => new URL(path, SCOPE).href;
+
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(CORE.map(path => new Request(absolute(path), {cache: "reload"})));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    // Never delete caches belonging to other apps or service-worker scopes.
+    await Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+async function cached(key) {
+  try {
+    return await (await caches.open(CACHE)).match(key);
+  } catch {
+    return undefined;
+  }
+}
+
+async function store(key, response) {
+  // Storage failure must not turn a successful network response into an error.
+  if (!response.ok || response.status !== 200 || response.type === "opaque") return;
+  try {
+    await (await caches.open(CACHE)).put(key, response.clone());
+  } catch {
+    // Cache may be unavailable, disabled, or full.
+  }
+}
+
+async function navigate(request, key) {
+  try {
+    const response = await fetch(request);
+    if (response.ok) {
+      await store(key, response);
+      return response;
+    }
+    // Preserve a real HTTP error if no cached copy exists.
+    return (await cached(key)) || response;
+  } catch {
+    return (await cached(key)) || new Response("This page is unavailable offline.", {
+      status: 503,
+      headers: {"Content-Type": "text/plain; charset=utf-8"}
+    });
+  }
+}
+
+async function staticAsset(request, key) {
+  const match = await cached(key);
+  if (match) return match;
+  const response = await fetch(request);
+  await store(key, response);
+  return response;
+}
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== new URL(SCOPE).origin || !url.href.startsWith(SCOPE)) return;
+  const relative = url.pathname.slice(new URL(SCOPE).pathname.length);
+  if (relative.startsWith("media/") || request.headers.has("Range")) return;
+
+  if (request.mode === "navigate") {
+    // Known pages only; an offline design request must never receive the home page.
+    if (relative === "" || relative === "index.html" || relative === "design.html") {
+      const key = absolute(relative || "index.html");
+      event.respondWith(navigate(request, key));
+    }
+    return;
+  }
+
+  // Cache only known, versioned static assets, not arbitrary same-origin APIs.
+  if (!ASSETS.has(relative) || url.search) return;
+  event.respondWith(staticAsset(request, absolute(relative)));
+});

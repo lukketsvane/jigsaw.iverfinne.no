@@ -102,7 +102,7 @@ clearance for commercial sale.
 
 Run `python scripts/audit_repo.py --check` to check tracked Markdown links against the Git index, missing tracked paths, and unresolved merges. Use `--json` for file sizes, directory totals, and duplicate blob examples. Identical Git blobs are already deduplicated in object storage; do not delete frozen or intentional copies merely because their bytes match. The existing tracked PathNet checkpoint is an intentional exception to the general weight ignore rule.
 
-The archive-only GitHub Actions workflow runs the portable checks, verifies the frozen release, and audits documentation paths. Private-data production and CUDA tests still run on the workstation.
+The archive-only GitHub Actions workflow runs the portable checks, verifies the frozen release, and audits documentation paths. The Studio validation workflow checks deterministic static generation, the locked npm build, JavaScript syntax and simulated offline behavior. See the [studio build instructions](../web/sound-in-pieces/src/README.md). Private-data production and CUDA tests still run on the workstation.
 
 ## Safe integration checklist
 

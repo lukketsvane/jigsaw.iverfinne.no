@@ -1,0 +1,58 @@
+name: Studio validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/sound-in-pieces/**"
+      - "web/fossilnet/index.html"
+      - ".github/workflows/studio-validation.yml"
+  pull_request:
+    paths:
+      - "web/sound-in-pieces/**"
+      - "web/fossilnet/index.html"
+      - ".github/workflows/studio-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web/sound-in-pieces/src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/sound-in-pieces/src/package-lock.json
+      - name: Check static build and local asset references
+        run: python build.py --check
+      - name: Run static build tests
+        run: python -m unittest discover -s . -p 'test_*.py'
+      - name: Verify offline behavior with simulated service worker
+        run: node --test test_service_worker.mjs
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Reproduce the 3D hero bundle
+        run: npm run hero
+      - name: Verify JavaScript syntax and unchanged committed build
+        run: |
+          node --check ../public/sw.js
+          node --check ../public/js/designer.js
+          node --check ../public/js/home-cut.js
+          node --check ../public/js/hero.js
+          python build.py --check
+          git diff --exit-code -- ../public ../vercel.json
