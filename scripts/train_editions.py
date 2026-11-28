@@ -17,7 +17,7 @@ import time
 REPO = Path(__file__).resolve().parents[1]
 SHAPE_CATALOGS = {
     "animal": "runs/animal-cc0-only/catalog.json",
-    "helleristning": "hellerisninger/processed/catalog.json",
+    "helleristning": "helleristninger/jigsaw_corpus/processed/catalog.json",
 }
 
 

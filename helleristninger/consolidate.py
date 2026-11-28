@@ -1,9 +1,8 @@
-"""Consolidate all Helleristninger deliverables into helleristninger/ and assemble v2026.W48 release.
+"""Verify frozen releases and inventory canonical Helleristninger directories.
 
-Moves legacy `docs/helleristning-750/` -> `helleristninger/docs/` and
-`hellerisninger/` -> `helleristninger/jigsaw_corpus/` cleanly, and mirrors
-`runs/helleristning-750/` -> `helleristninger/puzzle_750/` and
-`runs/helleristning-750-commercial/` -> `helleristninger/commercial_pack/`.
+Legacy directories are never deleted or merged over existing canonical data.
+Use --migrate-legacy to copy a missing canonical directory, or --assemble-draft
+with a new prepared release directory to assemble a new snapshot.
 """
 
 from __future__ import annotations
@@ -13,8 +12,9 @@ import gzip
 import hashlib
 import json
 import shutil
+import tempfile
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Dict, List
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,94 +29,119 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def copy_tree_clean(src: Path, dst: Path) -> Dict[str, int]:
-    if not src.exists():
-        raise FileNotFoundError(f"Source directory missing: {src}")
-    shutil.copytree(src, dst, dirs_exist_ok=True)
-    files = [p for p in dst.rglob("*") if p.is_file()]
-    return {
-        "file_count": len(files),
-        "total_bytes": sum(p.stat().st_size for p in files),
-    }
+def directory_stats(path: Path) -> Dict[str, int]:
+    files = [p for p in path.rglob("*") if p.is_file()]
+    return {"file_count": len(files), "total_bytes": sum(p.stat().st_size for p in files)}
 
 
-def move_tree_clean(src: Path, dst: Path) -> Dict[str, int]:
-    """Physically move `src` to `dst` if `src` exists (idempotent if already moved)."""
-    if src.exists():
+def copy_missing_tree(src: Path, dst: Path, *, migrate_legacy: bool = False) -> dict:
+    """Never overwrite the canonical tree, and never delete a legacy tree."""
+    if dst.is_dir():
+        return {"mode": "canonical_existing", "legacy_present": src.is_dir(),
+                **directory_stats(dst)}
+    if dst.exists():
+        raise FileExistsError(f"Canonical path is not a directory: {dst}")
+    if not src.is_dir():
+        raise FileNotFoundError(f"Neither legacy {src} nor canonical {dst} exists")
+    if not migrate_legacy:
+        raise FileNotFoundError(f"Missing canonical {dst}; use --migrate-legacy to copy {src}")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    # Copy into a temporary sibling so an interrupted copy is not mistaken for
+    # a completed canonical directory. The source remains intact.
+    with tempfile.TemporaryDirectory(prefix=f".{dst.name}-", dir=dst.parent) as tmp:
+        staged = Path(tmp) / "tree"
+        shutil.copytree(src, staged)
         if dst.exists():
-            shutil.rmtree(dst)
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(str(src), str(dst))
-    if not dst.exists():
-        raise FileNotFoundError(f"Neither source {src} nor consolidated {dst} exists")
-    files = [p for p in dst.rglob("*") if p.is_file()]
-    return {
-        "file_count": len(files),
-        "total_bytes": sum(p.stat().st_size for p in files),
-    }
+            raise FileExistsError(f"Canonical directory appeared during migration: {dst}")
+        staged.rename(dst)
+    return {"mode": "copied_missing_canonical", "legacy_present": True, **directory_stats(dst)}
 
 
-def consolidate() -> Dict[str, object]:
-    copy_mappings = [
+def consolidate(*, migrate_legacy: bool = False, inventory_out: Path | None = None) -> Dict[str, object]:
+    mappings = [
         ("puzzle_750", ROOT / "runs" / "helleristning-750", HELLER_DIR / "puzzle_750"),
         ("commercial_pack", ROOT / "runs" / "helleristning-750-commercial", HELLER_DIR / "commercial_pack"),
-    ]
-    move_mappings = [
         ("docs", ROOT / "docs" / "helleristning-750", HELLER_DIR / "docs"),
         ("jigsaw_corpus", ROOT / "hellerisninger", HELLER_DIR / "jigsaw_corpus"),
     ]
-
-    inventory: Dict[str, object] = {
-        "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    # Preflight the entire migration before copying anything.
+    for _, src, dst in mappings:
+        if dst.exists() and not dst.is_dir():
+            raise FileExistsError(f"Canonical path is not a directory: {dst}")
+        if not dst.is_dir() and (not migrate_legacy or not src.is_dir()):
+            raise FileNotFoundError(f"Canonical directory missing: {dst}")
+    inventory = {
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
         "consolidated_root": "helleristninger",
-        "legacy_paths_moved_to_helleristninger": True,
-        "runs_build_outputs_mirrored": True,
+        "scope": "local_worktree_including_ignored_data",
         "folders": {},
     }
-
-    for name, src, dst in copy_mappings:
-        stats = copy_tree_clean(src, dst)
+    for name, src, dst in mappings:
         inventory["folders"][name] = {
-            "source_repo_path": str(src.relative_to(ROOT)).replace("\\", "/"),
-            "consolidated_path": str(dst.relative_to(ROOT)).replace("\\", "/"),
-            "mode": "mirrored_copy",
-            **stats,
+            "legacy_repo_path": src.relative_to(ROOT).as_posix(),
+            "consolidated_path": dst.relative_to(ROOT).as_posix(),
+            **copy_missing_tree(src, dst, migrate_legacy=migrate_legacy),
         }
-
-    for name, src, dst in move_mappings:
-        stats = move_tree_clean(src, dst)
-        inventory["folders"][name] = {
-            "legacy_repo_path": str(src.relative_to(ROOT)).replace("\\", "/"),
-            "consolidated_path": str(dst.relative_to(ROOT)).replace("\\", "/"),
-            "mode": "physical_move",
-            **stats,
-        }
-
-    # Remove empty parent docs/ if nothing else remains inside it
-    docs_parent = ROOT / "docs"
-    if docs_parent.exists() and not any(docs_parent.iterdir()):
-        try:
-            docs_parent.rmdir()
-        except OSError:
-            pass
-
-    for existing_name in ("sources", "metadata", "scientific_record", "qa", "pipeline_science", "science", "dataset", "explorer", "atlas", "figma_sync", "releases"):
-        p = HELLER_DIR / existing_name
-        if p.exists():
-            files = [f for f in p.rglob("*") if f.is_file()]
-            inventory["folders"][existing_name] = {
-                "consolidated_path": str(p.relative_to(ROOT)).replace("\\", "/"),
-                "file_count": len(files),
-                "total_bytes": sum(f.stat().st_size for f in files),
+    for name in ("sources", "metadata", "scientific_record", "qa", "pipeline_science",
+                 "science", "dataset", "explorer", "atlas", "figma_assets", "figma_sync", "releases"):
+        path = HELLER_DIR / name
+        if path.is_dir():
+            inventory["folders"][name] = {
+                "consolidated_path": path.relative_to(ROOT).as_posix(),
+                **directory_stats(path),
             }
-
-    manifest_path = HELLER_DIR / "CONSOLIDATION_MANIFEST.json"
-    manifest_path.write_text(json.dumps(inventory, indent=2, ensure_ascii=False), encoding="utf-8")
+    if inventory_out is not None:
+        # Keep the original consolidation manifest as a historical snapshot.
+        if inventory_out.resolve() == (HELLER_DIR / "CONSOLIDATION_MANIFEST.json").resolve():
+            raise ValueError("The original consolidation manifest is historical; choose a different output")
+        inventory_out.parent.mkdir(parents=True, exist_ok=True)
+        inventory_out.write_text(json.dumps(inventory, indent=2, ensure_ascii=False) + "\n",
+                                 encoding="utf-8")
     return inventory
 
 
+def verify_release(release_dir: Path) -> dict:
+    """Verify exact bytes, file inventory and safe relative manifest paths."""
+    release_dir = release_dir.resolve()
+    manifest_path = release_dir / "RELEASE_MANIFEST.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest["release"] != release_dir.name:
+        raise ValueError("Release manifest name does not match its directory")
+    entries = manifest["files"]
+    names = [entry["path"] for entry in entries]
+    if len(names) != len(set(names)) or len(names) != manifest["file_count"]:
+        raise ValueError("Duplicate paths or inconsistent release file count")
+    if sum(entry["bytes"] for entry in entries) != manifest["total_bytes"]:
+        raise ValueError("Inconsistent release byte total")
+    for entry in entries:
+        name = entry["path"]
+        rel = PurePosixPath(name)
+        path = release_dir / rel
+        if (rel.is_absolute() or ".." in rel.parts or "\\" in name
+                or ":" in name or not path.resolve().is_relative_to(release_dir)
+                or name == "RELEASE_MANIFEST.json" or rel.as_posix() != name):
+            raise ValueError(f"Unsafe manifest path: {name}")
+        if not path.is_file() or path.stat().st_size != entry["bytes"]:
+            raise ValueError(f"Missing or wrong-sized release file: {name}")
+        if sha256_file(path) != entry["sha256"]:
+            raise ValueError(f"SHA-256 mismatch: {name}")
+    actual = {p.relative_to(release_dir).as_posix() for p in release_dir.rglob("*")
+              if p.is_file() and p != manifest_path}
+    if actual != set(names):
+        raise ValueError(f"Release inventory mismatch: extra={sorted(actual - set(names))}, "
+                         f"missing={sorted(set(names) - actual)}")
+    return manifest
+
+
 def build_release_manifest(release_dir: Path) -> Dict[str, object]:
-    """Snapshot core release artifacts into v2026.W48/data/ and compute SHA-256 RELEASE_MANIFEST.json."""
+    """Verify an existing frozen release, or assemble an explicitly selected draft."""
+    manifest_path = release_dir / "RELEASE_MANIFEST.json"
+    if manifest_path.exists():
+        return verify_release(release_dir)
+    required_metadata = ("README.md", "CHANGELOG.md", "CITATION.cff", "datapackage.json")
+    missing_metadata = [name for name in required_metadata if not (release_dir / name).is_file()]
+    if missing_metadata:
+        raise FileNotFoundError(f"Draft release needs prepared metadata: {missing_metadata}")
     snapshot_pairs = [
         (HELLER_DIR / "scientific_record" / "figures.jsonl", release_dir / "data" / "figures.jsonl"),
         (HELLER_DIR / "scientific_record" / "figures.csv", release_dir / "data" / "figures.csv"),
@@ -134,11 +159,14 @@ def build_release_manifest(release_dir: Path) -> Dict[str, object]:
         (HELLER_DIR / "puzzle_750" / "fidelity-audit.json", release_dir / "data" / "puzzle_750_fidelity_audit.json"),
         (HELLER_DIR / "puzzle_750" / "provenance.json", release_dir / "data" / "puzzle_750_provenance.json"),
     ]
+    missing_sources = [str(src) for src, _ in snapshot_pairs if not src.is_file()]
+    if missing_sources:
+        raise FileNotFoundError(f"Missing snapshot sources: {missing_sources}")
     data_dir = release_dir / "data"
-    data_dir.mkdir(parents=True, exist_ok=True)
+    if data_dir.exists() or (release_dir / "figures").exists():
+        raise FileExistsError("Use an empty prepared draft; refusing to overwrite snapshot data")
+    data_dir.mkdir(parents=True)
     for src, dst in snapshot_pairs:
-        if not src.exists():
-            continue
         if src.stat().st_size > 80 * 1024 * 1024:
             if dst.exists():
                 dst.unlink()
@@ -176,7 +204,7 @@ def build_release_manifest(release_dir: Path) -> Dict[str, object]:
         })
 
     manifest = {
-        "release": "v2026.W48",
+        "release": release_dir.name,
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "file_count": len(entries),
         "total_bytes": sum(int(e["bytes"]) for e in entries),
@@ -188,16 +216,27 @@ def build_release_manifest(release_dir: Path) -> Dict[str, object]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--stage", choices=["consolidate", "release", "all"], default="all")
+    parser.add_argument("--stage", choices=["verify", "consolidate", "release", "all"], default="verify")
+    parser.add_argument("--migrate-legacy", action="store_true", help="Copy only missing canonical directories")
+    parser.add_argument("--inventory-out", type=Path, help="Optional new local inventory JSON")
+    parser.add_argument("--release-dir", type=Path, default=HELLER_DIR / "releases" / "v2026.W48")
+    parser.add_argument("--assemble-draft", action="store_true",
+                        help="Assemble a new prepared draft; never overwrite a frozen manifest")
     args = parser.parse_args()
+    if args.migrate_legacy and args.stage not in ("consolidate", "all"):
+        parser.error("--migrate-legacy requires --stage consolidate or all")
+    if args.inventory_out and args.stage not in ("consolidate", "all"):
+        parser.error("--inventory-out requires --stage consolidate or all")
+    if args.assemble_draft and args.stage != "release":
+        parser.error("--assemble-draft requires --stage release")
 
     if args.stage in ("consolidate", "all"):
-        inv = consolidate()
-        print(f"Consolidated {len(inv['folders'])} folders into helleristninger/")
-    if args.stage in ("release", "all"):
-        rel_dir = HELLER_DIR / "releases" / "v2026.W48"
-        man = build_release_manifest(rel_dir)
-        print(f"Assembled release v2026.W48: {man['file_count']} files, {man['total_bytes']} bytes")
+        inv = consolidate(migrate_legacy=args.migrate_legacy, inventory_out=args.inventory_out)
+        print(f"Inventoried {len(inv['folders'])} canonical folders without overwriting existing data")
+    if args.stage in ("verify", "release", "all"):
+        man = (build_release_manifest(args.release_dir) if args.assemble_draft
+               else verify_release(args.release_dir))
+        print(f"Verified release {man['release']}: {man['file_count']} files, {man['total_bytes']} bytes")
 
 
 if __name__ == "__main__":

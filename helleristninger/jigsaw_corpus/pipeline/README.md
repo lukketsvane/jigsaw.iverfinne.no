@@ -6,13 +6,13 @@ Extracts, segments, normalizes, laser-tests, deduplicates, and exports individua
 
 ```powershell
 # Run unit tests
-c:\Users\Iver\Documents\github\jigsaw.iverfinne.no\.venv\Scripts\python.exe -m pytest hellerisninger/pipeline/test_pipeline.py -v
+.\.venv\Scripts\python.exe -m pytest helleristninger/jigsaw_corpus/pipeline/test_pipeline.py -v
 
-# Run full batch ingestion over all hellerisninger/sources/*/manifest.jsonl
-c:\Users\Iver\Documents\github\jigsaw.iverfinne.no\.venv\Scripts\python.exe -m hellerisninger.pipeline.run_pipeline
+# Run full batch ingestion over all helleristninger/jigsaw_corpus/sources/*/manifest.jsonl
+.\.venv\Scripts\python.exe -m helleristninger.jigsaw_corpus.pipeline.run_pipeline
 ```
 
-## Output Conventions (`hellerisninger/processed/`)
+## Output Conventions (`helleristninger/jigsaw_corpus/processed/`)
 
 - **`svg/<asset_id>.svg`**: Single closed exterior `<path>` normalized to a `100x100 mm` viewBox (max motif span `80.0 mm`, centered at `(50, 50)`), valid & simple CCW polygon with `connected_components == 1` and `hole_count == 0`.
 - **`polygons/<asset_id>.json`**: Exact rounded 3-decimal coordinates matching the exported SVG, plus geometry & fabrication QA metrics.

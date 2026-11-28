@@ -1,6 +1,6 @@
 # Formverk wood trial
 
-[Download the complete shop kit](formverk-wood-trial.zip). Extract the ZIP and open `index.html`. The worksheet, four main cut jobs, six individual style recuts, locator maps, geometry audits and observer notes all work offline. The worksheet can be printed or saved and reopened as a JSON record.
+Build the local shop kit using the command below. Extract the generated `formverk-wood-trial.zip` and open `index.html`. The worksheet, four main cut jobs, six individual style recuts, locator maps, geometry audits and observer notes all work offline. The worksheet can be printed or saved and reopened as a JSON record.
 
 | Job | Size | What to measure |
 |---|---|---|

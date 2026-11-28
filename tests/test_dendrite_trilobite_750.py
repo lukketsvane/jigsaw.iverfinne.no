@@ -86,7 +86,7 @@ def test_clip_and_verify_engraving_enforces_strict_clearance():
 def test_catalog_curation_commercial_clean_zero_filler():
     """Curated mix contains zero Alta NC-SA, 100% commercial_ok, and zero anonymous filler cells."""
     motifs, rights = curate_750_motifs(
-        catalog_path=ROOT / "hellerisninger" / "processed" / "catalog.json",
+        catalog_path=ROOT / "helleristninger" / "jigsaw_corpus" / "processed" / "catalog.json",
         n_total=40,
         n_trilobites=10,
         seed=42,

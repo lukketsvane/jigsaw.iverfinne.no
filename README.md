@@ -2,7 +2,16 @@
 
 Whole-piece neural SVG geometry and constrained puzzle composition for laser cutting.
 
-[Repository maintenance and verification](docs/REPOSITORY_MAINTENANCE.md) · [Nordic rock-art archive](helleristninger/README.md)
+[Repository maintenance and verification](docs/REPOSITORY_MAINTENANCE.md) · [Nordic rock-art archive](helleristninger/README.md) · [GIF frame export](helleristninger/README.md#gif-frame-export)
+
+### Development checks
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_tests.py --archive-only -q
+.\.venv\Scripts\python.exe scripts/run_tests.py -q
+```
+
+The archive-only suite runs without PyTorch or private model checkpoints. The full suite includes geometry, model and local production-run checks. A failed fabrication gate is a real production blocker, not a test to bypass.
 
 ## Formverk custom jigsaw workshop
 

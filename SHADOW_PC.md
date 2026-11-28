@@ -20,7 +20,8 @@ Install a PyTorch CUDA wheel compatible with the actual NVIDIA GPU and driver us
 & $py -m pip install -r requirements.txt
 nvidia-smi
 & $py -c "import torch; assert torch.cuda.is_available(); print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0), round(torch.cuda.get_device_properties(0).total_memory/2**30,2))"
-& $py -m pytest -q tests hellerisninger/pipeline/test_pipeline.py
+& $py -m pytest -q helleristninger/jigsaw_corpus/pipeline/test_pipeline.py
+& $py scripts/run_tests.py -q
 ```
 
 The source-machine stack was Python 3.11, PyTorch 2.1.0+cu121 and Shapely 2.1.2. Do not assume the old CUDA wheel supports the new GPU. CairoSVG requires a native Cairo installation if the corpus rasterization pipeline is used.
@@ -29,7 +30,7 @@ The source-machine stack was Python 3.11, PyTorch 2.1.0+cu121 and Shapely 2.1.2.
 
 Extract the CYGNUS transfer ZIP into the repository root, merging `runs/` and `hellerisninger/processed/`. The archive preserves original catalog bytes, source masks, provenance, trained weights, optimizer/RNG state and selected verified exports. Catalogs recorded under the original Windows repository can resolve their suffix relative to the cloned repository. No need to rewrite catalogs: doing so changes the SHA-256 recorded in the checkpoint.
 
-Run `python scripts/transfer.py verify --root .` after extraction. Keep the source computer and archive until all hashes and the GPU smoke test pass. The manifest lists snapshot members, their sizes and SHA-256 values. Experimental scripts are retained in the private archive, not part of the public CLI contract. Jobs running at snapshot time are not live-transferred.
+Run `python scripts/transfer.py verify --root .` after extraction, before moving any legacy files. If the canonical processed corpus directory is missing, use `python helleristninger/consolidate.py --stage consolidate --migrate-legacy` to copy missing canonical trees without deleting the original data. Keep the source computer and archive until all hashes and the GPU smoke test pass. The manifest lists snapshot members, their sizes and SHA-256 values. Experimental scripts are retained in the private archive, not part of the public CLI contract. Jobs running at snapshot time are not live-transferred.
 
 ## Repeatable composition
 

@@ -25,7 +25,7 @@ from pathlib import Path
 import requests
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent / 'runs' / 'hellerisninger-map'
+OUT = HERE.parents[1] / 'runs' / 'hellerisninger-map'
 CACHE = OUT / 'geocode-cache.json'
 COUNTRY = {'NO': 'Norway', 'SE': 'Sweden', 'DK': 'Denmark', 'FI': 'Finland'}
 GENERIC = {'norway', 'sweden', 'denmark', 'finland', 'norway (unspecified)', 'hällristning', 'helleristning'}

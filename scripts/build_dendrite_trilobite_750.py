@@ -51,7 +51,7 @@ def build_puzzle(
 
     # Stage 1: Curate commercial-clean all-figurative motifs (0 Alta NC-SA, 0 filler!)
     motifs, rights_summary = curate_750_motifs(
-        catalog_path=ROOT / "hellerisninger" / "processed" / "catalog.json",
+        catalog_path=ROOT / "helleristninger" / "jigsaw_corpus" / "processed" / "catalog.json",
         n_total=n_pieces,
         n_trilobites=n_trilobites,
         seed=seed,

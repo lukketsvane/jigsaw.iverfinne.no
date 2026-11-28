@@ -25,20 +25,35 @@ obsolete simply because an ignore rule now covers its extension.
 Run the maintained suites from the repository root:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest
-.\.venv\Scripts\python.exe -m pytest -q helleristninger/figma_sync/test_collection_batches.py helleristninger/dataset/test_hf_dataset.py helleristninger/figma_assets/test_curate_figma_collection.py helleristninger/metadata/test_chronology.py
+.\.venv\Scripts\python.exe scripts/run_tests.py --archive-only -q
+.\.venv\Scripts\python.exe scripts/run_tests.py -q
 ```
 
-The second command is an offline data/curation check, not a substitute for the
-geometry and model tests. A native PyTorch DLL failure must be resolved in the
-local Python/CUDA environment before claiming that the full suite passes.
-Generated scripts under `runs/` are not collected by default; run them
-explicitly when investigating an experiment.
+The archive-only suite uses `requirements-archive.txt` and does not require
+PyTorch or private model checkpoints. The full environment uses
+`requirements.txt`; the runner preloads PyTorch on Windows to avoid the DLL
+initialization failure observed on Shadow. If native DLL loading still fails,
+fix the local environment rather than skipping ML tests. Generated scripts
+under `runs/` are not collected by default; run them explicitly when needed.
+
+The 750-piece dendrite/trilobite production bundle on Shadow remains blocked:
+its recorded audit reports two tips above the 6 mm limit (pieces 541 and 441,
+7.6048 and 7.4849 mm respectively). This is an experimental run, not a passed
+release. The production assertion stays strict; repair and re-audit the actual
+geometry in a new run before considering manufacture.
 
 Frozen releases preserve their original byte sequence through `.gitattributes`.
 Do not normalize line endings or regenerate their manifest as part of routine
-maintenance. Verify every release file's SHA-256, byte count and inventory with
-`.\.venv\Scripts\python.exe -m pytest -q helleristninger/releases`.
+maintenance. The default `python helleristninger/consolidate.py` verifies every
+release file's exact SHA-256, byte count and inventory without writing anything.
+`--stage consolidate` inventories canonical directories; `--migrate-legacy`
+only copies missing directories, never deleting either source or destination.
+The original consolidation manifest is historical. New inventories should be
+written to a separate local path with `--inventory-out`.
+
+Old catalog paths are resolved at load time across different machines. Do not
+rewrite catalog JSON or model checkpoint paths merely to relocate a checkout;
+that would change the original hashes.
 
 ## Figma collection handoff
 

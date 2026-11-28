@@ -202,7 +202,7 @@ def _score_helleristning_record(rec: Dict[str, Any]) -> float:
 
 
 def curate_750_motifs(
-    catalog_path: str | Path = "hellerisninger/processed/catalog.json",
+    catalog_path: str | Path = "helleristninger/jigsaw_corpus/processed/catalog.json",
     n_total: int = 750,
     n_trilobites: int = 150,
     seed: int = 2026,

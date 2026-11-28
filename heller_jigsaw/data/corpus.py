@@ -69,52 +69,80 @@ def compute_sdf_from_mask(mask: np.ndarray) -> np.ndarray:
     return (d_out - d_in).astype(np.float32)
 
 
+LEGACY_PREFIXES = {
+    ("hellerisninger",): ("helleristninger", "jigsaw_corpus"),
+    ("docs", "helleristning-750"): ("helleristninger", "docs"),
+}
+
+
 def _remap_legacy_path(path: Path) -> Path:
-    """Transparently remap legacy `hellerisninger/` and `docs/helleristning-750/` paths into `helleristninger/`."""
-    if path.exists():
+    """Resolve old corpus paths relative to this checkout, without rewriting metadata."""
+    root = Path(__file__).resolve().parents[2]
+    if path.is_absolute():
+        try:
+            relative = path.relative_to(root)
+        except ValueError:
+            return path
+    else:
+        relative = path
+    parts = relative.parts
+    if ".." in parts:
         return path
-    repo_root = Path(__file__).resolve().parents[2]
-    norm = path.as_posix().lstrip("./")
-    if norm.startswith("hellerisninger/"):
-        cand = repo_root / "helleristninger" / "jigsaw_corpus" / norm[len("hellerisninger/"):]
-        if cand.exists():
-            return cand
-    if norm.startswith("docs/helleristning-750/"):
-        cand = repo_root / "helleristninger" / "docs" / norm[len("docs/helleristning-750/"):]
-        if cand.exists():
-            return cand
+    for legacy, canonical in LEGACY_PREFIXES.items():
+        if parts[:len(legacy)] == legacy:
+            candidate = root.joinpath(*canonical, *parts[len(legacy):])
+            if candidate.exists():
+                return candidate
     return path
 
 
 def resolve_recorded_path(value: str | Path) -> Path:
-    path = _remap_legacy_path(Path(value))
-    if path.exists():
-        return path
+    """Resolve current or historical absolute/relative paths across checkouts."""
+    root = Path(__file__).resolve().parents[2]
+    raw = str(value).replace("\\", "/")
+    path = Path(raw)
+    mapped = _remap_legacy_path(path)
+    if mapped.exists():
+        return mapped
+    if not path.is_absolute() and not PureWindowsPath(str(value)).is_absolute():
+        candidate = _remap_legacy_path(root / path)
+        if candidate.exists():
+            return candidate
+    # Old snapshots contain absolute Windows and POSIX paths from other hosts.
     recorded = PureWindowsPath(str(value))
-    if recorded.is_absolute():
-        parts = recorded.parts
-        for i, part in enumerate(parts):
+    if recorded.is_absolute() or path.is_absolute() or raw.startswith("/"):
+        for i, part in enumerate(recorded.parts):
             if part.casefold() == "jigsaw.iverfinne.no":
-                suffix = parts[i + 1:]
-                if ".." not in suffix:
-                    candidate = _remap_legacy_path(Path(__file__).resolve().parents[2].joinpath(*suffix))
+                suffix = recorded.parts[i + 1:]
+                if suffix and ".." not in suffix:
+                    candidate = _remap_legacy_path(root.joinpath(*suffix))
                     if candidate.exists():
                         return candidate
-    return path
+    return mapped
 
 
 def _resolve_asset_path(base_dir: Path, rel_path: str) -> Path:
-    p = resolve_recorded_path(rel_path)
-    if p.exists():
-        return p
-    rel_clean = str(rel_path).replace("\\", "/").lstrip("./")
-    if rel_clean.startswith("hellerisninger/"):
-        rel_clean = rel_clean[len("hellerisninger/"):]
-    for root in (base_dir, base_dir.parent, base_dir.parent.parent, Path(__file__).resolve().parents[2] / "helleristninger" / "jigsaw_corpus"):
-        for cand in (root / rel_path, root / rel_clean):
-            if cand.exists():
-                return cand
-    return base_dir / rel_path
+    if not rel_path:
+        return base_dir / "__missing_asset__"
+    root = Path(__file__).resolve().parents[2]
+    path = Path(rel_path.replace("\\", "/"))
+    if path.is_absolute() or PureWindowsPath(rel_path).is_absolute():
+        return resolve_recorded_path(rel_path)
+    # Catalog-local paths take precedence over unrelated cwd files.
+    for candidate in (base_dir / path, base_dir.parent / path):
+        if candidate.is_file():
+            return candidate
+    resolved = resolve_recorded_path(rel_path)
+    if resolved.is_file():
+        return resolved
+    corpus = root / "helleristninger" / "jigsaw_corpus"
+    parts = path.parts
+    if parts[:1] == ("hellerisninger",):
+        parts = parts[1:]
+    for candidate in (base_dir.parent.parent / path, corpus.joinpath(*parts)):
+        if candidate.is_file():
+            return candidate
+    return base_dir / path
 
 
 def load_corpus_catalog(catalog_path: str | Path) -> Tuple[List[Dict[str, Any]], Path]:
@@ -122,25 +150,31 @@ def load_corpus_catalog(catalog_path: str | Path) -> Tuple[List[Dict[str, Any]],
     cpath = resolve_recorded_path(catalog_path)
     if cpath.is_dir():
         cpath = cpath / "catalog.json"
-    if not cpath.exists():
+    if not cpath.is_file():
         raise FileNotFoundError(f"Corpus catalog not found: {cpath}")
     with open(cpath, "r", encoding="utf-8") as f:
         raw = json.load(f)
     if isinstance(raw, list):
         records = raw
     elif isinstance(raw, dict):
-        records = raw.get("items") or raw.get("records") or raw.get("catalog") or []
+        keys = [key for key in ("items", "records", "catalog") if key in raw]
+        if len(keys) != 1:
+            raise ValueError(f"Expected exactly one catalog record list in {cpath}")
+        records = raw[keys[0]]
     else:
         raise ValueError(f"Unexpected catalog JSON structure in {cpath}")
+    if not isinstance(records, list) or not all(isinstance(row, dict) for row in records):
+        raise ValueError(f"Catalog records must be a list of objects: {cpath}")
     return records, cpath.parent
 
 
 def load_motif_asset(rec: Dict[str, Any], corpus_dir: Path) -> MotifAsset:
     """Load binary mask and SDF arrays for one catalog record."""
     mask_path = _resolve_asset_path(corpus_dir, str(rec.get("mask_path", "")))
-    if not mask_path.exists():
+    if not mask_path.is_file():
         raise FileNotFoundError(f"Mask file missing for {rec.get('asset_id')}: {mask_path}")
-    img = Image.open(mask_path).convert("L")
+    with Image.open(mask_path) as source:
+        img = source.convert("L")
     if img.size != (256, 256):
         img = img.resize((256, 256), Image.Resampling.NEAREST)
     mask = (np.asarray(img, dtype=np.float32) >= 127.5).astype(np.float32)
@@ -149,12 +183,12 @@ def load_motif_asset(rec: Dict[str, Any], corpus_dir: Path) -> MotifAsset:
     sdf_rel = rec.get("sdf_path")
     if sdf_rel:
         sdf_path = _resolve_asset_path(corpus_dir, str(sdf_rel))
-        if sdf_path.exists():
+        if sdf_path.is_file():
             try:
-                data = np.load(sdf_path)
-                arr = data["sdf"] if "sdf" in data else data[data.files[0]]
-                if arr.shape == (256, 256):
-                    sdf = arr.astype(np.float32)
+                with np.load(sdf_path, allow_pickle=False) as data:
+                    arr = data["sdf"] if "sdf" in data else data[data.files[0]]
+                    if arr.shape == (256, 256) and np.isfinite(arr).all():
+                        sdf = arr.astype(np.float32)
             except Exception:
                 sdf = None
     if sdf is None:

@@ -36,12 +36,22 @@ Self-contained repository hub for the Nordic rock-art (*helleristninger* / *häl
 # Re-run scientific analysis (produces findings_v2026.W48.md, findings_metrics.json, figures/fig1..fig5.png)
 .venv\Scripts\python.exe helleristninger/science/analyze_corpus.py
 
-# Re-run consolidation and v2026.W48 release SHA-256 manifest
+# Inventory canonical directories and verify the frozen v2026.W48 release (read-only by default)
 .venv\Scripts\python.exe helleristninger/consolidate.py --stage all
 
 # Run full pytest suite across 750-piece puzzle, commercial pack, jigsaw pipeline, science pipeline, and chronology
 .venv\Scripts\python.exe -m pytest tests/test_heller_750.py tests/test_commercial_pack.py helleristninger/jigsaw_corpus/pipeline/test_pipeline.py helleristninger/pipeline_science/test_science_pipeline.py helleristninger/metadata/test_chronology.py
 ```
+
+## GIF frame export
+
+The Figma collection contains 4,005 distinct primary entries (1,446 original silhouettes plus 2,559 verified Wave A/B entries). The supplementary tier collections repeat 1,484 of those original source paths, giving 5,489 total placements. The exporter renders each primary silhouette once, preserving its SVG path and winding rule, aspect ratio, and provenance. Restore the private processed corpus first (see [Shadow migration](../SHADOW_PC.md)).
+
+```powershell
+.\.venv\Scripts\python.exe scripts/export_helleristninger_gif_frames.py --output runs/helleristninger-gif-frames --size 512 --ink '#111111'
+```
+
+Use `--ink '#FFFFFF'` for white silhouettes. The output contains flat transparent PNG frames, a matching `svg/` directory, `primary_order.txt`, `all_placements_order.txt`, and CSV/JSON manifests. There is no interpolation or synthetic transition generation. The command refuses to overwrite an existing export; it preserves partial output if interrupted. An optional `--live-inventory-dir` supplies a previously recorded Figma inventory for the original figures and tier placements. License metadata is retained; check rights before distributing any GIF.
 
 ## Legal & Ethical Hygiene
 

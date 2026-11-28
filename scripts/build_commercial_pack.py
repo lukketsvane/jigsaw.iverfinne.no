@@ -343,13 +343,18 @@ def _rel_to_root(path: Path) -> str:
         return path.as_posix()
 
 
-def _prefix_hellerisninger(path_str: Optional[str]) -> Optional[str]:
+def _canonical_corpus_path(path_str: Optional[str]) -> Optional[str]:
     if not path_str:
         return path_str
     norm = str(path_str).replace("\\", "/")
-    if norm.startswith("hellerisninger/"):
+    prefix = "helleristninger/jigsaw_corpus/"
+    if norm.startswith(prefix):
         return norm
-    return f"hellerisninger/{norm}"
+    if norm.startswith("hellerisninger/"):
+        norm = norm[len("hellerisninger/"):]
+    if Path(norm).is_absolute() or ":" in norm or ".." in Path(norm).parts:
+        raise ValueError(f"Expected a relative corpus asset path, got {norm!r}")
+    return prefix + norm
 
 
 def build_selected_750_catalog() -> Dict[str, Any]:
@@ -445,10 +450,10 @@ def build_selected_750_catalog() -> Dict[str, Any]:
         sa_req = is_share_alike(lic)
         tier = classify_license_tier(lic)
         item = dict(rec)
-        # Portable paths relative to repository root (docs/helleristning-750 -> parent.parent = repo root)
+        # Portable paths relative to repository root
         for pkey in ("raw_path", "svg_path", "mask_path", "polygon_path", "sdf_path"):
             if item.get(pkey):
-                item[pkey] = _prefix_hellerisninger(item[pkey])
+                item[pkey] = _canonical_corpus_path(item[pkey])
 
         item.update(
             {
@@ -496,7 +501,7 @@ def build_selected_750_catalog() -> Dict[str, Any]:
         "title": "750-Piece Exclusive Helleristning Wooden Jigsaw — Locked Commercial Motif Catalog",
         "generated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "generated_by": "scripts/build_commercial_pack.py",
-        "source_catalog": "hellerisninger/processed/catalog.json",
+        "source_catalog": "helleristninger/jigsaw_corpus/processed/catalog.json",
         "legal_status_notice": (
             "EVIDENCE FOR LEGAL REVIEW — NOT CLEARED FOR SALE. All 750 motifs are verified commercial_ok=true "
             "in primary archive metadata (zero Alta Museum NC-SA, zero VAE/synthetic shapes), but commercial "
@@ -740,7 +745,7 @@ def build_rights_inventory(catalog_payload: Optional[Dict[str, Any]] = None) -> 
         "",
         "### B. ShareAlike Pool (Copyleft Trigger — Consolidated to Single Norwegian Museum Consortium)",
         "",
-        f"Because the clean, kerf-safe, non-unknown-creator Non-ShareAlike pool in `hellerisninger/processed/catalog.json` contains **{non_sa}** passing motifs (short of 750 by **{sa}**), the remaining **{sa}** slots were **deliberately consolidated exclusively into Unimus `CC BY-SA 4.0` records** (Norwegian University Museums: UiB Bergen, KHM UiO, NTNU Vitenskapsmuseet) rather than dispersing ShareAlike obligations across dozens of individual Wikimedia uploaders.",
+        f"Because the clean, kerf-safe, non-unknown-creator Non-ShareAlike pool in `helleristninger/jigsaw_corpus/processed/catalog.json` contains **{non_sa}** passing motifs (short of 750 by **{sa}**), the remaining **{sa}** slots were **deliberately consolidated exclusively into Unimus `CC BY-SA 4.0` records** (Norwegian University Museums: UiB Bergen, KHM UiO, NTNU Vitenskapsmuseet) rather than dispersing ShareAlike obligations across dozens of individual Wikimedia uploaders.",
         "",
         "| Unimus Creator / Holding Institution | License | Count |",
         "|---|---|---:|",
@@ -775,7 +780,7 @@ def build_rights_inventory(catalog_payload: Optional[Dict[str, Any]] = None) -> 
         "",
         "## 4. Excluded Assets & Legal Hygiene Audit Log",
         "",
-        f"Out of **{summary['source_catalog_total']}** records in `hellerisninger/processed/catalog.json`, **{summary['excluded_count_total']}** were explicitly excluded:",
+        f"Out of **{summary['source_catalog_total']}** records in `helleristninger/jigsaw_corpus/processed/catalog.json`, **{summary['excluded_count_total']}** were explicitly excluded:",
         "",
         "| Exclusion Category | Count | Rationale |",
         "|---|---:|---|",
