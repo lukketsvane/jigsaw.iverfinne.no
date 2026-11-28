@@ -2,14 +2,79 @@
   "fileKey": "w0sThYnGJQo1cPrYx7GQR8",
   "pageId": "27:338",
   "sectionId": "42:17",
-  "wave": "wave_a",
+  "wave": "wave_b",
   "sets": {
-    "symbols": { "id": "28:10537", "baseline": 8, "current": 66, "target_wave_a": 66, "status": "wave_a_complete" },
-    "human": { "id": "28:10388", "baseline": 74, "current": 373, "target_wave_a": 373, "status": "wave_a_complete" },
-    "vessels": { "id": "28:9582", "baseline": 181, "current": 181, "target_wave_a": 563, "status": "in_progress" },
-    "animals": { "id": "28:9945", "baseline": 221, "current": 221, "target_wave_a": 443, "status": "pending" },
-    "unclassified": { "id": "28:10554", "baseline": 962, "current": 962, "target_wave_a": 1448, "status": "pending" },
-    "tier_a_norway": { "id": "28:10467", "baseline": 38, "current": 38, "target_wave_a": 38, "status": "baseline" },
-    "animals_tier_a": { "id": "28:10468", "baseline": 74, "current": 74, "target_wave_a": 74, "status": "baseline" }
-  }
+    "symbols": {
+      "id": "28:10537",
+      "baseline": 8,
+      "current": 82,
+      "target_wave_a": 66,
+      "status": "wave_b_complete",
+      "target_wave_b": 82,
+      "verified_wave_a": 58,
+      "verified_wave_b": 16
+    },
+    "human": {
+      "id": "28:10388",
+      "baseline": 74,
+      "current": 512,
+      "target_wave_a": 373,
+      "status": "wave_b_complete",
+      "target_wave_b": 512,
+      "verified_wave_a": 299,
+      "verified_wave_b": 139
+    },
+    "vessels": {
+      "id": "28:9582",
+      "baseline": 181,
+      "current": 968,
+      "target_wave_a": 563,
+      "status": "wave_b_complete",
+      "target_wave_b": 968,
+      "verified_wave_a": 382,
+      "verified_wave_b": 405
+    },
+    "animals": {
+      "id": "28:9945",
+      "baseline": 221,
+      "current": 524,
+      "target_wave_a": 443,
+      "status": "wave_b_complete",
+      "target_wave_b": 524,
+      "verified_wave_a": 222,
+      "verified_wave_b": 81
+    },
+    "unclassified": {
+      "id": "28:10554",
+      "baseline": 962,
+      "current": 1919,
+      "target_wave_a": 1448,
+      "status": "wave_b_complete",
+      "target_wave_b": 1919,
+      "verified_wave_a": 486,
+      "verified_wave_b": 471
+    },
+    "tier_a_norway": {
+      "id": "28:10467",
+      "baseline": 38,
+      "current": 38,
+      "target_wave_a": 38,
+      "status": "baseline"
+    },
+    "animals_tier_a": {
+      "id": "28:10468",
+      "baseline": 74,
+      "current": 74,
+      "target_wave_a": 74,
+      "status": "baseline"
+    }
+  },
+  "status": "complete",
+  "verified_utc": "2026-11-28T18:02:17.848990+00:00",
+  "completed_batches": 100,
+  "total_curated_verified": 2559,
+  "missing_curated": 0,
+  "invalid_curated_vectors": 0,
+  "live_primary_set_components": 4005,
+  "verification_ledger": "collection_sync_verified.json"
 }
