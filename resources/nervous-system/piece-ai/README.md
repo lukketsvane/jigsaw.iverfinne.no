@@ -22,7 +22,7 @@ The studio describes differently morphed lizards, periodic assembly and color-li
 
 ## Evidence from this checkout
 
-The [measurement extract](evidence.csv) records the run, scale, units, denominator where applicable and original report path. The source report for each scale is available locally. The larger dimension is the tiling period. The smaller pair of dimensions is the assembled outer envelope. [Large-repeat audit](../../../runs/lizards-387/quality.json) · [Reference-size audit](../../../runs/lizards-387/reference-size/quality.json) · [64-seed reimport](../../../runs/lizards-387/seed-audit.json)
+The [measurement extract](evidence.csv) records the run, scale, units, denominator where applicable and original report path. The source report for each scale is available locally. The larger dimension is the tiling period. The smaller pair of dimensions is the assembled outer envelope. Large-repeat local audit: `runs/lizards-387/quality.json` · Reference-size local audit: `runs/lizards-387/reference-size/quality.json` · 64-seed local audit: `runs/lizards-387/seed-audit.json`
 
 The archived [matched board comparison](../visual-atlas/06-board-tradeoff.csv) uses seed 22 and equal bay settings for the two rows cited. It compares an earlier decoder and a 15-minute v2-M checkpoint on one brief. The counts measure neighboring pairs passing a digital lock screen. A wrong-mate test requires a different population of candidate joins.
 

@@ -9,17 +9,21 @@ htmlcov/
 .claude/
 pathnet/generated/
 .DS_Store
+Thumbs.db
+node_modules/
+*.tmp
+*.bak
 
 # Reproducible raw archive downloads & generated per-motif tensor/raster caches
-# (Recreate from manifests via fetch_*.py and python -m hellerisninger.pipeline.run_pipeline)
-hellerisninger/sources/*/raw/
+# (Recreate from manifests via fetch_*.py and python -m helleristninger.jigsaw_corpus.pipeline.run_pipeline)
+/hellerisninger/sources/**/raw/
 /hellerisninger/processed/
-helleristninger/sources/*/raw/
-helleristninger/sources/*/quarantine_raw/
-helleristninger/sources/**/raw/
-helleristninger/sources/**/quarantine_raw/
+/helleristninger/sources/**/raw/
+/helleristninger/sources/**/quarantine_raw/
 /helleristninger/jigsaw_corpus/processed/
-/helleristninger/jigsaw_corpus/sources/*/raw/
+/helleristninger/jigsaw_corpus/sources/**/raw/
+/helleristninger/jigsaw_corpus/sources/**/quarantine_raw/
+/helleristninger/jigsaw_corpus/runs/
 /helleristninger/scientific_record/figures.jsonl
 /helleristninger/puzzle_750/weakest_review_packet/
 /helleristninger/puzzle_750/*.png
@@ -34,6 +38,8 @@ resources/*.zip
 
 # Local secrets and private snapshot manifests (restored from Google Drive, not source)
 .env
+.env.*
+!.env.example
 /TRANSFER_MANIFEST.json
 /RAW_RESEARCH_MANIFEST.json
 

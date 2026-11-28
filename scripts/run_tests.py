@@ -23,6 +23,8 @@ def main() -> int:
             "helleristninger/releases",
             "tests/test_repository_maintenance.py",
             "tests/test_gif_frame_export.py",
+            "tests/test_transfer.py",
+            "tests/test_audit_repo.py",
         ])
     elif sys.platform == "win32":
         # Load the CUDA DLLs before importing NumPy/OpenCV/SciPy-dependent

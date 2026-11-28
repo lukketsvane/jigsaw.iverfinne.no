@@ -28,9 +28,11 @@ The source-machine stack was Python 3.11, PyTorch 2.1.0+cu121 and Shapely 2.1.2.
 
 ## Private data snapshot
 
-Extract the CYGNUS transfer ZIP into the repository root, merging `runs/` and `hellerisninger/processed/`. The archive preserves original catalog bytes, source masks, provenance, trained weights, optimizer/RNG state and selected verified exports. Catalogs recorded under the original Windows repository can resolve their suffix relative to the cloned repository. No need to rewrite catalogs: doing so changes the SHA-256 recorded in the checkpoint.
+Before extraction, run `python scripts/transfer.py verify-archive --archive <path-to-zip>` to check the ZIP's member inventory, byte counts and hashes. Extract into a fresh staging directory first; historical CYGNUS ZIPs contain `runs/` and `hellerisninger/processed/`, while new archives prefer the canonical `helleristninger/jigsaw_corpus/processed/` path. Merge only reviewed files into the repository root. The archive preserves original catalog bytes, source masks, provenance, trained weights, optimizer/RNG state and selected verified exports. Catalogs recorded under the original Windows repository can resolve their suffix relative to the cloned repository. No need to rewrite catalogs: doing so changes the SHA-256 recorded in the checkpoint.
 
 Run `python scripts/transfer.py verify --root .` after extraction, before moving any legacy files. If the canonical processed corpus directory is missing, use `python helleristninger/consolidate.py --stage consolidate --migrate-legacy` to copy missing canonical trees without deleting the original data. Keep the source computer and archive until all hashes and the GPU smoke test pass. The manifest lists snapshot members, their sizes and SHA-256 values. Experimental scripts are retained in the private archive, not part of the public CLI contract. Jobs running at snapshot time are not live-transferred.
+
+To make a new private snapshot, run `python scripts/transfer.py pack --source . --output <new-private-zip>`. Repeat `--include <relative-directory>` to select a smaller snapshot. This streams file contents, verifies the archive before finalizing it, and refuses to replace an existing ZIP. Keep these archives out of Git.
 
 ## Repeatable composition
 

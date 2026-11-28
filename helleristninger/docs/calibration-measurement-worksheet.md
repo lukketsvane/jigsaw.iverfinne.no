@@ -1,7 +1,9 @@
 # Supplier Laser Calibration Measurement Worksheet — Helleristning 750
 
-**Coupon File:** [`runs/helleristning-750-commercial/calibration_coupon.svg`](../../runs/helleristning-750-commercial/calibration_coupon.svg) (`240 × 185 mm`, strict 1:1 mm)  
-**Visual Preview:** [`runs/helleristning-750-commercial/calibration_coupon_preview.png`](../../runs/helleristning-750-commercial/calibration_coupon_preview.png)  
+**Coupon File:** [`helleristninger/commercial_pack/calibration_coupon.svg`](../commercial_pack/calibration_coupon.svg) (`240 × 185 mm`, strict 1:1 mm)
+
+**Visual Preview:** [`helleristninger/commercial_pack/calibration_coupon_preview.png`](../commercial_pack/calibration_coupon_preview.png)
+
 **Printable Form:** [`calibration-measurement-worksheet.html`](./calibration-measurement-worksheet.html)
 
 ---
@@ -94,7 +96,7 @@ Test assembly, in-plane shake/lift hold, and disassembly feel across the 5 inter
 
 ## 7. Real 750-Piece Seam Samples Sign-Off (Follow-Up Gate)
 
-Once the 6 real high-stress seam samples (`runs/helleristning-750-commercial/seam_samples/seam_sample_01..06.svg`) are cut from the exact same plywood sheet:
+Once the 6 real high-stress seam samples (`helleristninger/commercial_pack/seam_samples/seam_sample_01..06.svg`) are cut from the exact same plywood sheet:
 
 | Sample | Piece Pair / Focus Neck | Intact After Cut? | Assembles Cleanly? | Survives Hand Flex? | Notes |
 |---|---|---|---|---|---|

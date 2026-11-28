@@ -684,7 +684,7 @@ def build_rights_inventory(catalog_payload: Optional[Dict[str, Any]] = None) -> 
             "provenance and license metadata for all 750 puzzle pieces. It does not constitute legal clearance, "
             "a rights warranty, or authorization for commercial distribution."
         ),
-        "selected_catalog_path": "docs/helleristning-750/selected-750-catalog.json",
+        "selected_catalog_path": "helleristninger/docs/selected-750-catalog.json",
         "summary": summary,
         "excluded_audit_highlights": catalog_payload["excluded_audit_highlights"],
         "rows": rows,
@@ -1460,8 +1460,10 @@ def _write_calibration_worksheets(
 ) -> None:
     md = f"""# Supplier Laser Calibration Measurement Worksheet — Helleristning 750
 
-**Coupon File:** [`runs/helleristning-750-commercial/calibration_coupon.svg`](../../runs/helleristning-750-commercial/calibration_coupon.svg) (`{w_mm:.0f} × {h_mm:.0f} mm`, strict 1:1 mm)  
-**Visual Preview:** [`runs/helleristning-750-commercial/calibration_coupon_preview.png`](../../runs/helleristning-750-commercial/calibration_coupon_preview.png)  
+**Coupon File:** [`helleristninger/commercial_pack/calibration_coupon.svg`](../commercial_pack/calibration_coupon.svg) (`{w_mm:.0f} × {h_mm:.0f} mm`, strict 1:1 mm)
+
+**Visual Preview:** [`helleristninger/commercial_pack/calibration_coupon_preview.png`](../commercial_pack/calibration_coupon_preview.png)
+
 **Printable Form:** [`calibration-measurement-worksheet.html`](./calibration-measurement-worksheet.html)
 
 ---
@@ -1554,7 +1556,7 @@ Test assembly, in-plane shake/lift hold, and disassembly feel across the 5 inter
 
 ## 7. Real 750-Piece Seam Samples Sign-Off (Follow-Up Gate)
 
-Once the 6 real high-stress seam samples (`runs/helleristning-750-commercial/seam_samples/seam_sample_01..06.svg`) are cut from the exact same plywood sheet:
+Once the 6 real high-stress seam samples (`helleristninger/commercial_pack/seam_samples/seam_sample_01..06.svg`) are cut from the exact same plywood sheet:
 
 | Sample | Piece Pair / Focus Neck | Intact After Cut? | Assembles Cleanly? | Survives Hand Flex? | Notes |
 |---|---|---|---|---|---|
@@ -1615,7 +1617,7 @@ Once the 6 real high-stress seam samples (`runs/helleristning-750-commercial/sea
   </div>
   <h1>Supplier Laser Calibration Measurement Worksheet — Helleristning 750</h1>
   <div class="meta">
-    Coupon SVG: <code>runs/helleristning-750-commercial/calibration_coupon.svg</code> ({w_mm:.0f} &times; {h_mm:.0f} mm, 1:1 mm) &nbsp;|&nbsp;
+    Coupon SVG: <code>helleristninger/commercial_pack/calibration_coupon.svg</code> ({w_mm:.0f} &times; {h_mm:.0f} mm, 1:1 mm) &nbsp;|&nbsp;
     Cut order: <strong>1. Green (#engraving)</strong> &rarr; <strong>2. Red (#interior-cuts)</strong> &rarr; <strong>3. Blue (#exterior-cuts)</strong>
   </div>
   <div class="note">
