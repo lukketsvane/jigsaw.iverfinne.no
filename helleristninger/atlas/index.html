@@ -1,238 +1,302 @@
 <title>Helleristningsatlas</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <style>
-/* Layout: one full-bleed map of Fennoscandia drawn from vector coast (no tiles); a register panel floats top-left,
-   a record card opens bottom-right (a bottom sheet on phones). Colour carries the period, the dot shape the record kind. */
+/* Layout: an Apple Maps–style app for iPhone 16 (393 × 852 pt). Full-screen vector map; a frosted bottom sheet with three
+   detents (search / half / full) holds search, filters and place cards; a glass button stack floats under the Dynamic Island.
+   Wider screens get the same sheet as a floating sidebar. Colour encodes the period, dot size the record kind. */
 :root {
-  --sea: #d4dfe2;          /* cold fjord water */
-  --land: #f3f2ee;         /* Nordic bedrock, pale */
-  --land-near: #e5e6e2;    /* neighbouring countries */
-  --coast: #a8b2b2;
-  --ink: #1b2124;
-  --muted: #59646a;
-  --panel: #fcfcfb;
-  --line: #d6dbda;
-  --focus: #1f6f9a;
-  --stone: #1f6f78;        /* fangstristningar, Stone Age hunters */
-  --bronze: #b24a22;       /* jordbruksristningar, Bronze Age farmers */
-  --mixed: #6f5f9e;
-  --unknown: #7f878b;
-  --shadow: 0 6px 24px rgba(20, 32, 38, .16), 0 1px 3px rgba(20, 32, 38, .12);
-  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --font-head: "IBM Plex Sans Condensed", "IBM Plex Sans", "Arial Narrow", system-ui, sans-serif;
-  --font-data: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --bg: #f2f2f7;               /* systemGroupedBackground */
+  --card: #ffffff;             /* secondarySystemGroupedBackground */
+  --label: #000000;
+  --label-2: rgba(60, 60, 67, .6);
+  --label-3: rgba(60, 60, 67, .3);
+  --separator: rgba(60, 60, 67, .29);
+  --fill: rgba(118, 118, 128, .12);
+  --fill-2: rgba(120, 120, 128, .2);
+  --tint: #007aff;             /* systemBlue */
+  --material: rgba(249, 249, 251, .78);
+  --glass-edge: rgba(255, 255, 255, .7);
+  --sea: #b9d4e3;
+  --land: #f4f2ee;
+  --land-near: #e9e8e4;
+  --coast: #a7b4ba;
+  --stone: #0e8ea6;            /* fangstristningar, steinalder: systemTeal-ish */
+  --bronze: #e36a12;           /* jordbruksristningar, bronsealder: ochre orange */
+  --mixed: #9b51c8;            /* systemPurple */
+  --unknown: #8e8e93;          /* systemGray */
+  --dot-edge: #ffffff;
+  --shadow: 0 10px 34px rgba(0, 0, 0, .14), 0 1px 4px rgba(0, 0, 0, .1);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-display: -apple-system-headline, -apple-system, "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.32, .72, 0, 1); /* the iOS sheet curve */
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --sea: #0c1316; --land: #1c2327; --land-near: #161c1f; --coast: #3b484e; --ink: #e6eaeb; --muted: #9aa5aa; --panel: #151b1e;
-    --line: #2b353a; --focus: #6cb6dd; --stone: #4fb3bd; --bronze: #e47b4b; --mixed: #a597d6; --unknown: #8f989c;
-    --shadow: 0 6px 24px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+    --bg: #000000; --card: #1c1c1e; --label: #ffffff; --label-2: rgba(235, 235, 245, .6); --label-3: rgba(235, 235, 245, .3);
+    --separator: rgba(84, 84, 88, .6); --fill: rgba(118, 118, 128, .24); --fill-2: rgba(120, 120, 128, .36); --tint: #0a84ff;
+    --material: rgba(30, 30, 32, .74); --glass-edge: rgba(255, 255, 255, .12); --sea: #16232d; --land: #2a2b2d; --land-near: #222325; --coast: #45494d;
+    --stone: #40c8e0; --bronze: #ff9f0a; --mixed: #bf5af2; --unknown: #98989d; --dot-edge: #000000;
+    --shadow: 0 10px 34px rgba(0, 0, 0, .5), 0 1px 4px rgba(0, 0, 0, .4); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --sea: #0c1316; --land: #1c2327; --land-near: #161c1f; --coast: #3b484e; --ink: #e6eaeb; --muted: #9aa5aa; --panel: #151b1e;
-  --line: #2b353a; --focus: #6cb6dd; --stone: #4fb3bd; --bronze: #e47b4b; --mixed: #a597d6; --unknown: #8f989c;
-  --shadow: 0 6px 24px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4); color-scheme: dark;
+  --bg: #000000; --card: #1c1c1e; --label: #ffffff; --label-2: rgba(235, 235, 245, .6); --label-3: rgba(235, 235, 245, .3);
+  --separator: rgba(84, 84, 88, .6); --fill: rgba(118, 118, 128, .24); --fill-2: rgba(120, 120, 128, .36); --tint: #0a84ff;
+  --material: rgba(30, 30, 32, .74); --glass-edge: rgba(255, 255, 255, .12); --sea: #16232d; --land: #2a2b2d; --land-near: #222325; --coast: #45494d;
+  --stone: #40c8e0; --bronze: #ff9f0a; --mixed: #bf5af2; --unknown: #98989d; --dot-edge: #000000;
+  --shadow: 0 10px 34px rgba(0, 0, 0, .5), 0 1px 4px rgba(0, 0, 0, .4); color-scheme: dark;
 }
 html, body { height: 100%; }
+html { background: var(--sea); }
+body { background: var(--sea); color: var(--label); font-family: var(--font); font-size: 17px; line-height: 1.29; letter-spacing: -.41px;
+  overflow: hidden; overscroll-behavior: none; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
 [hidden] { display: none !important; }
-body { background: var(--sea); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.45; }
-#app { position: relative; height: 100%; overflow: hidden; }
-#map { position: absolute; inset: 0; background: var(--sea); }
-button, input { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+button { -webkit-user-select: none; user-select: none; touch-action: manipulation; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--tint); outline-offset: 2px; }
+#map { position: fixed; inset: 0; background: var(--sea); }
 
-/* ---- the register panel ---- */
-.panel {
-  position: absolute; z-index: 1100; top: 12px; left: max(12px, env(safe-area-inset-left, 0px));
-  width: min(330px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
-  display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 12px;
+/* ---- glass button stack, top right, clear of the Dynamic Island ---- */
+.glass { background: var(--material); -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8);
+  box-shadow: var(--shadow), inset 0 0 0 .5px var(--glass-edge); }
+.stack { position: fixed; z-index: 1200; top: calc(env(safe-area-inset-top, 0px) + 10px); right: calc(env(safe-area-inset-right, 0px) + 10px);
+  display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; }
+.stack button { width: 46px; height: 46px; border: 0; background: transparent; display: grid; place-items: center; color: var(--label); }
+.stack button + button { border-top: .5px solid var(--separator); }
+.stack button:active { background: var(--fill); }
+.stack svg { width: 21px; height: 21px; }
+.desk { display: none !important; }
+@media (hover: hover) and (pointer: fine) { .stack .desk { display: grid !important; } }
+
+/* ---- the sheet ---- */
+.sheet { position: fixed; z-index: 1300; left: 0; right: 0; bottom: 0; height: var(--sheet-h, 90%);
+  border-radius: 13px 13px 0 0; display: flex; flex-direction: column; transform: translateY(var(--sheet-y, 70%));
+  transition: transform .5s var(--ease); will-change: transform; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sheet.dragging { transition: none; }
+.head { flex: none; padding: 5px max(16px, env(safe-area-inset-left, 0px)) 10px max(16px, env(safe-area-inset-right, 0px)); touch-action: none; cursor: grab; }
+.grabber { width: 36px; height: 5px; border-radius: 3px; background: var(--label-3); margin: 0 auto 9px; }
+.search { display: flex; align-items: center; gap: 8px; }
+.field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px; border-radius: 10px; background: var(--fill); cursor: text; }
+.field svg { width: 17px; height: 17px; flex: none; color: var(--label-2); }
+.field input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; font-size: 17px; padding: 0; }
+.field input::placeholder { color: var(--label-2); }
+.field input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.clear { border: 0; background: transparent; width: 22px; height: 22px; padding: 0; color: var(--label-3); display: grid; place-items: center; }
+.clear svg { width: 17px; height: 17px; color: var(--label-3); }
+.cancel { border: 0; background: transparent; color: var(--tint); padding: 8px 2px; font-size: 17px; white-space: nowrap; }
+.body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding: 0 max(16px, env(safe-area-inset-left, 0px)) 24px max(16px, env(safe-area-inset-right, 0px)); }
+
+/* home: filters as iOS controls */
+.summary { margin: 2px 2px 14px; font-size: 13px; color: var(--label-2); font-variant-numeric: tabular-nums; }
+.sec { margin: 0 0 22px; }
+.sec-title { margin: 0 0 7px 16px; font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: -.08px; color: var(--label-2); }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); padding: 2px; border-radius: 9px; background: var(--fill); position: relative; }
+.seg button { position: relative; z-index: 1; border: 0; background: transparent; height: 32px; border-radius: 7px; font-size: 13px; font-weight: 500; }
+.seg button[aria-pressed="true"] { background: var(--card); box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 3px 1px rgba(0, 0, 0, .04); font-weight: 600; }
+.group { background: var(--card); border-radius: 12px; overflow: hidden; }
+.cell { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px; position: relative; }
+.cell + .cell::before { content: ""; position: absolute; top: 0; left: 52px; right: 0; border-top: .5px solid var(--separator); }
+.cell .t { flex: 1; min-width: 0; }
+.cell .v { color: var(--label-2); font-variant-numeric: tabular-nums; font-size: 17px; }
+.dot { width: 22px; height: 22px; border-radius: 50%; flex: none; display: grid; place-items: center; }
+.dot i { width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+.switch { position: relative; width: 51px; height: 31px; flex: none; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.switch span { position: absolute; inset: 0; border-radius: 16px; background: var(--fill-2); transition: background .25s; pointer-events: none; }
+.switch span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .15), 0 3px 1px rgba(0, 0, 0, .06); transition: transform .3s var(--ease); }
+.switch input:checked + span { background: #34c759; }
+.switch input:checked + span::after { transform: translateX(20px); }
+.switch input:focus-visible + span { outline: 2px solid var(--tint); outline-offset: 2px; }
+.about { font-size: 13px; color: var(--label-2); margin: 8px 16px 0; line-height: 1.38; }
+
+/* results */
+.list { background: var(--card); border-radius: 12px; overflow: hidden; }
+.row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 16px; border: 0; background: transparent; text-align: left; position: relative; }
+.row + .row::before { content: ""; position: absolute; top: 0; left: 62px; right: 0; border-top: .5px solid var(--separator); }
+.row:active { background: var(--fill); }
+.row .glyph { width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; }
+.row .glyph svg { width: 17px; height: 17px; }
+.row .tt { flex: 1; min-width: 0; }
+.row b { display: block; font-weight: 600; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row small { display: block; font-size: 15px; color: var(--label-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.24px; }
+.empty { text-align: center; color: var(--label-2); font-size: 15px; padding: 28px 12px; }
+
+/* place card */
+.place-top { display: flex; align-items: flex-start; gap: 12px; margin: 2px 0 12px; }
+.place-top .tt { flex: 1; min-width: 0; }
+.place-top h2 { margin: 0; font-family: var(--font-display); font-size: 24px; line-height: 1.15; font-weight: 700; letter-spacing: .07px; text-wrap: balance; overflow-wrap: anywhere; }
+.place-top p { margin: 3px 0 0; font-size: 15px; color: var(--label-2); letter-spacing: -.24px; }
+.xbtn { width: 30px; height: 30px; flex: none; border-radius: 50%; border: 0; background: var(--fill); color: var(--label-2); display: grid; place-items: center; }
+.xbtn svg { width: 12px; height: 12px; }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; padding: 4px; border-radius: 10px; background: var(--fill); font-size: 13px; color: var(--label-2); }
+.pager button { width: 36px; height: 30px; border: 0; border-radius: 8px; background: var(--card); color: var(--tint); display: grid; place-items: center; }
+.pager button:disabled { color: var(--label-3); }
+.pager svg { width: 14px; height: 14px; }
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
+.actions a, .actions button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 56px; border: 0; border-radius: 12px;
+  background: var(--card); color: var(--tint); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.actions .primary { background: var(--tint); color: #fff; }
+.actions svg { width: 20px; height: 20px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 13px; font-weight: 600; color: #fff; margin: 0 0 14px; }
+.drawing { aspect-ratio: 4 / 3; max-width: 100%; border-radius: 12px; background: var(--card); display: grid; place-items: center; margin: 0 0 16px; overflow: hidden; }
+.drawing svg { width: 100%; height: 100%; }
+.drawing path { fill: var(--label); }
+.drawing .wait { font-size: 15px; color: var(--label-2); }
+.facts .cell { align-items: flex-start; padding-top: 11px; padding-bottom: 11px; }
+.facts .cell + .cell::before { left: 16px; }
+.facts .k { flex: none; width: 104px; color: var(--label-2); font-size: 15px; letter-spacing: -.24px; }
+.facts .val { flex: 1; min-width: 0; font-size: 15px; letter-spacing: -.24px; overflow-wrap: anywhere; }
+.mono { font-family: var(--mono); font-size: 13px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+
+.toast { position: fixed; z-index: 1500; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 12px); transform: translate(-50%, -12px); opacity: 0;
+  padding: 10px 16px; border-radius: 20px; font-size: 15px; font-weight: 600; transition: opacity .25s, transform .35s var(--ease); pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.boot { position: fixed; z-index: 1400; left: 50%; top: 38%; transform: translateX(-50%); padding: 12px 18px; border-radius: 14px; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+.spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--fill-2); border-top-color: var(--label-2); animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* sidebar on iPad and desktop */
+@media (min-width: 720px) {
+  .sheet { left: calc(env(safe-area-inset-left, 0px) + 16px); right: auto; top: calc(env(safe-area-inset-top, 0px) + 16px); bottom: auto; width: 380px;
+    height: auto; max-height: calc(100% - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); border-radius: 16px; transform: none !important; padding-bottom: 0; }
+  .head { cursor: default; padding-top: 14px; }
+  .grabber { display: none; }
 }
-.panel header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.panel h1 { margin: 0; font-family: var(--font-head); font-size: 22px; line-height: 1.1; letter-spacing: .01em; text-wrap: balance; }
-.lede { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
-.toggle-panel { display: none; border: 1px solid var(--line); background: transparent; border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 12.5px; }
-.controls { display: flex; flex-direction: column; gap: 12px; }
-.group { display: flex; flex-direction: column; gap: 4px; }
-.group h2 { margin: 0 0 2px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-.row { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; font-size: 13.5px; }
-.row input { margin: 0; accent-color: var(--focus); }
-.row .n { margin-left: auto; font-family: var(--font-data); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.sw { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-.sw.site { width: 8px; height: 8px; margin: 0 2px; }
-.sw.fig { box-shadow: 0 0 0 1.5px var(--ink); }
-.sw.ring { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--muted); }
-.search { position: relative; }
-.search input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--land); }
-.hits { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
-.hits button { width: 100%; text-align: left; border: 0; background: transparent; padding: 6px 4px; border-radius: 6px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
-.hits button:hover { background: var(--land); }
-.hits small { color: var(--muted); margin-left: auto; white-space: nowrap; }
-.note { margin: 0; font-size: 12px; color: var(--muted); }
-.count { font-family: var(--font-data); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-/* ---- the record card ---- */
-.card {
-  position: absolute; z-index: 1100; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  width: min(380px, calc(100% - 24px)); max-height: calc(100% - 96px); overflow: auto;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 14px 16px;
-  display: flex; flex-direction: column; gap: 10px;
-}
-.card .top { display: flex; gap: 12px; align-items: flex-start; }
-.card .kind { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-.card h3 { margin: 2px 0 0; font-family: var(--font-head); font-size: 19px; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
-.card .place { color: var(--muted); font-size: 13px; margin-top: 2px; }
-.close { margin-left: auto; border: 1px solid var(--line); background: transparent; border-radius: 8px; width: 30px; height: 30px; cursor: pointer; flex: none; font-size: 16px; line-height: 1; }
-.thumb { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: var(--land); border-radius: 8px; display: grid; place-items: center; }
-.thumb svg { width: 100%; height: 100%; }
-.thumb path { fill: var(--ink); }
-.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 13px; }
-.facts dt { color: var(--muted); }
-.facts dd { margin: 0; overflow-wrap: anywhere; }
-.mono { font-family: var(--font-data); font-size: 12px; font-variant-numeric: tabular-nums; }
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 12.5px; }
-.links { display: flex; flex-wrap: wrap; gap: 8px; }
-.links a { color: var(--focus); text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; }
-.links a:hover { border-color: var(--focus); }
-.near { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
-.near button { border: 1px solid var(--line); background: transparent; border-radius: 6px; padding: 2px 8px; cursor: pointer; font-size: 12px; }
-.near button[aria-current="true"] { border-color: var(--focus); color: var(--focus); }
-
-.loading { position: absolute; z-index: 1200; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; box-shadow: var(--shadow); font-size: 13.5px; }
-
-/* ---- Leaflet essentials (its stylesheet cannot load here) ---- */
+/* Leaflet essentials (its stylesheet cannot load here) */
 .leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; }
 .leaflet-container { overflow: hidden; -webkit-tap-highlight-color: transparent; outline: 0; }
 .leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; }
 .leaflet-container.leaflet-touch-zoom { touch-action: pan-x pan-y; }
 .leaflet-container.leaflet-touch-drag, .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom { touch-action: none; }
-.leaflet-pane { z-index: 400; } .leaflet-tile-pane { z-index: 200; } .leaflet-overlay-pane { z-index: 400; } .leaflet-shadow-pane { z-index: 500; }
-.leaflet-marker-pane { z-index: 600; } .leaflet-tooltip-pane { z-index: 650; } .leaflet-popup-pane { z-index: 700; }
-.leaflet-map-pane canvas { z-index: 100; } .leaflet-map-pane svg { z-index: 200; }
+.leaflet-pane { z-index: 400; } .leaflet-overlay-pane { z-index: 400; } .leaflet-map-pane svg { z-index: 200; } .leaflet-map-pane canvas { z-index: 100; }
 .leaflet-zoom-animated { transform-origin: 0 0; }
 .leaflet-zoom-anim .leaflet-zoom-animated { transition: transform .25s cubic-bezier(0, 0, .25, 1); }
 .leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; }
-.leaflet-interactive { cursor: pointer; }
-.leaflet-grab { cursor: grab; }
-.leaflet-dragging .leaflet-grab { cursor: grabbing; }
+.leaflet-grab { cursor: grab; } .leaflet-dragging .leaflet-grab { cursor: grabbing; }
 .leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; }
-.leaflet-top { top: 0; } .leaflet-right { right: 0; } .leaflet-bottom { bottom: 0; } .leaflet-left { left: 0; }
-.leaflet-control { position: relative; z-index: 800; pointer-events: auto; float: left; clear: both; }
-.leaflet-right .leaflet-control { float: right; }
-.leaflet-top .leaflet-control { margin-top: 10px; } .leaflet-bottom .leaflet-control { margin-bottom: 10px; }
-.leaflet-left .leaflet-control { margin-left: 10px; } .leaflet-right .leaflet-control { margin-right: 10px; }
-.leaflet-bar { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); background: var(--panel); }
-.leaflet-bar a { display: block; width: 32px; height: 32px; line-height: 32px; text-align: center; text-decoration: none; color: var(--ink); background: var(--panel); font: 600 18px/32px var(--font-ui); }
-.leaflet-bar a + a { border-top: 1px solid var(--line); }
-.leaflet-bar a.leaflet-disabled { color: var(--muted); cursor: default; }
-.leaflet-control-attribution { background: color-mix(in srgb, var(--panel) 85%, transparent); color: var(--muted); font-size: 10.5px; padding: 1px 6px; margin: 0 !important; border-top-left-radius: 6px; }
-.leaflet-control-attribution a { color: var(--muted); }
-.leaflet-bottom.leaflet-right { bottom: env(safe-area-inset-bottom, 0px); right: env(safe-area-inset-right, 0px); }
-.leaflet-zoom-box { border: 2px dotted var(--focus); }
 canvas.dots { pointer-events: none; }
-
-@media (max-width: 640px) {
-  .panel { top: 8px; left: max(8px, env(safe-area-inset-left, 0px)); width: calc(100% - 16px); max-height: 62%; padding: 10px 12px; gap: 8px; }
-  .panel h1 { font-size: 19px; }
-  .toggle-panel { display: inline-block; }
-  .panel.collapsed .controls, .panel.collapsed .lede { display: none; }
-  .card { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); width: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); max-height: 58%; }
-  .leaflet-bottom.leaflet-right .leaflet-control-zoom { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { .leaflet-zoom-anim .leaflet-zoom-animated { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sheet, .switch span::after, .toast { transition: none; } .leaflet-zoom-anim .leaflet-zoom-animated { transition: none; } }
 </style>
 
-<div id="app">
-  <div id="map" role="application" aria-label="Kart over helleristningar i Norden"></div>
+<div id="map" role="application" aria-label="Kart over helleristningar i Norden"></div>
 
-  <aside class="panel" id="panel" aria-label="Kartlag og filter">
-    <header>
-      <div>
-        <h1>Helleristningsatlas</h1>
-        <p class="lede">Registrerte helleristningsfelt og teikna figurar i Noreg, Sverige, Danmark og Finland.</p>
-      </div>
-      <button class="toggle-panel" id="togglePanel" type="button" aria-expanded="true" aria-controls="controls">Skjul</button>
-    </header>
-    <div class="controls" id="controls">
-      <div class="search">
-        <input id="q" type="search" placeholder="Søk etter stad eller kommune" autocomplete="off" aria-label="Søk etter stad eller kommune">
-        <ul class="hits" id="hits"></ul>
-      </div>
-      <div class="group">
-        <h2>Kartlag</h2>
-        <label class="row"><input type="checkbox" id="showSites" checked><span class="sw site" style="background: var(--muted)"></span>Registrerte felt<span class="n" id="nSites">–</span></label>
-        <label class="row"><input type="checkbox" id="showFigs" checked><span class="sw fig" style="background: var(--panel)"></span>Teikna figurar<span class="n" id="nFigs">–</span></label>
-      </div>
-      <div class="group" id="periods">
-        <h2>Periode</h2>
-        <label class="row"><input type="checkbox" data-period="0" id="p0" checked><span class="sw" style="background: var(--stone)"></span>Fangstristningar · steinalder<span class="n" id="np0">–</span></label>
-        <label class="row"><input type="checkbox" data-period="1" id="p1" checked><span class="sw" style="background: var(--bronze)"></span>Jordbruksristningar · bronsealder<span class="n" id="np1">–</span></label>
-        <label class="row"><input type="checkbox" data-period="2" id="p2" checked><span class="sw" style="background: var(--mixed)"></span>Blanda<span class="n" id="np2">–</span></label>
-        <label class="row"><input type="checkbox" data-period="3" id="p3" checked><span class="sw" style="background: var(--unknown)"></span>Udatert<span class="n" id="np3">–</span></label>
-      </div>
-      <p class="note">Små prikkar er registrerte felt, store prikkar med kant er teikna figurar. <span class="sw ring" style="display:inline-block;vertical-align:-1px"></span> open ring = usikker plassering. Trykk på ein prikk for detaljar.</p>
-      <p class="count" id="count">Lastar data …</p>
-    </div>
-  </aside>
-
-  <section class="card" id="card" hidden aria-live="polite"></section>
-  <div class="loading" id="loading">Lastar kystlinje, felt og figurar …</div>
+<div class="stack glass" role="toolbar" aria-label="Kart">
+  <button type="button" id="fit" aria-label="Vis heile Norden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+  <button type="button" class="desk" id="zin" aria-label="Zoom inn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" class="desk" id="zout" aria-label="Zoom ut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
 </div>
+
+<section class="sheet glass" id="sheet" aria-label="Helleristningsatlas">
+  <div class="head" id="head">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="search" id="searchbar">
+      <label class="field" for="q">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>
+        <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Søk etter stad eller kommune" aria-label="Søk etter stad eller kommune">
+        <button class="clear" type="button" id="clear" aria-label="Tøm søket" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--card)" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </label>
+      <button class="cancel" type="button" id="cancel" hidden>Avbryt</button>
+    </div>
+  </div>
+  <div class="body" id="body">
+    <div id="home">
+      <p class="summary" id="summary">Lastar …</p>
+      <div class="sec">
+        <h3 class="sec-title">Kartlag</h3>
+        <div class="seg" role="group" aria-label="Kartlag">
+          <button type="button" data-layer="all" aria-pressed="true">Alle</button>
+          <button type="button" data-layer="sites" aria-pressed="false">Felt</button>
+          <button type="button" data-layer="figs" aria-pressed="false">Figurar</button>
+        </div>
+      </div>
+      <div class="sec">
+        <h3 class="sec-title">Periode</h3>
+        <div class="group" id="periods"></div>
+      </div>
+      <div class="sec">
+        <h3 class="sec-title">Om atlaset</h3>
+        <div class="group">
+          <div class="cell"><span class="dot" style="background: var(--fill-2)"><i style="width:6px;height:6px;background:var(--label-2)"></i></span><span class="t">Registrert felt</span></div>
+          <div class="cell"><span class="dot" style="background: var(--fill-2)"><i style="width:11px;height:11px;background:var(--label);box-shadow:0 0 0 2px var(--dot-edge)"></i></span><span class="t">Teikna figur</span></div>
+          <div class="cell"><span class="dot" style="background: var(--fill-2)"><i style="width:10px;height:10px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--label-2)"></i></span><span class="t">Usikker plassering</span></div>
+        </div>
+        <p class="about">Felt frå Askeladden og Kulturminnesøk, RAÄ Fornsök og K-samsök, SHFA, Nationalmuseet og Finna. Teikningar frå Alta Museum, Unimus, SHFA og Wikimedia Commons, kvar med eiga lisens. Kystlinje: Natural Earth. Datasett v2026.W48.</p>
+      </div>
+    </div>
+    <div id="results" hidden></div>
+    <div id="place" hidden></div>
+  </div>
+</section>
+
+<div class="boot glass" id="boot"><span class="spin" aria-hidden="true"></span>Lastar kart …</div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const PER_NAMES = ['Fangstristningar · steinalder', 'Jordbruksristningar · bronsealder', 'Blanda', 'Udatert'];
-  const PER_VARS = ['--stone', '--bronze', '--mixed', '--unknown'];
+  const PER = [
+    { short: 'Steinalder', long: 'Fangstristningar · steinalder', v: '--stone' },
+    { short: 'Bronsealder', long: 'Jordbruksristningar · bronsealder', v: '--bronze' },
+    { short: 'Blanda', long: 'Blanda periodar', v: '--mixed' },
+    { short: 'Udatert', long: 'Udatert', v: '--unknown' }];
   const COUNTRY = { NO: 'Noreg', SE: 'Sverige', DK: 'Danmark', FI: 'Finland', NON_NORDIC: 'utanfor Norden' };
-  const GEO = { site_centroid: 'midtpunktet av lokaliteten', unverified: 'usikker plassering', panel_exact: 'eksakt feltpunkt' };
+  const GEO = { site_centroid: 'Midtpunktet av lokaliteten', unverified: 'Usikker plassering', panel_exact: 'Eksakt feltpunkt' };
   const ARCHIVE = { askeladden_kulturminnesok: 'Askeladden / Kulturminnesøk', raa_fornsok_ksamsok: 'RAÄ Fornsök / K-samsök', shfa: 'SHFA',
     sites_denmark: 'Fund og Fortidsminder', sites_finland: 'Muinaisjäännösrekisteri', site_gazetteer: 'stadregister', unimus: 'Unimus',
     altarockart: 'Alta Museum', wikimedia: 'Wikimedia Commons', europeana: 'Europeana', digitaltmuseum: 'DigitaltMuseum', ksamsok: 'K-samsök', zenodo_shfa: 'SHFA / Zenodo' };
-  const FAMILY = { scene_or_unclassified: 'scene eller uklassifisert', human: 'menneske', vessel: 'båt', animal: 'dyr', symbol: 'symbol' };
-  const nf = new Intl.NumberFormat('nn-NO');
+  const FAMILY = { scene_or_unclassified: 'Scene eller uklassifisert', human: 'Menneske', vessel: 'Båt', animal: 'Dyr', symbol: 'Symbol' };
+  const ICON = {
+    site: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 3-3 6 5"/><circle cx="16.5" cy="7.5" r="1.6" fill="currentColor"/></svg>',
+    fig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c3-2 13-2 16 0M7 16l-1 3M17 16l1 3M9 15V9M15 15V9M9 9h6"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+    register: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
+    focus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>' };
+  const nf = new Intl.NumberFormat(['nn-NO', 'nb-NO', 'no']);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const year = y => y == null ? '' : y < 0 ? `${nf.format(-y)} f.Kr.` : `${nf.format(y)} e.Kr.`;
   const span = (a, b) => (a == null && b == null) ? '' : a === b ? year(a) : `${year(a)} – ${year(b)}`;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
                   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-
-  const state = { sites: null, figs: null, show: store.get('atlas.show', { sites: true, figs: true }), per: store.get('atlas.per', [true, true, true, true]),
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const wide = () => innerWidth >= 720;
+  const state = { sites: null, figs: null, layer: store.get('atlas.layer', 'all'), per: store.get('atlas.per', [true, true, true, true]),
                   thumbs: {}, near: [], nearIx: 0, pts: null };
 
   // ---------------------------------------------------------------- map
-  const map = L.map('map', { zoomControl: false, minZoom: 3.5, maxZoom: 16, zoomSnap: .5, attributionControl: true, worldCopyJump: false, preferCanvas: true,
-                             maxBounds: [[52.4, -4], [72.6, 38]], maxBoundsViscosity: .9 });       // the outline covers 53.3–71.6° N, 1.5–33.5° Ø
-  L.control.zoom({ position: 'bottomright', zoomInTitle: 'Zoom inn', zoomOutTitle: 'Zoom ut' }).addTo(map);
-  map.attributionControl.setPrefix(false);
-  map.attributionControl.addAttribution('Kyst: Natural Earth · Felt: Askeladden/Kulturminnesøk, RAÄ Fornsök, SHFA, Nationalmuseet, Finna');
-  map.fitBounds([[54.6, 4.6], [71.2, 31.2]]);
+  const map = L.map('map', { zoomControl: false, attributionControl: false, minZoom: 3.5, maxZoom: 16, zoomSnap: .25, zoomDelta: .5,
+    wheelPxPerZoomLevel: 90, preferCanvas: true, maxBounds: [[52.4, -4], [72.6, 38]], maxBoundsViscosity: .9, tapTolerance: 12 });
   map.createPane('land').style.zIndex = 250;
   let land = null;
-
-  const tokens = () => { const cs = getComputedStyle(document.documentElement); const g = v => cs.getPropertyValue(v).trim();
-    return { land: g('--land'), near: g('--land-near'), coast: g('--coast'), ink: g('--ink'), panel: g('--panel'), per: PER_VARS.map(g) }; };
+  const tokens = () => { const cs = getComputedStyle(document.documentElement), g = v => cs.getPropertyValue(v).trim();
+    return { land: g('--land'), near: g('--land-near'), coast: g('--coast'), edge: g('--dot-edge'), per: PER.map(p => g(p.v)) }; };
   let T = tokens();
-  const styleLand = f => ({ pane: 'land', stroke: true, color: T.coast, weight: f.properties.n ? .8 : .5, fillColor: f.properties.n ? T.land : T.near, fillOpacity: 1 });
+  const styleLand = f => ({ pane: 'land', stroke: true, color: T.coast, weight: f.properties.n ? .7 : .45, fillColor: f.properties.n ? T.land : T.near, fillOpacity: 1 });
 
-  // all points on one canvas: sites as small dots, figures as larger dots with an ink edge
   const Dots = L.Layer.extend({
     onAdd(m) { this._c = L.DomUtil.create('canvas', 'dots leaflet-zoom-hide'); m.getPanes().overlayPane.appendChild(this._c);
       m.on('moveend zoomend resize viewreset', this.redraw, this); this.redraw(); },
     onRemove(m) { this._c.remove(); m.off('moveend zoomend resize viewreset', this.redraw, this); },
     redraw() {
       if (!state.sites) return;
-      const m = this._map, size = m.getSize(), dpr = window.devicePixelRatio || 1, c = this._c, z = m.getZoom();
+      const m = this._map, size = m.getSize(), dpr = Math.min(window.devicePixelRatio || 1, 2.5), c = this._c, z = m.getZoom();
       c.width = Math.round(size.x * dpr); c.height = Math.round(size.y * dpr); c.style.width = size.x + 'px'; c.style.height = size.y + 'px';
       L.DomUtil.setPosition(c, m.containerPointToLayerPoint([0, 0]));
       const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, size.x, size.y);
-      const pad = 8, rs = Math.max(1.1, Math.min(4.5, 1.1 + (z - 4) * .55)), rf = Math.max(2, Math.min(6.5, 2 + (z - 4) * .6));
-      const hit = { x: [], y: [], kind: [], ix: [] };
+      const rs = Math.max(1.3, Math.min(5, 1.3 + (z - 4) * .6)), rf = Math.max(2.6, Math.min(7.5, 2.6 + (z - 4) * .7));
+      const hit = { x: [], y: [], kind: [], ix: [] }, pad = 10;
       const pass = (rows, kind, r) => {
         const solid = [[], [], [], []], hollow = [[], [], [], []];
         for (let i = 0; i < rows.length; i++) {
@@ -245,38 +309,170 @@ canvas.dots { pointer-events: none; }
         for (let k = 0; k < 4; k++) {
           const a = solid[k];
           if (a.length) { ctx.beginPath(); for (let j = 0; j < a.length; j += 2) { ctx.moveTo(a[j] + r, a[j + 1]); ctx.arc(a[j], a[j + 1], r, 0, 6.2832); }
-            ctx.fillStyle = T.per[k]; ctx.globalAlpha = kind === 's' ? (z < 6 ? .55 : .8) : 1; ctx.fill(); ctx.globalAlpha = 1;
-            if (kind === 'f') { ctx.lineWidth = z < 6 ? .8 : 1.2; ctx.strokeStyle = T.ink; ctx.stroke(); } }
+            ctx.globalAlpha = kind === 's' ? (z < 6 ? .62 : .88) : 1; ctx.fillStyle = T.per[k]; ctx.fill(); ctx.globalAlpha = 1;
+            if (kind === 'f') { ctx.lineWidth = z < 6 ? 1 : 1.5; ctx.strokeStyle = T.edge; ctx.stroke(); } }
           const h = hollow[k];
-          if (h.length) { ctx.beginPath(); for (let j = 0; j < h.length; j += 2) { ctx.moveTo(h[j] + r + .5, h[j + 1]); ctx.arc(h[j], h[j + 1], r + .5, 0, 6.2832); }
-            ctx.lineWidth = 1; ctx.strokeStyle = T.per[k]; ctx.stroke(); }
+          if (h.length) { ctx.beginPath(); for (let j = 0; j < h.length; j += 2) { ctx.moveTo(h[j] + r + .6, h[j + 1]); ctx.arc(h[j], h[j + 1], r + .6, 0, 6.2832); }
+            ctx.lineWidth = 1.2; ctx.strokeStyle = T.per[k]; ctx.stroke(); }
         }
       };
-      if (state.show.sites) pass(state.sites.rows, 's', rs);
-      if (state.show.figs) pass(state.figs.rows, 'f', rf);
-      state.pts = hit; updateCounts();
+      if (state.layer !== 'figs') pass(state.sites.rows, 's', rs);
+      if (state.layer !== 'sites') pass(state.figs.rows, 'f', rf);
+      state.pts = hit;
     }
   });
   const dots = new Dots();
+
+  // ---------------------------------------------------------------- sheet with detents
+  const sheet = $('sheet'), head = $('head'), body = $('body');
+  let detent = 'peek';
+  const vh = () => window.innerHeight;
+  const insetTop = () => { const p = document.createElement('div'); p.style.cssText = 'position:fixed;top:0;height:env(safe-area-inset-top,0px)';
+    document.body.appendChild(p); const h = p.getBoundingClientRect().height; p.remove(); return h; };
+  const sizes = () => { const full = vh() - insetTop() - 10, peek = head.offsetHeight + (parseFloat(getComputedStyle(sheet).paddingBottom) || 0) + 8;
+    return { full, peek: Math.min(peek, full), half: Math.max(peek + 140, Math.round(vh() * .47)) }; };
+  const visible = () => wide() ? 0 : sizes()[detent];
+  function setDetent(d, animate = true) {
+    detent = d; if (wide()) { sheet.style.removeProperty('--sheet-y'); return; }
+    const s = sizes(); sheet.style.setProperty('--sheet-h', s.full + 'px');
+    if (!animate) sheet.classList.add('dragging');
+    sheet.style.setProperty('--sheet-y', (s.full - s[d]) + 'px');
+    if (!animate) requestAnimationFrame(() => sheet.classList.remove('dragging'));
+  }
+  // drag the sheet by its head, snap to the detent the gesture is heading for
+  let drag = null;
+  head.addEventListener('pointerdown', e => {
+    if (wide() || e.target.closest('input, button, label')) return;
+    const s = sizes(); drag = { y0: e.clientY, t0: performance.now(), base: s.full - s[detent], s, last: e.clientY, lt: performance.now(), v: 0 };
+    sheet.classList.add('dragging'); head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener('pointermove', e => {
+    if (!drag) return; const now = performance.now();
+    drag.v = (e.clientY - drag.last) / Math.max(1, now - drag.lt); drag.last = e.clientY; drag.lt = now;
+    let y = drag.base + (e.clientY - drag.y0); const max = drag.s.full - drag.s.peek;
+    if (y < 0) y = y / 3; if (y > max) y = max + (y - max) / 3;                     // rubber band past the ends
+    sheet.style.setProperty('--sheet-y', y + 'px');
+  });
+  const endDrag = e => {
+    if (!drag) return; const s = drag.s, moved = e.clientY - drag.y0;
+    const at = drag.base + moved + drag.v * 180;                                     // where the flick is heading
+    sheet.classList.remove('dragging');
+    if (Math.abs(moved) < 4) setDetent(detent === 'peek' ? 'half' : detent === 'half' ? 'full' : 'half');   // a tap on the grabber steps up
+    else { const opts = ['full', 'half', 'peek'].map(d => [d, Math.abs((s.full - s[d]) - at)]); opts.sort((a, b) => a[1] - b[1]); setDetent(opts[0][0]); }
+    drag = null;
+  };
+  head.addEventListener('pointerup', endDrag); head.addEventListener('pointercancel', endDrag);
+  addEventListener('resize', () => setDetent(detent, false));
 
   // ---------------------------------------------------------------- picking
   const nearest = (cp, radius) => {
     const h = state.pts; if (!h) return [];
     const out = [];
-    for (let i = 0; i < h.x.length; i++) { const dx = h.x[i] - cp.x, dy = h.y[i] - cp.y, d = dx * dx + dy * dy; if (d <= radius * radius) out.push([d - (h.kind[i] === 'f' ? 30 : 0), h.kind[i], h.ix[i]]); }
+    for (let i = 0; i < h.x.length; i++) { const dx = h.x[i] - cp.x, dy = h.y[i] - cp.y, d = dx * dx + dy * dy;
+      if (d <= radius * radius) out.push([d - (h.kind[i] === 'f' ? 40 : 0), h.kind[i], h.ix[i]]); }
     return out.sort((a, b) => a[0] - b[0]).slice(0, 12).map(([, kind, ix]) => ({ kind, ix }));
   };
-  map.on('click', e => { const hits = nearest(e.containerPoint, 12); if (hits.length) { state.near = hits; state.nearIx = 0; show(hits[0]); } else closeCard(); });
-  let hoverQueued = false;
-  map.on('mousemove', e => { if (hoverQueued) return; hoverQueued = true;
-    requestAnimationFrame(() => { hoverQueued = false; map.getContainer().style.cursor = nearest(e.containerPoint, 9).length ? 'pointer' : ''; }); });
+  map.on('click', e => {
+    const hits = nearest(e.containerPoint, touch ? 22 : 12);
+    if (hits.length) { state.near = hits; state.nearIx = 0; openPlace(); }
+    else if (!$('place').hidden) closePlace();
+  });
+  if (!touch) { let queued = false;
+    map.on('mousemove', e => { if (queued) return; queued = true;
+      requestAnimationFrame(() => { queued = false; map.getContainer().style.cursor = nearest(e.containerPoint, 10).length ? 'pointer' : ''; }); }); }
 
-  // ---------------------------------------------------------------- record card
-  const card = $('card');
-  const chip = (k) => `<span class="chip"><span class="sw" style="background: var(${PER_VARS[k]})"></span>${esc(PER_NAMES[k])}</span>`;
-  const nearBar = () => state.near.length > 1 ? `<div class="near">Her ligg ${state.near.length} postar:${state.near.map((n, i) =>
-    `<button type="button" data-near="${i}" aria-current="${i === state.nearIx}">${n.kind === 'f' ? 'figur' : 'felt'} ${i + 1}</button>`).join('')}</div>` : '';
-  const url = (tab, pre, id) => (tab[pre] || '') + (id || '');
+  // keep a chosen point in the part of the map the sheet leaves free
+  function reveal(lat, lon, zoom) {
+    const size = map.getSize(), cover = visible(), side = wide() ? 396 : 0;
+    const target = L.point(side + (size.x - side) / 2, (size.y - cover) / 2);
+    if (zoom != null && zoom !== map.getZoom()) { map.setView([lat, lon], zoom, { animate: false }); }
+    const p = map.latLngToContainerPoint([lat, lon]); map.panBy(p.subtract(target), { animate: true, duration: .45, easeLinearity: .2 });
+  }
+
+  // ---------------------------------------------------------------- views: home, results, place
+  const show = v => { ['home', 'results', 'place'].forEach(id => { $(id).hidden = id !== v; }); $('searchbar').hidden = v === 'place'; body.scrollTop = 0; };
+  const swatch = k => `var(${PER[k].v})`;
+  const urlOf = (t, pre, id) => (t[pre] || '') + (id || '');
+
+  function renderHome() {
+    const per = [0, 0, 0, 0];
+    if (state.layer !== 'figs') for (const r of state.sites.rows) per[r[2]]++;
+    if (state.layer !== 'sites') for (const r of state.figs.rows) per[r[2]]++;
+    $('periods').innerHTML = PER.map((p, k) => `<label class="cell" for="per${k}"><span class="dot" style="background:${swatch(k)}"><i></i></span>
+      <span class="t">${p.short}</span><span class="v">${nf.format(per[k])}</span>
+      <span class="switch"><input type="checkbox" id="per${k}" data-per="${k}" ${state.per[k] ? 'checked' : ''} aria-label="${esc(p.long)}"><span></span></span></label>`).join('');
+    const s = state.sites.rows.length, f = state.figs.rows.length;
+    $('summary').textContent = `${nf.format(s)} registrerte felt og ${nf.format(f)} teikna figurar i Noreg, Sverige, Danmark og Finland`;
+    document.querySelectorAll('[data-layer]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layer === state.layer)));
+  }
+  $('periods').addEventListener('change', e => { const k = e.target.dataset.per; if (k == null) return;
+    state.per[+k] = e.target.checked; store.set('atlas.per', state.per); dots.redraw(); });
+  document.querySelectorAll('[data-layer]').forEach(b => b.addEventListener('click', () => {
+    state.layer = b.dataset.layer; store.set('atlas.layer', state.layer); renderHome(); dots.redraw(); }));
+
+  function openPlace() {
+    const hit = state.near[state.nearIx], place = $('place');
+    const pager = state.near.length > 1 ? `<div class="pager"><button type="button" data-step="-1" aria-label="Førre" ${state.nearIx ? '' : 'disabled'}>${ICON.left}</button>
+      <span>${state.nearIx + 1} av ${state.near.length} postar her</span><button type="button" data-step="1" aria-label="Neste" ${state.nearIx < state.near.length - 1 ? '' : 'disabled'}>${ICON.right}</button></div>` : '';
+    const fact = (k, v) => v ? `<div class="cell"><span class="k">${k}</span><span class="val">${v}</span></div>` : '';
+    let html, lat, lon;
+    if (hit.kind === 's') {
+      const S = state.sites, r = S.rows[hit.ix], link = urlOf(S.url_prefixes, r[8], r[9]); lat = r[0]; lon = r[1];
+      const where = [S.municipalities[r[5]], S.regions[r[6]], COUNTRY[S.countries[r[3]]]].filter(Boolean).join(', ');
+      html = `<div class="place-top"><div class="tt"><h2>${esc(r[4] || 'Utan namn')}</h2><p>Registrert felt · ${esc(where)}</p></div>
+        <button class="xbtn" type="button" data-close aria-label="Lukk">${ICON.x}</button></div>${pager}
+        <span class="badge" style="background:${swatch(r[2])}">${esc(PER[r[2]].long)}</span>
+        <div class="actions">${link ? `<a class="primary" href="${esc(link)}" target="_blank" rel="noopener">${ICON.register}Registeret</a>` : ''}
+          <button type="button" data-copy="${r[0].toFixed(5)}, ${r[1].toFixed(5)}">${ICON.copy}Koordinatar</button>
+          <button type="button" data-zoom>${ICON.focus}Zoom hit</button></div>
+        <div class="group facts">
+          ${fact('Datering', esc([S.dating_texts[r[14]], span(r[11], r[12])].filter(Boolean).join(', ')))}
+          ${fact('Registrert som', esc(S.motifs[r[7]]))}
+          ${fact('Figurar', r[10] ? `${nf.format(r[10])} teikna i datasettet` : 'Ingen teikna enno')}
+          ${fact('Plassering', `${esc(GEO[S.geo_levels[r[13]]] || '')}<br><span class="mono">${r[0].toFixed(5)}° N  ${r[1].toFixed(5)}° Ø</span>`)}
+          ${fact('Kjelder', esc(S.archives[r[15]].split(', ').map(a => ARCHIVE[a] || a).join(', ')))}
+        </div>`;
+    } else {
+      const F = state.figs, r = F.rows[hit.ix], link = urlOf(F.url_prefixes, r[11], r[12]); lat = r[0]; lon = r[1];
+      const motif = (FAMILY[F.families[r[6]]] || F.families[r[6]]) + (F.motif_classes[r[7]] && F.motif_classes[r[7]] !== 'unclassified_motif' ? ' · ' + F.motif_classes[r[7]].replace(/_/g, ' ') : '');
+      const label = r[4] || '', short = label.split(' / ')[0].trim();
+      html = `<div class="place-top"><div class="tt"><h2>${esc(short || 'Utan stadnamn')}</h2><p>Teikna figur · ${esc([F.regions[r[5]], COUNTRY[F.countries[r[3]]]].filter(Boolean).join(', '))}</p></div>
+        <button class="xbtn" type="button" data-close aria-label="Lukk">${ICON.x}</button></div>${pager}
+        <span class="badge" style="background:${swatch(r[2])}">${esc(PER[r[2]].long)}</span>
+        <div class="drawing" id="drawing"><span class="wait">Lastar teikning …</span></div>
+        <div class="actions">${link ? `<a class="primary" href="${esc(link)}" target="_blank" rel="noopener">${ICON.link}Kjelda</a>` : ''}
+          <button type="button" data-copy="${r[0].toFixed(5)}, ${r[1].toFixed(5)}">${ICON.copy}Koordinatar</button>
+          <button type="button" data-zoom>${ICON.focus}Zoom hit</button></div>
+        <div class="group facts">
+          ${fact('Datering', esc(span(r[13], r[14])))}
+          ${label !== short ? fact('I kjelda', esc(label)) : ''}
+          ${fact('Motiv', esc(motif))}
+          ${fact('Arkiv', esc((ARCHIVE[F.archives[r[8]]] || F.archives[r[8]]) + (F.rights_holders[r[10]] ? ' · ' + F.rights_holders[r[10]] : '')))}
+          ${fact('Lisens', esc(F.licences[r[9]]))}
+          ${fact('Plassering', `<span class="mono">${r[0].toFixed(5)}° N  ${r[1].toFixed(5)}° Ø${r[16] ? `<br>± ${nf.format(Math.round(r[16]))} m` : ''}</span>`)}
+          ${fact('Id', `<span class="mono">${esc(r[17])}</span>`)}
+        </div>`;
+      const want = hit.ix;
+      thumb(want).then(d => { const el = $('drawing'); if (!el || state.near[state.nearIx]?.ix !== want) return;
+        el.innerHTML = d ? `<svg viewBox="-4 -4 108 108" role="img" aria-label="Teikna figur"><path fill-rule="evenodd" d="${esc(d)}"/></svg>` : '<span class="wait">Inga teikning</span>'; })
+        .catch(() => { const el = $('drawing'); if (el) el.innerHTML = '<span class="wait">Teikninga kunne ikkje lastast.</span>'; });
+    }
+    place.innerHTML = html; place.dataset.lat = lat; place.dataset.lon = lon; show('place');
+    if (!wide() && detent === 'peek') setDetent('half');
+    reveal(lat, lon);
+  }
+  function closePlace() { state.near = []; show($('q').value.trim().length >= 2 ? 'results' : 'home'); if (!wide()) setDetent('peek'); }
+  $('place').addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) return closePlace();
+    const st = e.target.closest('[data-step]'); if (st) { state.nearIx = Math.max(0, Math.min(state.near.length - 1, state.nearIx + +st.dataset.step)); return openPlace(); }
+    if (e.target.closest('[data-zoom]')) { const p = $('place'); return reveal(+p.dataset.lat, +p.dataset.lon, Math.max(map.getZoom(), 13)); }
+    const cp = e.target.closest('[data-copy]');
+    if (cp) { const text = cp.dataset.copy;
+      const done = () => toast('Koordinatar kopierte'); const fail = () => toast(text);
+      try { navigator.clipboard.writeText(text).then(done, fail); } catch { fail(); } }
+  });
+  let toastTimer = 0;
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 1800); }
 
   async function thumb(ix) {
     const part = Math.floor(ix / 1000);
@@ -284,102 +480,55 @@ canvas.dots { pointer-events: none; }
     return (await state.thumbs[part])[ix % 1000];
   }
 
-  function show(hit) {
-    if (hit.kind === 's') {
-      const S = state.sites, r = S.rows[hit.ix], link = url(S.url_prefixes, r[8], r[9]);
-      const archives = S.archives[r[15]].split(', ').map(a => ARCHIVE[a] || a).join(', ');
-      card.innerHTML = `<div class="top"><div><div class="kind">Registrert felt</div><h3>${esc(r[4] || 'Utan namn')}</h3>
-        <div class="place">${esc([S.municipalities[r[5]], S.regions[r[6]], COUNTRY[S.countries[r[3]]]].filter(Boolean).join(' · '))}</div></div>
-        <button class="close" type="button" aria-label="Lukk">×</button></div>${nearBar()}
-        <div>${chip(r[2])}</div>
-        <dl class="facts">
-          ${S.dating_texts[r[14]] || r[11] != null ? `<dt>Datering</dt><dd>${esc([S.dating_texts[r[14]], span(r[11], r[12])].filter(Boolean).join(', '))}</dd>` : ''}
-          ${S.motifs[r[7]] ? `<dt>Registrert som</dt><dd>${esc(S.motifs[r[7]])}</dd>` : ''}
-          <dt>Figurar her</dt><dd>${r[10] ? nf.format(r[10]) + ' teikna i datasettet' : 'ingen teikna enno'}</dd>
-          <dt>Plassering</dt><dd>${esc(GEO[S.geo_levels[r[13]]] || '')}<br><span class="mono">${r[0].toFixed(5)}° N, ${r[1].toFixed(5)}° Ø</span></dd>
-          <dt>Kjelder</dt><dd>${esc(archives)}</dd>
-        </dl>
-        ${link ? `<div class="links"><a href="${esc(link)}" target="_blank" rel="noopener">Opne i registeret</a></div>` : ''}`;
-    } else {
-      const F = state.figs, r = F.rows[hit.ix], link = url(F.url_prefixes, r[11], r[12]);
-      card.innerHTML = `<div class="top"><div><div class="kind">Teikna figur</div><h3>${esc(r[4] || 'Utan stadnamn')}</h3>
-        <div class="place">${esc([F.regions[r[5]], COUNTRY[F.countries[r[3]]]].filter(Boolean).join(' · '))}</div></div>
-        <button class="close" type="button" aria-label="Lukk">×</button></div>${nearBar()}
-        <div class="thumb" id="thumb"><span class="note">Lastar teikning …</span></div>
-        <div>${chip(r[2])}</div>
-        <dl class="facts">
-          ${r[13] != null ? `<dt>Datering</dt><dd>${esc(span(r[13], r[14]))}</dd>` : ''}
-          <dt>Motiv</dt><dd>${esc(FAMILY[F.families[r[6]]] || F.families[r[6]])}${F.motif_classes[r[7]] && F.motif_classes[r[7]] !== 'unclassified_motif' ? ' · ' + esc(F.motif_classes[r[7]].replace(/_/g, ' ')) : ''}</dd>
-          <dt>Arkiv</dt><dd>${esc(ARCHIVE[F.archives[r[8]]] || F.archives[r[8]])}${F.rights_holders[r[10]] ? ' · ' + esc(F.rights_holders[r[10]]) : ''}</dd>
-          <dt>Lisens</dt><dd>${esc(F.licences[r[9]])}</dd>
-          <dt>Plassering</dt><dd><span class="mono">${r[0].toFixed(5)}° N, ${r[1].toFixed(5)}° Ø${r[16] ? ` · ±${nf.format(Math.round(r[16]))} m` : ''}</span></dd>
-          <dt>Id</dt><dd class="mono">${esc(r[17])}</dd>
-        </dl>
-        ${link ? `<div class="links"><a href="${esc(link)}" target="_blank" rel="noopener">Opne kjelda</a></div>` : ''}`;
-      const want = hit.ix;
-      thumb(hit.ix).then(d => { const el = $('thumb'); if (!el || state.near[state.nearIx]?.ix !== want) return;
-        el.innerHTML = d ? `<svg viewBox="0 0 100 100" role="img" aria-label="Teikna figur"><path fill-rule="evenodd" d="${esc(d)}"/></svg>` : '<span class="note">Inga teikning</span>'; })
-        .catch(() => { const el = $('thumb'); if (el) el.innerHTML = '<span class="note">Teikninga kunne ikkje lastast.</span>'; });
-    }
-    card.hidden = false;
-  }
-  function closeCard() { card.hidden = true; state.near = []; }
-  card.addEventListener('click', e => {
-    if (e.target.closest('.close')) return closeCard();
-    const b = e.target.closest('[data-near]'); if (b) { state.nearIx = +b.dataset.near; show(state.near[state.nearIx]); }
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) closeCard(); });
-
-  // ---------------------------------------------------------------- filters, counts, search
-  const updateCounts = () => {
-    const per = [0, 0, 0, 0]; let s = 0, f = 0;
-    for (const r of state.sites.rows) if (state.per[r[2]]) { s++; if (state.show.sites) per[r[2]]++; }
-    for (const r of state.figs.rows) if (state.per[r[2]]) { f++; if (state.show.figs) per[r[2]]++; }
-    $('nSites').textContent = nf.format(s); $('nFigs').textContent = nf.format(f);
-    per.forEach((n, k) => { $('np' + k).textContent = nf.format(n); });
-    const vis = state.pts ? state.pts.x.length : 0;
-    $('count').textContent = `${nf.format(vis)} punkt i utsnittet · ${nf.format(state.sites.rows.length)} felt og ${nf.format(state.figs.rows.length)} figurar totalt`;
-  };
-  $('showSites').checked = state.show.sites; $('showFigs').checked = state.show.figs;
-  document.querySelectorAll('[data-period]').forEach(cb => { cb.checked = state.per[+cb.dataset.period]; });
-  $('showSites').addEventListener('change', e => { state.show.sites = e.target.checked; store.set('atlas.show', state.show); dots.redraw(); });
-  $('showFigs').addEventListener('change', e => { state.show.figs = e.target.checked; store.set('atlas.show', state.show); dots.redraw(); });
-  document.querySelectorAll('[data-period]').forEach(cb => cb.addEventListener('change', () => {
-    state.per[+cb.dataset.period] = cb.checked; store.set('atlas.per', state.per); dots.redraw(); }));
-  $('togglePanel').addEventListener('click', () => { const p = $('panel'); const c = p.classList.toggle('collapsed');
-    $('togglePanel').textContent = c ? 'Filter' : 'Skjul'; $('togglePanel').setAttribute('aria-expanded', String(!c)); });
-
-  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  // ---------------------------------------------------------------- search
+  const q = $('q'), norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
   let index = null;
-  $('q').addEventListener('input', e => {
-    const q = norm(e.target.value.trim()), hits = $('hits'); hits.innerHTML = '';
-    if (q.length < 2 || !state.sites) return;
+  q.addEventListener('focus', () => { $('cancel').hidden = false; if (!wide()) setDetent('full'); });
+  q.addEventListener('input', () => {
+    const v = norm(q.value.trim()); $('clear').hidden = !q.value;
+    if (v.length < 2) { show('home'); return; }
     if (!index) { index = [];
       state.sites.rows.forEach((r, i) => index.push([norm(r[4] + ' ' + state.sites.municipalities[r[5]]), 's', i]));
-      state.figs.rows.forEach((r, i) => index.push([norm(r[4]), 'f', i])); }
-    const seen = new Set(), found = [];
-    for (const [text, kind, i] of index) { if (!text.includes(q)) continue;
-      const r = (kind === 's' ? state.sites : state.figs).rows[i], key = kind + (r[4] || '') + r[0].toFixed(3);
-      if (seen.has(key)) continue; seen.add(key); found.push([kind, i]); if (found.length >= 8) break; }
-    hits.innerHTML = found.map(([kind, i]) => { const T_ = kind === 's' ? state.sites : state.figs, r = T_.rows[i];
-      const where = kind === 's' ? T_.municipalities[r[5]] : T_.regions[r[5]];
-      return `<li><button type="button" data-kind="${kind}" data-ix="${i}"><span>${esc(r[4] || 'Utan namn')}</span><small>${esc(where || '')} · ${kind === 's' ? 'felt' : 'figur'}</small></button></li>`; }).join('')
-      || '<li class="note">Ingen treff.</li>';
+      state.figs.rows.forEach((r, i) => index.push([norm(r[4] + ' ' + state.figs.regions[r[5]]), 'f', i])); }
+    const seen = new Set(), found = { s: [], f: [] };
+    for (const [text, kind, i] of index) { if (!text.includes(v) || found[kind].length >= 25) continue;
+      const r = (kind === 's' ? state.sites : state.figs).rows[i], key = kind + (r[4] || '') + (kind === 'f' ? i : r[0].toFixed(3));
+      if (seen.has(key)) continue; seen.add(key); found[kind].push(i); if (found.s.length >= 25 && found.f.length >= 25) break; }
+    const rowsOf = kind => found[kind].map(i => { const t = kind === 's' ? state.sites : state.figs, r = t.rows[i];
+      const where = kind === 's' ? [t.municipalities[r[5]], COUNTRY[t.countries[r[3]]]] : [t.regions[r[5]], COUNTRY[t.countries[r[3]]]];
+      return `<button class="row" type="button" data-kind="${kind}" data-ix="${i}"><span class="glyph" style="background:${swatch(r[2])}">${kind === 's' ? ICON.site : ICON.fig}</span>
+        <span class="tt"><b>${esc(r[4] || 'Utan namn')}</b><small>${esc(where.filter(Boolean).join(', '))}</small></span></button>`; }).join('');
+    const section = (kind, title) => found[kind].length ? `<div class="sec"><h3 class="sec-title">${title}</h3><div class="list">${rowsOf(kind)}</div></div>` : '';
+    $('results').innerHTML = (found.s.length || found.f.length) ? section('s', 'Felt') + section('f', 'Teikna figurar')
+      : `<p class="empty">Ingen treff på «${esc(q.value.trim())}»</p>`;
+    show('results');
   });
-  $('hits').addEventListener('click', e => { const b = e.target.closest('button[data-ix]'); if (!b) return;
-    const kind = b.dataset.kind, ix = +b.dataset.ix, r = (kind === 's' ? state.sites : state.figs).rows[ix];
-    map.flyTo([r[0], r[1]], Math.max(map.getZoom(), 12), { duration: .8 }); state.near = [{ kind, ix }]; state.nearIx = 0; show(state.near[0]); });
+  $('clear').addEventListener('click', () => { q.value = ''; $('clear').hidden = true; show('home'); q.focus(); });
+  $('cancel').addEventListener('click', () => { q.value = ''; q.blur(); $('clear').hidden = true; $('cancel').hidden = true; show('home'); if (!wide()) setDetent('peek'); });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') { const first = $('results').querySelector('.row'); if (first) first.click(); } });
+  $('results').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return;
+    q.blur(); $('cancel').hidden = true; const kind = b.dataset.kind, ix = +b.dataset.ix, r = (kind === 's' ? state.sites : state.figs).rows[ix];
+    state.near = [{ kind, ix }]; state.nearIx = 0; map.setView([r[0], r[1]], Math.max(map.getZoom(), 12), { animate: false });
+    setDetent('half'); openPlace(); });
 
-  // ---------------------------------------------------------------- theme
+  // ---------------------------------------------------------------- buttons, theme, keyboard
+  const NORDEN = [[54.6, 4.6], [71.2, 31.2]];
+  const fitAll = (animate = true) => { const pad = wide() ? { paddingTopLeft: [412, 20], paddingBottomRight: [20, 20] }
+    : { paddingTopLeft: [12, insetTop() + 12], paddingBottomRight: [12, sizes().peek + 12] }; map.fitBounds(NORDEN, { ...pad, animate }); };
+  $('fit').addEventListener('click', () => fitAll());
+  $('zin').addEventListener('click', () => map.zoomIn(.5)); $('zout').addEventListener('click', () => map.zoomOut(.5));
   const restyle = () => { T = tokens(); if (land) land.setStyle(styleLand); dots.redraw(); };
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
   new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('place').hidden) closePlace(); else if (document.activeElement === q) $('cancel').click(); } });
 
-  // ---------------------------------------------------------------- load
+  // ---------------------------------------------------------------- start
+  setDetent('peek', false);
+  fitAll(false);
   const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
   Promise.all([get('outline.json'), get('sites.json'), get('figures.json')]).then(([outline, sites, figs]) => {
     land = L.geoJSON(outline, { pane: 'land', interactive: false, style: styleLand }).addTo(map);
-    state.sites = sites; state.figs = figs; dots.addTo(map); $('loading').hidden = true;
-  }).catch(err => { $('loading').textContent = 'Kartdata kunne ikkje lastast. Last sida på nytt.'; console.error(err); });
+    state.sites = sites; state.figs = figs; renderHome(); dots.addTo(map); $('boot').hidden = true; setDetent(detent, false);
+  }).catch(err => { $('boot').innerHTML = 'Kartdata kunne ikkje lastast. Last sida på nytt.'; console.error(err); });
 })();
 </script>
