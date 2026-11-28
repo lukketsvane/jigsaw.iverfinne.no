@@ -333,6 +333,62 @@
           "type": "integer"
         }
       }
+    },
+    "date_from_year": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "date_to_year": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "date_midpoint_year": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "dating_method": {
+      "type": "string",
+      "enum": [
+        "radiocarbon_14c",
+        "shoreline_displacement",
+        "stratigraphic",
+        "typological_stylistic",
+        "composite_archival",
+        "unknown"
+      ]
+    },
+    "dating_precision_years": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "period_label": {
+      "type": "string"
+    },
+    "radiocarbon_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "elevation_m_asl": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "dating_citation": {
+      "type": [
+        "string",
+        "null"
+      ]
     }
   }
 }

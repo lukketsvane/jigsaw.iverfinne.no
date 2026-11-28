@@ -23,6 +23,44 @@ OUT_DIR = Path(__file__).resolve().parent
 MAX_SCRIPT_CHARS = 45000
 
 
+def first_existing(*rel_paths: str) -> Path:
+    for rel in rel_paths:
+        p = ROOT / rel
+        if p.exists():
+            return p
+    raise FileNotFoundError(f"None of the expected verified paths exist: {rel_paths}")
+
+
+def summarize_sources_from_manifests() -> dict:
+    total = 0
+    traceable = 0
+    quarantined = 0
+    photo_other = 0
+    traceable_types = {"bw_tracing", "svg_vector", "rubbing_frottage", "rti_3d"}
+    manifest_files = sorted((ROOT / "helleristninger" / "sources").glob("*/manifest.jsonl"))
+    for mf in manifest_files:
+        for line in mf.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            rec = json.loads(line)
+            total += 1
+            mt = rec.get("media_type")
+            if mt == "painted_photo" or rec.get("quarantined"):
+                quarantined += 1
+            elif mt in traceable_types:
+                traceable += 1
+            else:
+                photo_other += 1
+    return {
+        "manifest_count": len(manifest_files),
+        "total_manifest_records": total,
+        "traceable_non_painted": traceable,
+        "quarantined_painted_photo": quarantined,
+        "photo_other": photo_other,
+    }
+
+
 def load_json(path: Path) -> dict | list:
     if not path.exists():
         raise FileNotFoundError(f"Missing required verified JSON: {path}")
@@ -89,7 +127,7 @@ def select_curated_specimens(figures: list[dict], qa_report: dict) -> list[dict]
             )
             score = (
                 (120 if qa_e else 0)
-                + (60 if (qa_e and qa_e.get("polygon_iou", 0) >= 0.65) else 0)
+                + (60 if (qa_e and qa_e.get("polygon_iou", 0) >= 0.65) else (35 if (qa_e and qa_e.get("polygon_iou", 0) >= 0.40) else 0))
                 + (40 if has_coords else 0)
                 + (30 if has_panel else 0)
                 + (35 if motif_cls != "unclassified_motif" else 0)
@@ -104,9 +142,11 @@ def select_curated_specimens(figures: list[dict], qa_report: dict) -> list[dict]
         _, _, r, qa_e, svg_file = pool[0]
         coords = r.get("coordinates")
         if coords:
-            coord_str = f"{coords['lat']:.5f}, {coords['lon']:.5f} ({coords.get('precision', 'EPSG:4326')})"
+            prec = coords.get("precision", "EPSG:4326")
+            short_prec = "centroid" if "centroid" in prec else ("panel" if "panel" in prec else prec[:18])
+            coord_str = f"{coords['lat']:.5f}, {coords['lon']:.5f} ({short_prec})"
         else:
-            coord_str = f"null ({r.get('coordinates_provenance', {}).get('reason', 'unverified')[:42]})"
+            coord_str = f"null ({r.get('coordinates_provenance', {}).get('reason', 'unverified')[:34]})"
 
         sz_mm = r.get("size_mm", {})
         if sz_mm.get("scale_calibrated"):
@@ -216,10 +256,13 @@ function addText(parent, str, opts = {}) {
   if (ls) t.letterSpacing = ls;
   parent.appendChild(t);
   if (width !== null) {
+    t.resize(width, 20);
     t.textAutoResize = "HEIGHT";
     t.layoutSizingHorizontal = "FIXED";
-    t.resize(width, 20);
+    t.layoutSizingVertical = "HUG";
     t.characters = String(str);
+    t.textAutoResize = "HEIGHT";
+    t.layoutSizingVertical = "HUG";
     if (t.width === 0) throw new Error("Collapsed text width: " + String(str).slice(0, 40));
   } else {
     t.textAutoResize = "WIDTH_AND_HEIGHT";
@@ -854,20 +897,64 @@ return {
     return JS_PREAMBLE + body
 
 
-def gather_verified_data(wave: str) -> tuple[dict, list[dict], dict]:
+def build_chronology_dataset_js(data: dict) -> str:
+    payload = json.dumps(data, ensure_ascii=True)
+    body = r"""
+const DATA = __PAYLOAD__;
+const { section, root } = createEditorialSection("Chronology (9000 BCE–500 CE), Atlas & Open Dataset", 7330, -546, 1400);
+
+addSectionHeader(
+  root,
+  DATA.kicker,
+  "Chronology (9000 BCE–500 CE), Atlas & Open Dataset",
+  DATA.subtitle,
+  [
+    [DATA.geo_badge, "fjord", "fjordTint"],
+    [DATA.dated_badge, "pine", "pineTint"]
+  ]
+);
+
+addKpiStrip(root, DATA.kpis);
+
+const midRow = track(figma.createAutoLayout("HORIZONTAL", { name: "ChronoGrid", itemSpacing: 20 }));
+midRow.fills = [];
+root.appendChild(midRow);
+midRow.layoutSizingHorizontal = "FILL";
+midRow.layoutSizingVertical = "HUG";
+
+addKeyValCard(midRow, "Dating Methods (9000 BCE–500 CE)", DATA.dating_rows, 642, ["CHRONOLOGY ENGINE", "ochre", "ochreTint"]);
+addKeyValCard(midRow, "Nordic Sites, Parquet & Explorer Splits", DATA.dataset_rows, 642, ["HUGGING FACE READY", "pine", "pineTint"]);
+
+section.resize(1400, Math.ceil(root.height));
+return {
+  success: true,
+  sectionId: section.id,
+  sectionName: section.name,
+  bounds: { x: section.x, y: section.y, width: section.width, height: section.height },
+  createdCount: createdNodeIds.length
+};
+""".replace("__PAYLOAD__", payload)
+    return JS_PREAMBLE + body
+
+
+def gather_verified_data(wave: str) -> tuple[dict, list[dict], dict, dict | None]:
     figures = load_jsonl(ROOT / "helleristninger" / "scientific_record" / "figures.jsonl")
     qa = load_json(ROOT / "helleristninger" / "qa" / "dual_trace_report.json")
     cov = load_json(ROOT / "helleristninger" / "metadata" / "source_coverage_summary.json")
-    prod = load_json(ROOT / "runs" / "helleristning-750" / "production-audit.json")
-    fid = load_json(ROOT / "runs" / "helleristning-750" / "fidelity-audit.json")
-    seam = load_json(ROOT / "runs" / "helleristning-750-commercial" / "seam_samples" / "seam_samples_manifest.json")
-    rights = load_json(ROOT / "docs" / "helleristning-750" / "rights-inventory.json")
+    live_src = summarize_sources_from_manifests()
+    prod = load_json(first_existing("helleristninger/puzzle_750/production-audit.json", "runs/helleristning-750/production-audit.json"))
+    fid = load_json(first_existing("helleristninger/puzzle_750/fidelity-audit.json", "runs/helleristning-750/fidelity-audit.json"))
+    seam = load_json(first_existing("helleristninger/commercial_pack/seam_samples/seam_samples_manifest.json", "runs/helleristning-750-commercial/seam_samples/seam_samples_manifest.json"))
+    rights = load_json(first_existing("helleristninger/docs/rights-inventory.json", "docs/helleristning-750/rights-inventory.json"))
 
     findings_path = ROOT / "helleristninger" / "science" / "findings_metrics.json"
     findings = load_json(findings_path)
 
     rel_path = ROOT / "helleristninger" / "releases" / "v2026.W48" / "RELEASE_MANIFEST.json"
     release_manifest = load_json(rel_path) if rel_path.exists() else None
+
+    ds_path = ROOT / "helleristninger" / "dataset" / "dataset_stats.json"
+    ds_stats = load_json(ds_path) if ds_path.exists() else None
 
     total_figs = len(figures)
     calibrated = sum(1 for r in figures if r.get("size_mm", {}).get("scale_calibrated"))
@@ -878,22 +965,25 @@ def gather_verified_data(wave: str) -> tuple[dict, list[dict], dict]:
     lic_counts = Counter(r.get("licence") for r in figures)
     per_counts = Counter(r.get("period") for r in figures)
 
+    src_total = max(int(cov.get("total_manifest_records", 0)), int(live_src["total_manifest_records"]))
+    src_trace = max(int(cov.get("traceable_non_painted", 0)), int(live_src["traceable_non_painted"]))
+    src_quar = max(int(cov.get("quarantined_painted_photo", 0)), int(live_src["quarantined_painted_photo"]))
+
     # Overview data
     overview_data = {
         "kicker": f"HELLERISTNINGAR SCIENTIFIC ARCHIVE · {wave.upper()} · RELEASE v2026.W48",
         "subtitle": (
-            f"Verified open archival corpus across Norway & Sweden ({cov.get('total_manifest_records', '?')} raw sources, "
-            f"{cov.get('quarantined_painted_photo', '?')} painted_photo quarantined). True-scale mm where documented; "
-            f"uncalibrated plates explicitly flagged pixel-space."
+            f"Verified open archival corpus across Norway, Sweden, Denmark & Finland ({src_total:,} SHA-256 sources, "
+            f"{src_quar:,} painted_photo quarantined). True-scale mm where documented; uncalibrated plates flagged pixel-space."
         ),
         "qa_badge": f"DUAL-TRACE {qa['dual_traced_count']}/{total_figs} ({qa['dual_traced_pct']:.2f}%)",
-        "findings_badge": f"MANN-WHITNEY + BH FDR · N={total_figs}",
+        "findings_badge": f"MANN-WHITNEY + BH FDR · N={total_figs:,}",
         "kpis": [
-            {"label": "VERIFIED FIGURES", "value": f"{total_figs:,}", "note": f"{cov.get('traceable_non_painted', '?')} traceable plates · 0 painted_photo", "accent": "ink"},
+            {"label": "VERIFIED FIGURES", "value": f"{total_figs:,}", "note": f"{src_trace:,} traceable plates · 0 painted_photo", "accent": "ink"},
             {"label": "SCALE CALIBRATION", "value": f"{calibrated:,} mm", "note": f"{total_figs - calibrated:,} uncalibrated (px-space)", "accent": "amber" if calibrated == 0 else "pine"},
             {"label": "GEOLOCATED (4326)", "value": f"{coords_ok:,}", "note": f"{(100*coords_ok/total_figs):.1f}% coords · {panel_ok:,} panel IDs", "accent": "fjord"},
             {"label": "DUAL-TRACE QA", "value": f"IoU {qa['mean_iou']:.3f}", "note": f"med {qa['median_iou']:.3f} · {qa['dual_traced_count']} ({qa['dual_traced_pct']:.1f}%)", "accent": "pine"},
-            {"label": "QUARANTINED", "value": f"{cov.get('quarantined_painted_photo', 0)}", "note": "painted_photo excluded (0% leak)", "accent": "ochre"},
+            {"label": "QUARANTINED", "value": f"{src_quar:,}", "note": "painted_photo excluded (0% leak)", "accent": "ochre"},
         ],
         "region_rows": [
             {"k": "Alta (Finnmark, NO)", "v": f"{reg_counts.get('alta', 0):,} figs"},
@@ -927,7 +1017,7 @@ def gather_verified_data(wave: str) -> tuple[dict, list[dict], dict]:
     non_sa = r_summary.get("non_share_alike_count", 639)
     sa_cnt = r_summary.get("share_alike_count", 111)
     rel_files = len(release_manifest.get("files", [])) if release_manifest else None
-    rel_badge = f"RELEASE v2026.W48 · {rel_files} SHA-256 FILES" if rel_files is not None else "WAVE 1 · PRE-CONSOLIDATION"
+    rel_badge = f"RELEASE v2026.W48 · {rel_files} SHA-256 FILES" if rel_files is not None else "CONSOLIDATED REPO LAYOUT"
     rel_row_val = f"{rel_files} files SHA-256 verified" if rel_files is not None else "Pending Wave 2 release manifest"
 
     puzzle_data = {
@@ -964,17 +1054,60 @@ def gather_verified_data(wave: str) -> tuple[dict, list[dict], dict]:
             {"k": "Seam & Packaging Artifacts", "v": "production-audit + 6 seam SVGs", "color": "fjord"},
         ],
         "dirs": [
-            {"name": "helleristninger/sources/", "desc": "Verified non-paint archival plates & SHA-256 manifests (+ quarantine)"},
-            {"name": "helleristninger/metadata/", "desc": "site_gazetteer.json, literature.json, chronology & coverage reports"},
+            {"name": "helleristninger/sources/", "desc": f"{live_src['manifest_count']} manifests · non-paint plates & SHA-256 (+quarantine)"},
+            {"name": "helleristninger/metadata/", "desc": "site_gazetteer.json, literature.json, chronology.py & coverage"},
             {"name": "helleristninger/scientific_record/", "desc": "Multi-layer SVGs (#figures, #cup_marks, #cracks, #uncertain) + figures.jsonl"},
-            {"name": "helleristninger/qa/", "desc": "Independent Method A/B dual-trace IoU QA, overlays & disagreements.jsonl"},
-            {"name": "helleristninger/science/", "desc": "analyze_corpus.py, statistical findings_v2026.W48.md & publication figures"},
+            {"name": "helleristninger/qa/", "desc": "Independent Method A/B dual-trace IoU QA, overlays & disagreements"},
+            {"name": "helleristninger/science/", "desc": "analyze_corpus.py, statistical findings_v2026.W48.md & figures"},
             {"name": "helleristninger/releases/v2026.W48/", "desc": "RELEASE_MANIFEST.json (SHA-256), CITATION.cff, datapackage.json"},
             {"name": "helleristninger/puzzle_750/", "desc": "Locked 750-piece production cut files, audits & fidelity metrics"},
             {"name": "helleristninger/commercial_pack/", "desc": "Seam test samples, rights inventory & packaging alignment"},
+            {"name": "helleristninger/jigsaw_corpus/", "desc": "Consolidated jigsaw corpus, sitemap.py & legacy pipeline tests"},
+            {"name": "helleristninger/dataset/", "desc": "Hugging Face Parquet/GeoJSON/JSONL open dataset & validation tests"},
+            {"name": "helleristninger/explorer/", "desc": "Interactive Leaflet map + 9000 BCE–500 CE year-slider SVG inspector"},
+            {"name": "helleristninger/atlas/", "desc": "Nordic rock-art atlas web viewer & Figma sync automation"},
         ],
     }
-    return overview_data, specimens, puzzle_data
+
+    chrono_data = None
+    if ds_stats:
+        dm_sites = ds_stats.get("sites_by_dating_method", {})
+        dm_figs = ds_stats.get("figures_by_dating_method", {})
+        sc = ds_stats.get("sites_by_country", {})
+        fc = ds_stats.get("figures_by_country", {})
+        eb = ds_stats.get("explorer_bundle", {})
+        chrono_data = {
+            "kicker": f"NORDIC CHRONOLOGY, ATLAS & HUGGING FACE DATASET · {wave.upper()}",
+            "subtitle": (
+                f"Consolidated geolocated & chronologically structured rock-art dataset across Norway, Sweden, Denmark & Finland "
+                f"({ds_stats['sites_count']:,} sites · {ds_stats['figures_count']:,} traced figures · {ds_stats['sources_count']:,} sources)."
+            ),
+            "geo_badge": f"SITES EPSG:4326 {ds_stats['sites_geolocated_pct']:.1f}%",
+            "dated_badge": f"DATED SITES {ds_stats['sites_dated_pct']:.1f}% · FIGS {ds_stats['figures_dated_pct']:.1f}%",
+            "kpis": [
+                {"label": "NORDIC SITES", "value": f"{ds_stats['sites_count']:,}", "note": f"SE {sc.get('SE',0):,} · NO {sc.get('NO',0):,} · DK {sc.get('DK',0):,} · FI {sc.get('FI',0):,}", "accent": "fjord"},
+                {"label": "GEOLOCATED SITES", "value": f"{ds_stats['sites_geolocated_count']:,}", "note": f"{ds_stats['sites_geolocated_pct']:.2f}% verified EPSG:4326", "accent": "pine"},
+                {"label": "DATED FIGURES", "value": f"{ds_stats['figures_dated_count']:,}", "note": f"{ds_stats['figures_dated_pct']:.1f}% assigned 9000 BCE–500 CE", "accent": "ochre"},
+                {"label": "HF DATASET SPLITS", "value": f"{ds_stats['figures_commercial_safe_count']:,}", "note": f"commercial_safe · {ds_stats['figures_research_only_count']:,} research_only", "accent": "pine"},
+                {"label": "EXPLORER BUNDLE", "value": f"{eb.get('total_explorer_bytes', 0)/1e6:.1f} MB", "note": f"{eb.get('svg_chunks_count', 0)} SVG chunks · Leaflet + year slider", "accent": "ink"},
+            ],
+            "dating_rows": [
+                {"k": "Shoreline Displacement (Alta, Bohuslän, Østfold…)", "v": f"{dm_figs.get('shoreline_displacement', 0):,} figs · {dm_sites.get('shoreline_displacement', 0):,} sites"},
+                {"k": "Radiocarbon 14C (Vingen, Kivik…)", "v": f"{dm_figs.get('radiocarbon_14c', 0):,} figs · {dm_sites.get('radiocarbon_14c', 0):,} sites", "color": "pine"},
+                {"k": "Typological-Stylistic (Montelius / Kaul)", "v": f"{dm_figs.get('typological_stylistic', 0):,} figs · {dm_sites.get('typological_stylistic', 0):,} sites"},
+                {"k": "Stratigraphic Superposition", "v": f"{dm_figs.get('stratigraphic', 0):,} figs · {dm_sites.get('stratigraphic', 0):,} sites"},
+                {"k": "Composite Archival / Unknown", "v": f"{dm_figs.get('composite_archival', 0) + dm_figs.get('unknown', 0):,} figs · {dm_sites.get('composite_archival', 0) + dm_sites.get('unknown', 0):,} sites"},
+            ],
+            "dataset_rows": [
+                {"k": "Norway (Sites / Figures)", "v": f"{sc.get('NO', 0):,} sites · {fc.get('NO', 0):,} figs"},
+                {"k": "Sweden (Sites / Figures)", "v": f"{sc.get('SE', 0):,} sites · {fc.get('SE', 0):,} figs"},
+                {"k": "Denmark & Finland (Sites / Figures)", "v": f"{sc.get('DK', 0)+sc.get('FI', 0):,} sites · {fc.get('DK', 0)+fc.get('FI', 0):,} figs"},
+                {"k": "Parquet / GeoJSON / JSONL", "v": "figures.parquet · sites.geojson · sources.parquet", "color": "fjord"},
+                {"k": "Commercial-Safe vs Research-Only", "v": f"{ds_stats['figures_commercial_safe_count']:,} vs {ds_stats['figures_research_only_count']:,} figs", "color": "pine"},
+            ],
+        }
+
+    return overview_data, specimens, puzzle_data, chrono_data
 
 
 def _extract_morpho_rows(findings: dict) -> list[dict]:
@@ -999,12 +1132,12 @@ def _extract_morpho_rows(findings: dict) -> list[dict]:
 def _extract_regional_rows(findings: dict, cov: dict) -> list[dict]:
     rows = []
     reg = findings.get("regional_iconography") or {}
-    by_reg = reg.get("diversity_by_region") or {}
+    by_reg = reg.get("diversity") or reg.get("diversity_by_region") or {}
     for rname, rv in list(by_reg.items())[:6]:
         if isinstance(rv, dict) and "shannon_h" in rv:
             h = rv["shannon_h"]
             j = rv["pielou_j"]
-            rows.append({"k": f"Diversity · {rname} (n={rv.get('n', '?')})", "v": f"H'={h:.3f} · J'={j:.3f}"})
+            rows.append({"k": f"{rname} (n={rv.get('n', '?')}, S={rv.get('richness_S', '?')})", "v": f"H'={h:.3f} · J'={j:.3f}"})
     chi = reg.get("contingency_chi2") or {}
     if chi.get("tested"):
         rows.append({"k": f"Regional Motif chi2 (dof={chi.get('dof')})", "v": f"chi2={chi['chi2']:.1f} · V={chi['cramers_v']:.3f}", "color": "fjord"})
@@ -1019,7 +1152,7 @@ def main() -> None:
     parser.add_argument("--wave", default="wave1")
     args = parser.parse_args()
 
-    overview_data, specimens, puzzle_data = gather_verified_data(args.wave)
+    overview_data, specimens, puzzle_data, chrono_data = gather_verified_data(args.wave)
 
     scripts: list[tuple[str, str]] = []
     scripts.append(("01_overview.js", build_overview_js(overview_data)))
@@ -1041,6 +1174,8 @@ def main() -> None:
         scripts.append((f"02b_specimens_batch{batch_idx}.js", build_specimens_batch_js(batch)))
 
     scripts.append(("03_puzzle750.js", build_puzzle750_js(puzzle_data)))
+    if chrono_data is not None:
+        scripts.append(("04_chronology_dataset.js", build_chronology_dataset_js(chrono_data)))
 
     manifest = {
         "wave": args.wave,

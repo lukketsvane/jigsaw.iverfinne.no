@@ -10,23 +10,23 @@
   "scripts": [
     {
       "file": "01_overview.js",
-      "chars": 14952,
-      "bytes_utf8": 14956
+      "chars": 15404,
+      "bytes_utf8": 15408
     },
     {
       "file": "02a_specimens_shell.js",
-      "chars": 12099,
-      "bytes_utf8": 12105
+      "chars": 12135,
+      "bytes_utf8": 12141
     },
     {
       "file": "02b_specimens_batch1.js",
-      "chars": 43891,
-      "bytes_utf8": 43894
+      "chars": 42861,
+      "bytes_utf8": 42864
     },
     {
       "file": "03_puzzle750.js",
-      "chars": 15740,
-      "bytes_utf8": 15744
+      "chars": 15776,
+      "bytes_utf8": 15780
     }
   ]
 }

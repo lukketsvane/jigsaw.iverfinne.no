@@ -72,9 +72,10 @@ function addText(parent, str, opts = {}) {
   if (ls) t.letterSpacing = ls;
   parent.appendChild(t);
   if (width !== null) {
+    t.resize(width, 20);
     t.textAutoResize = "HEIGHT";
     t.layoutSizingHorizontal = "FIXED";
-    t.resize(width, 20);
+    t.layoutSizingVertical = "HUG";
     t.characters = String(str);
     if (t.width === 0) throw new Error("Collapsed text width: " + String(str).slice(0, 40));
   } else {
