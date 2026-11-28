@@ -321,16 +321,73 @@ def sparse_translation_audit(
     }
 
 
+def _rigid_eroded_pieces(partition: PlanarPartition, kerf: float) -> List[Polygon]:
+    if not math.isfinite(kerf) or kerf < 0:
+        raise ValueError("Kerf must be finite and nonnegative")
+    pieces = [f.polygon.buffer(-kerf * 0.5, quad_segs=8) for f in partition.faces]
+    if not pieces or any(not v.is_valid or v.is_empty or v.geom_type != "Polygon" for v in pieces):
+        raise ValueError("Invalid or empty kerf-eroded partition during rigid motion audit")
+    return pieces
+
+
+def _rigid_near_box(shape: Polygon) -> Polygon:
+    cx, cy = shape.centroid.coords[0]
+    x0, y0, x1, y1 = shape.bounds
+    coords_ext = np.asarray(shape.exterior.coords, dtype=np.float64)
+    reach = 3.0 + float(np.max(np.hypot(coords_ext[:, 0] - cx, coords_ext[:, 1] - cy))) * 0.11 + 0.5
+    return box(x0 - reach, y0 - reach, x1 + reach, y1 + reach)
+
+
+def rigid_affected_faces(original: PlanarPartition, candidate: PlanarPartition,
+                         kerf: float = 0.25) -> Dict[str, List[int]]:
+    """Identify every face whose geometry or sampled collision environment changed.
+
+    Use the same kerf erosion and bounding-box neighborhood as the rigid screen.
+    Query both partitions so a changed neighbor entering OR leaving the search
+    envelope is included. IDs are zero-based. This is a conservative selection,
+    not an independent full-board audit.
+    """
+    if original.num_pieces != candidate.num_pieces:
+        raise ValueError("Original and candidate piece counts differ")
+    for i, (a, b) in enumerate(zip(original.faces, candidate.faces)):
+        if a.face_id != i or b.face_id != i or a.metadata.get("asset_id") != b.metadata.get("asset_id"):
+            raise ValueError(f"Original and candidate face identities differ at {i}")
+    old = _rigid_eroded_pieces(original, kerf)
+    new = _rigid_eroded_pieces(candidate, kerf)
+    changed = {i for i, (a, b) in enumerate(zip(old, new))
+               if not a.equals_exact(b, tolerance=0.0)}
+    old_tree, new_tree = STRtree(old), STRtree(new)
+    affected = set(changed)
+    for i, (a, b) in enumerate(zip(old, new)):
+        if i in changed:
+            continue
+        old_near = {int(j) for j in old_tree.query(_rigid_near_box(a)) if int(j) != i}
+        new_near = {int(j) for j in new_tree.query(_rigid_near_box(b)) if int(j) != i}
+        if old_near != new_near or changed.intersection(old_near | new_near):
+            affected.add(i)
+    return {"changed": sorted(changed), "affected": sorted(affected),
+            "unchanged_environment": sorted(set(range(len(new))) - affected)}
+
+
 def sparse_rigid_motion_audit(
     partition: PlanarPartition,
     kerf: float = 0.25,
     max_workers: int = 8,
+    *,
+    face_ids: Optional[Sequence[int]] = None,
 ) -> Dict[str, Any]:
-    """STRtree + prepared-geometry + threaded single-piece planar rigid-motion screen."""
+    """Sample single-piece rigid motion against all neighboring pieces.
+
+    A subset evaluates only the selected moving pieces, but retains all pieces
+    as possible collision obstacles. The existing max_workers parameter is
+    retained for compatibility; GEOS evaluations are deliberately sequential.
+    """
     t0 = time.perf_counter()
-    pieces = [f.polygon.buffer(-kerf * 0.5, quad_segs=8) for f in partition.faces]
-    if any(not v.is_valid or v.geom_type != "Polygon" for v in pieces):
-        raise ValueError("Invalid kerf-eroded piece during rigid motion audit")
+    pieces = _rigid_eroded_pieces(partition, kerf)
+    selected = list(range(len(pieces))) if face_ids is None else list(face_ids)
+    if any(type(i) is not int or not 0 <= i < len(pieces) for i in selected) or len(set(selected)) != len(selected):
+        raise ValueError("Rigid-motion face_ids must be unique valid zero-based indices")
+    selected.sort()
 
     tree = STRtree(pieces)
     candidates = motion_grid()
@@ -338,10 +395,7 @@ def sparse_rigid_motion_audit(
     def _eval_piece(i: int) -> Dict[str, Any]:
         shape = pieces[i]
         cx, cy = shape.centroid.coords[0]
-        x0, y0, x1, y1 = shape.bounds
-        coords_ext = np.asarray(shape.exterior.coords, dtype=np.float64)
-        reach = 3.0 + float(np.max(np.hypot(coords_ext[:, 0] - cx, coords_ext[:, 1] - cy))) * 0.11 + 0.5
-        near = box(x0 - reach, y0 - reach, x1 + reach, y1 + reach)
+        near = _rigid_near_box(shape)
         near_polys = [pieces[int(j)] for j in tree.query(near) if int(j) != i]
         others = unary_union(near_polys) if near_polys else Polygon()
         shapely.prepare(others)
@@ -388,7 +442,7 @@ def sparse_rigid_motion_audit(
         }
 
     # Sequential with local prepared `others` avoids GEOS PreparedPolygon thread-safety races
-    reports = [_eval_piece(i) for i in range(len(pieces))]
+    reports = [_eval_piece(i) for i in selected]
 
     return {
         "kerf_mm": kerf,
@@ -396,6 +450,9 @@ def sparse_rigid_motion_audit(
         "path_fractions": [0.25, 0.5, 0.75, 1.0],
         "collision_area_threshold_mm2": 0.01,
         "piece_count": len(pieces),
+        "evaluated_piece_count": len(reports),
+        "scope": "all" if len(selected) == len(pieces) else "subset",
+        "evaluated_piece_ids": [i + 1 for i in selected],
         "paths_per_piece": len(candidates),
         "pieces_with_rotation_4deg_or_more": sum(1 for r in reports if r["rotation_4deg_or_more_paths"] > 0),
         "pieces_with_translation_3mm": sum(1 for r in reports if r["translation_3mm_paths"] > 0),

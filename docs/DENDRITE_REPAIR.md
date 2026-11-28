@@ -77,11 +77,46 @@ with no clearance violations (minimum 1.637 mm). Candidate partition SHA-256:
 `b3f6847234a68f121137c6db8a789b19e4921ce753c14c3aacba83d9f495ec2f`.
 The actual candidate files remain in the private ignored run directory.
 
+## Motion review
+
+Run the hash-bound motion review after geometric preflight:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/audit_dendrite_candidate.py --source runs/dendrite-trilobite-750 --candidate runs/dendrite-trilobite-750-repair-preflight --mode affected
+```
+
+The command computes (or reuses the candidate-hash-matched result of) the
+full 360-direction translation screen. Affected-only rigid mode checks both
+original and candidate kerf-eroded geometry against the same neighborhood
+search used by the full screen. It independently samples every changed
+piece and every piece with a changed collision environment, including
+neighbors entering or leaving the search envelope. It inherits the remaining
+results only from a hash-verified full original report with zero failures
+under matching parameters. Use `--mode full` for a completely independent
+rigid-motion rerun. Both modes save separate evidence without overwriting
+the preflight or original audit.
+
+On 2026-11-28 the full candidate translation screen tested 3,323 pairs and
+reported zero unblocked directions at all four displacements (0.5, 1, 2 and
+3 mm). The affected rigid-motion screen reevaluated 97 pieces (678 sampled
+paths per piece), with zero pieces exhibiting a sampled escape at 4 degrees
+or 3 mm. The remaining 653 collision environments were unchanged. This
+was not an independent full-board rigid-motion rerun.
+
+The private report is `motion-review-affected.json`, SHA-256:
+`ea12a3b2f2d0780622ebb0f02408a5c9ce7f4f048f127ecfb030b177181f1e40`.
+
+Shape drift relative to the prior cut geometry is also recorded. The largest
+relative changes are piece 422 (IoU 0.721089) and piece 441 (IoU 0.775527).
+These measurements are **not** IoU against the original motif. Review these
+pieces visually before promoting the candidate.
+
 ## Remaining verification
 
-Even when a candidate passes preflight, do not manufacture or distribute it
-as a final release. Recompute the original motif fidelity, the full finite
-translation and sampled rigid-motion screens, then independently re-import
-the final exported cut, engraving and production SVGs. The temporary SVG
-round-trip does not replace verification of the eventual final bundle. Physical material trials
-and rights review remain separate requirements.
+Even when a candidate passes preflight and motion screening, do not
+manufacture or distribute it as a final release. Recompute the original
+source motif fidelity, and independently re-import the final exported cut,
+engraving and production SVGs. The temporary SVG round-trip does not replace
+verification of the eventual final bundle. Physical material trials and rights
+review remain separate requirements. For the older snapshot, original placed
+motif targets were not saved; do not fabricate replacement fidelity scores.
