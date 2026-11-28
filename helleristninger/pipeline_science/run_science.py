@@ -103,9 +103,16 @@ def load_verified_source_records(
                     issues.append({"manifest": str(mf), "source_id": rec.get("source_id"), "error": "empty_file"})
                     continue
 
-                actual_sha = compute_sha256(raw_abs)
                 manifest_sha = str(rec.get("sha256") or "").strip().lower()
-                if manifest_sha and manifest_sha != actual_sha:
+                if not re.fullmatch(r"[0-9a-f]{64}", manifest_sha):
+                    issues.append({
+                        "manifest": str(mf),
+                        "source_id": rec.get("source_id"),
+                        "error": "invalid_sha256" if manifest_sha else "missing_sha256",
+                    })
+                    continue
+                actual_sha = compute_sha256(raw_abs)
+                if manifest_sha != actual_sha:
                     issues.append({
                         "manifest": str(mf),
                         "source_id": rec.get("source_id"),
@@ -113,6 +120,7 @@ def load_verified_source_records(
                         "manifest_sha256": manifest_sha,
                         "actual_sha256": actual_sha,
                     })
+                    continue
 
                 if actual_sha in seen_sha:
                     dup_skipped += 1
