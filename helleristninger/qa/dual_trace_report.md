@@ -1,27 +1,27 @@
 # Independent Dual-Trace QA Report
 
-- **Corpus figures**: 17530
-- **Dual-traced sample**: 878 (5.01%, >=5% gate: PASS)
+- **Corpus figures**: 26260
+- **Dual-traced sample**: 1314 (5.00%, >=5% gate: PASS)
 - **Method A**: `sauvola_local_gradient_contour`
 - **Method B**: `otsu_multiscale_morph_marching_squares` (independent raw-crop re-trace, zero shared masks)
-- **Mean Polygon IoU**: 0.5281 | **Median IoU**: 0.5276 | **Min IoU**: 0.0000
-- **Mean Boundary Distance**: 17.650 px | **Mean Hausdorff**: 126.553 px
-- **Mean |Area Δ|**: 122.94% | **Topology Agreement**: 126/878 (14.3%)
-- **Disagreements Logged**: 852 (see `dual_trace_disagreements.jsonl`)
+- **Mean Polygon IoU**: 0.5599 | **Median IoU**: 0.5868 | **Min IoU**: 0.0000
+- **Mean Boundary Distance**: 17.497 px | **Mean Hausdorff**: 114.720 px
+- **Mean |Area Δ|**: 79.79% | **Topology Agreement**: 239/1314 (18.2%)
+- **Disagreements Logged**: 1227 (see `dual_trace_disagreements.jsonl`)
 
 ## Stratified Breakdown by Core Region
 
 | Core Region | Dual-Traced | Mean IoU | Median IoU | Min IoU | Topo Agree | Disagreements |
 |---|---:|---:|---:|---:|---:|---:|
-| alta | 106 | 0.6118 | 0.7162 | 0.0000 | 17.9% | 101 |
-| bohuslan_tanum | 354 | 0.5157 | 0.5012 | 0.0492 | 11.0% | 340 |
-| namforsen | 33 | 0.2865 | 0.2654 | 0.0067 | 0.0% | 33 |
-| ostfold | 59 | 0.6315 | 0.6429 | 0.0706 | 25.4% | 55 |
-| other | 212 | 0.4539 | 0.4161 | 0.0000 | 8.0% | 211 |
-| trondelag | 24 | 0.5265 | 0.5743 | 0.1564 | 12.5% | 24 |
-| vingen | 90 | 0.6742 | 0.7808 | 0.0000 | 36.7% | 88 |
+| alta | 113 | 0.6635 | 0.7288 | 0.0000 | 18.6% | 109 |
+| bohuslan_tanum | 745 | 0.5643 | 0.5823 | 0.0000 | 19.2% | 673 |
+| namforsen | 33 | 0.3205 | 0.2862 | 0.0012 | 3.0% | 32 |
+| ostfold | 59 | 0.6173 | 0.6543 | 0.0404 | 13.6% | 55 |
+| other | 228 | 0.4578 | 0.4485 | 0.0000 | 10.5% | 227 |
+| trondelag | 24 | 0.5478 | 0.5844 | 0.1717 | 8.3% | 24 |
+| vingen | 112 | 0.6772 | 0.7156 | 0.0000 | 35.7% | 107 |
 
 ## Disagreement Breakdown
 
-- Severity counts: `{'moderate': 245, 'major': 556, 'minor': 51}`
-- Cause categories: `{'internal_hole_threshold_sensitivity': 89, 'component_split_or_crop_neighbor_fragment': 663, 'stroke_thickness_or_threshold_shift': 27, 'boundary_quantization_or_weathered_edge': 73}`
+- Severity counts: `{'moderate': 380, 'major': 775, 'minor': 72}`
+- Cause categories: `{'internal_hole_threshold_sensitivity': 134, 'component_split_or_crop_neighbor_fragment': 940, 'stroke_thickness_or_threshold_shift': 52, 'boundary_quantization_or_weathered_edge': 100, 'extraction_failure': 1}`
