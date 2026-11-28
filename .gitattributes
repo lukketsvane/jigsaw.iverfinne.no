@@ -1,0 +1,2 @@
+# Frozen releases are checksummed byte-for-byte; never rewrite their line endings.
+helleristninger/releases/v*/** -text

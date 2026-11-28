@@ -35,6 +35,11 @@ local Python/CUDA environment before claiming that the full suite passes.
 Generated scripts under `runs/` are not collected by default; run them
 explicitly when investigating an experiment.
 
+Frozen releases preserve their original byte sequence through `.gitattributes`.
+Do not normalize line endings or regenerate their manifest as part of routine
+maintenance. Verify every release file's SHA-256, byte count and inventory with
+`.\.venv\Scripts\python.exe -m pytest -q helleristninger/releases`.
+
 ## Figma collection handoff
 
 The generated batch manifests in `helleristninger/figma_sync/collection_batches/`
