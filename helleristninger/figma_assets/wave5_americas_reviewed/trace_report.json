@@ -1,0 +1,468 @@
+{
+  "stats": {
+    "clipped_or_adjacent_ink": 296,
+    "plates_traced": 91,
+    "render_iou_low": 19,
+    "vector_fidelity_low": 58,
+    "threshold_agreement_low": 78,
+    "near_duplicate": 4
+  },
+  "source_rows": [
+    {
+      "index": 2,
+      "source_id": "ia_mallery_1886_229_dp456",
+      "candidates": 3
+    },
+    {
+      "index": 6,
+      "source_id": "ia_mallery_1893_dp080_pg048ah",
+      "candidates": 3
+    },
+    {
+      "index": 7,
+      "source_id": "ia_mallery_1893_dp080_pg048bh",
+      "candidates": 2
+    },
+    {
+      "index": 8,
+      "source_id": "ia_mallery_1893_dp081_pg049h",
+      "candidates": 4
+    },
+    {
+      "index": 10,
+      "source_id": "ia_mallery_1893_dp083_pg051h",
+      "candidates": 0
+    },
+    {
+      "index": 11,
+      "source_id": "ia_mallery_1893_dp084_pg052h",
+      "candidates": 4
+    },
+    {
+      "index": 12,
+      "source_id": "ia_mallery_1893_dp085_pg053h",
+      "candidates": 4
+    },
+    {
+      "index": 14,
+      "source_id": "ia_mallery_1893_dp087_pg055h",
+      "candidates": 0
+    },
+    {
+      "index": 15,
+      "source_id": "ia_mallery_1893_dp088_pg056h",
+      "candidates": 0
+    },
+    {
+      "index": 20,
+      "source_id": "ia_mallery_1893_dp099_pg057ah",
+      "candidates": 4
+    },
+    {
+      "index": 21,
+      "source_id": "ia_mallery_1893_dp099_pg057bh",
+      "candidates": 0
+    },
+    {
+      "index": 25,
+      "source_id": "ia_mallery_1893_dp106_pg060h",
+      "candidates": 12
+    },
+    {
+      "index": 30,
+      "source_id": "ia_mallery_1893_dp116_pg062bh",
+      "candidates": 5
+    },
+    {
+      "index": 32,
+      "source_id": "ia_mallery_1893_dp118_pg064h",
+      "candidates": 0
+    },
+    {
+      "index": 33,
+      "source_id": "ia_mallery_1893_dp119_pg065h",
+      "candidates": 0
+    },
+    {
+      "index": 34,
+      "source_id": "ia_mallery_1893_dp120_pg066ah",
+      "candidates": 0
+    },
+    {
+      "index": 35,
+      "source_id": "ia_mallery_1893_dp120_pg066bh",
+      "candidates": 0
+    },
+    {
+      "index": 36,
+      "source_id": "ia_mallery_1893_dp121_pg067a",
+      "candidates": 0
+    },
+    {
+      "index": 42,
+      "source_id": "ia_mallery_1893_dp127_pg073ah",
+      "candidates": 1
+    },
+    {
+      "index": 43,
+      "source_id": "ia_mallery_1893_dp127_pg073bh",
+      "candidates": 0
+    },
+    {
+      "index": 46,
+      "source_id": "ia_mallery_1893_dp131_pg077h",
+      "candidates": 5
+    },
+    {
+      "index": 50,
+      "source_id": "ia_mallery_1893_dp134_pg080h",
+      "candidates": 7
+    },
+    {
+      "index": 53,
+      "source_id": "ia_mallery_1893_dp143_pg088h",
+      "candidates": 16
+    },
+    {
+      "index": 54,
+      "source_id": "ia_mallery_1893_dp144_pg089h",
+      "candidates": 4
+    },
+    {
+      "index": 56,
+      "source_id": "ia_mallery_1893_dp148_pg091h",
+      "candidates": 4
+    },
+    {
+      "index": 57,
+      "source_id": "ia_mallery_1893_dp149_pg092ah",
+      "candidates": 6
+    },
+    {
+      "index": 58,
+      "source_id": "ia_mallery_1893_dp149_pg092bh",
+      "candidates": 0
+    },
+    {
+      "index": 59,
+      "source_id": "ia_mallery_1893_dp151_pg094h",
+      "candidates": 10
+    },
+    {
+      "index": 60,
+      "source_id": "ia_mallery_1893_dp152_pg095h",
+      "candidates": 11
+    },
+    {
+      "index": 61,
+      "source_id": "ia_mallery_1893_dp154_pg097h",
+      "candidates": 9
+    },
+    {
+      "index": 62,
+      "source_id": "ia_mallery_1893_dp155_pg098ah",
+      "candidates": 15
+    },
+    {
+      "index": 63,
+      "source_id": "ia_mallery_1893_dp155_pg098bh",
+      "candidates": 0
+    },
+    {
+      "index": 64,
+      "source_id": "ia_mallery_1893_dp157_pg100b",
+      "candidates": 2
+    },
+    {
+      "index": 65,
+      "source_id": "ia_mallery_1893_dp161_pg104b",
+      "candidates": 3
+    },
+    {
+      "index": 66,
+      "source_id": "ia_mallery_1893_dp163_pg106h",
+      "candidates": 1
+    },
+    {
+      "index": 70,
+      "source_id": "ia_mallery_1893_dp169_pg112ah",
+      "candidates": 9
+    },
+    {
+      "index": 71,
+      "source_id": "ia_mallery_1893_dp171_pg114h",
+      "candidates": 6
+    },
+    {
+      "index": 72,
+      "source_id": "ia_mallery_1893_dp173_pg116h",
+      "candidates": 1
+    },
+    {
+      "index": 73,
+      "source_id": "ia_mallery_1893_dp175_pg118a",
+      "candidates": 2
+    },
+    {
+      "index": 74,
+      "source_id": "ia_mallery_1893_dp175_pg118bh",
+      "candidates": 1
+    },
+    {
+      "index": 75,
+      "source_id": "ia_mallery_1893_dp176_pg119ah",
+      "candidates": 2
+    },
+    {
+      "index": 76,
+      "source_id": "ia_mallery_1893_dp176_pg119bh",
+      "candidates": 0
+    },
+    {
+      "index": 77,
+      "source_id": "ia_mallery_1893_dp177_pg120ah",
+      "candidates": 1
+    },
+    {
+      "index": 78,
+      "source_id": "ia_mallery_1893_dp177_pg120bh",
+      "candidates": 5
+    },
+    {
+      "index": 79,
+      "source_id": "ia_mallery_1893_dp177_pg120ch",
+      "candidates": 0
+    },
+    {
+      "index": 80,
+      "source_id": "ia_mallery_1893_dp177_pg120dh",
+      "candidates": 4
+    },
+    {
+      "index": 81,
+      "source_id": "ia_mallery_1893_dp178_pg121ah",
+      "candidates": 9
+    },
+    {
+      "index": 82,
+      "source_id": "ia_mallery_1893_dp178_pg121bh",
+      "candidates": 6
+    },
+    {
+      "index": 83,
+      "source_id": "ia_mallery_1893_dp183_pg126h",
+      "candidates": 2
+    },
+    {
+      "index": 84,
+      "source_id": "ia_mallery_1893_dp184_pg127",
+      "candidates": 2
+    },
+    {
+      "index": 85,
+      "source_id": "ia_mallery_1893_dp185_pg128ah",
+      "candidates": 1
+    },
+    {
+      "index": 86,
+      "source_id": "ia_mallery_1893_dp185_pg128b",
+      "candidates": 1
+    },
+    {
+      "index": 87,
+      "source_id": "ia_mallery_1893_dp186_pg129h",
+      "candidates": 2
+    },
+    {
+      "index": 88,
+      "source_id": "ia_mallery_1893_dp187_pg130ah",
+      "candidates": 0
+    },
+    {
+      "index": 89,
+      "source_id": "ia_mallery_1893_dp187_pg130b",
+      "candidates": 6
+    },
+    {
+      "index": 91,
+      "source_id": "ia_mallery_1893_dp197_pg138ah",
+      "candidates": 10
+    },
+    {
+      "index": 92,
+      "source_id": "ia_mallery_1893_dp197_pg138bh",
+      "candidates": 4
+    },
+    {
+      "index": 93,
+      "source_id": "ia_mallery_1893_dp198_pg139h",
+      "candidates": 10
+    },
+    {
+      "index": 95,
+      "source_id": "ia_mallery_1893_dp200_pg141",
+      "candidates": 3
+    },
+    {
+      "index": 97,
+      "source_id": "ia_mallery_1893_dp208_pg149h",
+      "candidates": 10
+    },
+    {
+      "index": 99,
+      "source_id": "ia_mallery_1893_dp211_pg152a",
+      "candidates": 4
+    },
+    {
+      "index": 102,
+      "source_id": "ia_mallery_1893_dp212_pg153bh",
+      "candidates": 4
+    },
+    {
+      "index": 104,
+      "source_id": "ia_mallery_1893_dp213_pg154bh",
+      "candidates": 1
+    },
+    {
+      "index": 105,
+      "source_id": "ia_mallery_1893_dp214_pg155bh",
+      "candidates": 0
+    },
+    {
+      "index": 106,
+      "source_id": "ia_mallery_1893_dp215_pg156a",
+      "candidates": 10
+    },
+    {
+      "index": 107,
+      "source_id": "ia_mallery_1893_dp215_pg156c",
+      "candidates": 6
+    },
+    {
+      "index": 108,
+      "source_id": "ia_mallery_1893_dp216_pg157h",
+      "candidates": 16
+    },
+    {
+      "index": 110,
+      "source_id": "ia_mallery_1893_dp218_pg159a",
+      "candidates": 0
+    },
+    {
+      "index": 115,
+      "source_id": "ia_mallery_1893_dp805_pg677b",
+      "candidates": 10
+    },
+    {
+      "index": 117,
+      "source_id": "ia_mallery_1893_dp808_pg680a",
+      "candidates": 12
+    },
+    {
+      "index": 119,
+      "source_id": "ia_mallery_1893_dp809_pg681b",
+      "candidates": 3
+    },
+    {
+      "index": 121,
+      "source_id": "ia_mallery_1893_dp811_pg683a",
+      "candidates": 2
+    },
+    {
+      "index": 122,
+      "source_id": "ia_mallery_1893_dp811_pg683b",
+      "candidates": 7
+    },
+    {
+      "index": 124,
+      "source_id": "ia_mallery_1893_dp814_pg686b",
+      "candidates": 0
+    },
+    {
+      "index": 125,
+      "source_id": "ia_mallery_1893_dp814_pg686c",
+      "candidates": 2
+    },
+    {
+      "index": 126,
+      "source_id": "ia_mallery_1893_dp816_pg688a",
+      "candidates": 0
+    },
+    {
+      "index": 128,
+      "source_id": "ia_mallery_1893_dp817_pg689",
+      "candidates": 6
+    },
+    {
+      "index": 130,
+      "source_id": "ia_mallery_1893_dp818_pg690bh",
+      "candidates": 0
+    },
+    {
+      "index": 133,
+      "source_id": "ia_mallery_1893_dp820_pg692a",
+      "candidates": 8
+    },
+    {
+      "index": 135,
+      "source_id": "ia_mallery_1893_dp822_pg694b",
+      "candidates": 6
+    },
+    {
+      "index": 137,
+      "source_id": "ia_mallery_1893_dp829_pg701e",
+      "candidates": 3
+    },
+    {
+      "index": 138,
+      "source_id": "ia_mallery_1893_dp831_pg703b",
+      "candidates": 4
+    },
+    {
+      "index": 139,
+      "source_id": "ia_mallery_1893_dp832_pg704e",
+      "candidates": 4
+    },
+    {
+      "index": 140,
+      "source_id": "ia_mallery_1893_dp851_pg721h",
+      "candidates": 5
+    },
+    {
+      "index": 172,
+      "source_id": "mallery_1886_42_dp108",
+      "candidates": 13
+    },
+    {
+      "index": 173,
+      "source_id": "mallery_1886_43_dp109_h",
+      "candidates": 5
+    },
+    {
+      "index": 180,
+      "source_id": "mallery_1893_dp167_pg110h",
+      "candidates": 2
+    },
+    {
+      "index": 181,
+      "source_id": "mallery_1893_dp219_pg160b",
+      "candidates": 8
+    },
+    {
+      "index": 182,
+      "source_id": "mallery_1893_dp805_pg677a",
+      "candidates": 10
+    },
+    {
+      "index": 187,
+      "source_id": "wikimedia_16104754",
+      "candidates": 0
+    },
+    {
+      "index": 188,
+      "source_id": "wikimedia_38412019",
+      "candidates": 2
+    }
+  ],
+  "candidate_count": 385
+}
