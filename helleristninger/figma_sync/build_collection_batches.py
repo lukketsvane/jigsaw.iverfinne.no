@@ -325,6 +325,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--reflow-only", action="store_true")
     parser.add_argument("--curated", type=Path, default=None)
+    parser.add_argument("--dedup-against", type=Path, nargs="*", default=[])
+    parser.add_argument("--start-batch", type=int, default=1)
+    parser.add_argument("--manifest-name", default="batch_manifest.json")
     args = parser.parse_args()
 
     BATCH_DIR.mkdir(parents=True, exist_ok=True)
@@ -344,7 +347,14 @@ def main() -> None:
 
     if not args.reflow_only and args.curated:
         ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8")) if LEDGER_PATH.exists() else {}
-        existing_by_set = ledger.get("existing_names_by_set", {})
+        existing_by_set = {k: set(v) for k, v in ledger.get("existing_names_by_set", {}).items()}
+        for prev_path in args.dedup_against:
+            if prev_path.exists():
+                for prev_raw in load_curated_items(prev_path):
+                    prev_it = normalize_item(prev_raw)
+                    psid = SET_IDS.get(prev_it["category"])
+                    if psid:
+                        existing_by_set.setdefault(psid, set()).add(prev_it["variant_name"])
 
         raw_items = load_curated_items(args.curated)
         by_cat: dict[str, list[dict]] = defaultdict(list)
@@ -354,13 +364,14 @@ def main() -> None:
             set_id = SET_IDS.get(cat)
             if not set_id:
                 raise ValueError(f"Unknown category '{cat}' for {it['figure_id']}")
-            if it["variant_name"] in set(existing_by_set.get(set_id, [])):
+            if it["variant_name"] in existing_by_set.get(set_id, set()):
                 continue
+            existing_by_set.setdefault(set_id, set()).add(it["variant_name"])
             by_cat[cat].append(it)
 
-        # Canary first (10 items in symbols), then symbols -> human -> vessels -> animals -> unclassified
+        # Canary first (10 items in symbols when starting at batch 1), then symbols -> human -> vessels -> animals -> unclassified
         cat_order = ["symbols", "human", "vessels", "animals", "unclassified"]
-        batch_num = 1
+        batch_num = args.start_batch
         for cat in cat_order:
             items = by_cat.get(cat, [])
             if not items:
@@ -421,7 +432,7 @@ def main() -> None:
                 })
                 batch_num += 1
 
-    (BATCH_DIR / "batch_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (BATCH_DIR / args.manifest_name).write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(json.dumps(manifest, indent=2))
 
 
