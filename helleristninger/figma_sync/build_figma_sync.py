@@ -161,6 +161,16 @@ def select_curated_specimens(figures: list[dict], qa_report: dict) -> list[dict]
             + (" · bar:1" if layers.get("has_scale_bar") else "")
         )
 
+        dfy = r.get("date_from_year")
+        dty = r.get("date_to_year")
+        dm = r.get("dating_method") or "unknown"
+        if isinstance(dfy, int) and isinstance(dty, int):
+            def _fmt_yr(y: int) -> str:
+                return f"{abs(y)} BCE" if y < 0 else f"{y} CE"
+            dating_str = f"{_fmt_yr(dfy)} – {_fmt_yr(dty)} ({dm})"
+        else:
+            dating_str = str(r.get("period") or "unknown")
+
         selected.append({
             "figure_id": r["figure_id"],
             "region_label": region_labels[cr],
@@ -171,6 +181,7 @@ def select_curated_specimens(figures: list[dict], qa_report: dict) -> list[dict]
             "size_str": size_str,
             "scale_calibrated": bool(sz_mm.get("scale_calibrated")),
             "period": r.get("period") or "unknown",
+            "dating_str": dating_str,
             "licence": r.get("licence") or "unknown",
             "rights_holder": r.get("rights_holder") or "unknown",
             "confidence": f"{float(r.get('confidence', 0)):.3f}",
@@ -550,7 +561,7 @@ def build_overview_js(data: dict) -> str:
     payload = json.dumps(data, ensure_ascii=True)
     body = r"""
 const DATA = __PAYLOAD__;
-const { section, root } = createEditorialSection("Scientific Record — v2026.W48 Overview", 2650, -546, 1400);
+const { section, root } = createEditorialSection("Scientific Record — v2026.W48 Overview", 8000, -546, 1400);
 
 addSectionHeader(
   root,
@@ -615,7 +626,7 @@ return {
 
 def build_specimens_shell_js(wave_label: str) -> str:
     body = r"""
-const { section, root } = createEditorialSection("True-Scale Multi-Layer Specimens (mm)", 4210, -546, 1400);
+const { section, root } = createEditorialSection("True-Scale Multi-Layer Specimens (mm)", 9560, -546, 1400);
 
 addSectionHeader(
   root,
@@ -752,9 +763,10 @@ for (const s of SPECS) {
   const metaRows = [
     { k: "Askeladden / FMIS ID", v: s.site_panel_id },
     { k: "EPSG:4326 Coords", v: s.coordinates_str },
+    { k: "Period / Dating", v: s.dating_str || s.period },
     { k: "Motif (Taxonomy)", v: s.motif_str },
     { k: "Size / Calibration", v: s.size_str },
-    { k: "Licence / Holder", v: s.licence + " · " + s.rights_holder.slice(0, 28) },
+    { k: "Licence / Holder", v: s.licence + " · " + s.rights_holder.slice(0, 26) },
     { k: "Confidence & Layers", v: "conf=" + s.confidence + " · " + s.layer_summary },
     { k: "Dual-Trace QA", v: s.iou !== null ? ("IoU=" + s.iou.toFixed(4) + " · Hausdorff=" + s.hausdorff_px + " px") : "Single-trace verified" }
   ];
@@ -815,7 +827,7 @@ def build_puzzle750_js(data: dict) -> str:
     payload = json.dumps(data, ensure_ascii=True)
     body = r"""
 const DATA = __PAYLOAD__;
-const { section, root } = createEditorialSection("Helleristning 750 — Production & Consolidation", 5770, -546, 1400);
+const { section, root } = createEditorialSection("Helleristning 750 — Production & Consolidation", 11120, -546, 1400);
 
 addSectionHeader(
   root,
@@ -901,7 +913,7 @@ def build_chronology_dataset_js(data: dict) -> str:
     payload = json.dumps(data, ensure_ascii=True)
     body = r"""
 const DATA = __PAYLOAD__;
-const { section, root } = createEditorialSection("Chronology (9000 BCE–500 CE), Atlas & Open Dataset", 7330, -546, 1400);
+const { section, root } = createEditorialSection("Chronology (9000 BCE–500 CE), Atlas & Open Dataset", 12680, -546, 1400);
 
 addSectionHeader(
   root,
@@ -1076,6 +1088,31 @@ def gather_verified_data(wave: str) -> tuple[dict, list[dict], dict, dict | None
         sc = ds_stats.get("sites_by_country", {})
         fc = ds_stats.get("figures_by_country", {})
         eb = ds_stats.get("explorer_bundle", {})
+        cg = findings.get("chronology_geospatial", {})
+        lat_grad = cg.get("latitude_gradient", {})
+        geo_ext = cg.get("geospatial_extent", {})
+        time_bins = cg.get("time_bins", [])
+        cup_trend = cg.get("temporal_spearman_trends", {}).get("cup_marks_count", {})
+        dating_rows = [
+            {"k": "Shoreline Displacement", "v": f"{dm_figs.get('shoreline_displacement', 0):,} figs · {dm_sites.get('shoreline_displacement', 0):,} sites"},
+            {"k": "Radiocarbon 14C (Vingen, Kivik…)", "v": f"{dm_figs.get('radiocarbon_14c', 0):,} figs · {dm_sites.get('radiocarbon_14c', 0):,} sites", "color": "pine"},
+            {"k": "Typological-Stylistic (Montelius)", "v": f"{dm_figs.get('typological_stylistic', 0):,} figs · {dm_sites.get('typological_stylistic', 0):,} sites"},
+            {"k": "Stratigraphic / Composite / Unknown", "v": f"{dm_figs.get('stratigraphic', 0) + dm_figs.get('composite_archival', 0) + dm_figs.get('unknown', 0):,} figs · {dm_sites.get('stratigraphic', 0) + dm_sites.get('composite_archival', 0) + dm_sites.get('unknown', 0):,} sites"},
+        ]
+        for tb in time_bins:
+            dating_rows.append({"k": f"Horizon · {tb['label']}", "v": f"{tb['count']:,} figs (med {tb.get('median_elevation_m_asl', '?')} m asl)"})
+
+        dataset_rows = [
+            {"k": "Norway (Sites / Figures)", "v": f"{sc.get('NO', 0):,} sites · {fc.get('NO', 0):,} figs"},
+            {"k": "Sweden (Sites / Figures)", "v": f"{sc.get('SE', 0):,} sites · {fc.get('SE', 0):,} figs"},
+            {"k": "Denmark & Finland (Sites / Figures)", "v": f"{sc.get('DK', 0)+sc.get('FI', 0):,} sites · {fc.get('DK', 0)+fc.get('FI', 0):,} figs"},
+            {"k": "Geospatial Span (EPSG:4326)", "v": f"{geo_ext.get('lat_min', 0):.2f}°–{geo_ext.get('lat_max', 0):.2f}°N, {geo_ext.get('lon_min', 0):.2f}°–{geo_ext.get('lon_max', 0):.2f}°E", "color": "fjord"},
+            {"k": "North–South Date Gradient", "v": f"Spearman rho={lat_grad.get('rho', 0):+.3f} (p≈0)" if lat_grad.get("tested") else "N/A", "color": "ochre"},
+            {"k": "Cup Marks Temporal Trend", "v": f"rho={cup_trend.get('rho', 0):+.3f} (p={cup_trend.get('p_value', 1):.2e})" if "rho" in cup_trend else "N/A", "color": "pine"},
+            {"k": "HF Parquet / GeoJSON Artifacts", "v": "figures.parquet · sites.geojson · sources.parquet", "color": "fjord"},
+            {"k": "Commercial-Safe vs Research-Only", "v": f"{ds_stats['figures_commercial_safe_count']:,} vs {ds_stats['figures_research_only_count']:,} figs", "color": "pine"},
+        ]
+
         chrono_data = {
             "kicker": f"NORDIC CHRONOLOGY, ATLAS & HUGGING FACE DATASET · {wave.upper()}",
             "subtitle": (
@@ -1091,20 +1128,8 @@ def gather_verified_data(wave: str) -> tuple[dict, list[dict], dict, dict | None
                 {"label": "HF DATASET SPLITS", "value": f"{ds_stats['figures_commercial_safe_count']:,}", "note": f"commercial_safe · {ds_stats['figures_research_only_count']:,} research_only", "accent": "pine"},
                 {"label": "EXPLORER BUNDLE", "value": f"{eb.get('total_explorer_bytes', 0)/1e6:.1f} MB", "note": f"{eb.get('svg_chunks_count', 0)} SVG chunks · Leaflet + year slider", "accent": "ink"},
             ],
-            "dating_rows": [
-                {"k": "Shoreline Displacement (Alta, Bohuslän, Østfold…)", "v": f"{dm_figs.get('shoreline_displacement', 0):,} figs · {dm_sites.get('shoreline_displacement', 0):,} sites"},
-                {"k": "Radiocarbon 14C (Vingen, Kivik…)", "v": f"{dm_figs.get('radiocarbon_14c', 0):,} figs · {dm_sites.get('radiocarbon_14c', 0):,} sites", "color": "pine"},
-                {"k": "Typological-Stylistic (Montelius / Kaul)", "v": f"{dm_figs.get('typological_stylistic', 0):,} figs · {dm_sites.get('typological_stylistic', 0):,} sites"},
-                {"k": "Stratigraphic Superposition", "v": f"{dm_figs.get('stratigraphic', 0):,} figs · {dm_sites.get('stratigraphic', 0):,} sites"},
-                {"k": "Composite Archival / Unknown", "v": f"{dm_figs.get('composite_archival', 0) + dm_figs.get('unknown', 0):,} figs · {dm_sites.get('composite_archival', 0) + dm_sites.get('unknown', 0):,} sites"},
-            ],
-            "dataset_rows": [
-                {"k": "Norway (Sites / Figures)", "v": f"{sc.get('NO', 0):,} sites · {fc.get('NO', 0):,} figs"},
-                {"k": "Sweden (Sites / Figures)", "v": f"{sc.get('SE', 0):,} sites · {fc.get('SE', 0):,} figs"},
-                {"k": "Denmark & Finland (Sites / Figures)", "v": f"{sc.get('DK', 0)+sc.get('FI', 0):,} sites · {fc.get('DK', 0)+fc.get('FI', 0):,} figs"},
-                {"k": "Parquet / GeoJSON / JSONL", "v": "figures.parquet · sites.geojson · sources.parquet", "color": "fjord"},
-                {"k": "Commercial-Safe vs Research-Only", "v": f"{ds_stats['figures_commercial_safe_count']:,} vs {ds_stats['figures_research_only_count']:,} figs", "color": "pine"},
-            ],
+            "dating_rows": dating_rows[:9],
+            "dataset_rows": dataset_rows[:9],
         }
 
     return overview_data, specimens, puzzle_data, chrono_data

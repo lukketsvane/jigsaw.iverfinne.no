@@ -26,7 +26,7 @@ tags:
   - geojson
   - cultural-heritage
 size_categories:
-  - 1K<n<10K
+  - 10K<n<100K
 configs:
   - config_name: figures
     default: true
@@ -55,28 +55,28 @@ configs:
 
 Production-grade open scientific dataset of Nordic prehistoric rock carvings (*helleristninger* / *hällristningar*) spanning Norway, Sweden, Denmark, and Finland (`9000 BCE – 500 CE`), combining:
 
-1. **Multi-layer true-scale SVG figure tracings** (`figures`, **7,934** traced figures; `#figures`, `#cup_marks`, `#cracks`, `#uncertain`, `#scale_bar`).
-2. **Consolidated geolocated site & panel register** (`sites`, **26,879** sites/panels across Askeladden/Kulturminnesøk, RAÄ/Fornsök/SHFA, Nationalmuseet, and Finna/Europeana).
-3. **SHA-256 verified archival manifest index** (`sources`, **2,823** archival records with strict `painted_photo` quarantine).
-4. **Independent >=5% stratified dual-trace QA** (`dual_trace_qa`, **397** evaluated figures comparing Sauvola/local-gradient vs Otsu/morphological marching-squares).
+1. **Multi-layer true-scale SVG figure tracings** (`figures`, **17,530** traced figures; `#figures`, `#cup_marks`, `#cracks`, `#uncertain`, `#scale_bar`).
+2. **Consolidated geolocated site & panel register** (`sites`, **27,134** sites/panels across Askeladden/Kulturminnesøk, RAÄ/Fornsök/SHFA, Nationalmuseet, and Finna/Europeana).
+3. **SHA-256 verified archival manifest index** (`sources`, **4,882** archival records with strict `painted_photo` quarantine).
+4. **Independent >=5% stratified dual-trace QA** (`dual_trace_qa`, **878** evaluated figures comparing Sauvola/local-gradient vs Otsu/morphological marching-squares).
 
 > **Scientific Integrity Policy:** Zero modern painted photos (`painted_photo`) are traced. Uncalibrated archival plates keep `scale_calibrated: false` (`width_mm=null`). Unverified coordinates remain `null` with explicit provenance. Radiocarbon `14C` is never fabricated.
 
-## Dataset Summary (`2026-11-28T11:10:14Z`)
+## Dataset Summary (`2026-11-28T14:51:38Z`)
 
 | Metric | Value |
 |---|---|
-| Traced Figures (`figures.parquet`) | **7,934** (`6,261` commercial-safe / `1,673` research-only) |
-| Geolocated Figures (`EPSG:4326`) | **7,312** (92.16%) |
-| Numerically Dated Figures | **7,918** (99.8%) |
-| Consolidated Sites & Panels (`sites.parquet`) | **26,879** (97.06% geolocated, 98.1% dated) |
-| Archival Source Index (`sources.parquet`) | **2,823** (373 `painted_photo` quarantined) |
-| Dual-Trace QA Subset (`dual_trace_qa.parquet`) | **397** (mean IoU `0.6039`, median IoU `0.6561`) |
+| Traced Figures (`figures.parquet`) | **17,530** (`15,765` commercial-safe / `1,765` research-only) |
+| Geolocated Figures (`EPSG:4326`) | **16,428** (93.71%) |
+| Numerically Dated Figures | **17,504** (99.85%) |
+| Consolidated Sites & Panels (`sites.parquet`) | **27,134** (96.78% geolocated, 98.12% dated) |
+| Archival Source Index (`sources.parquet`) | **4,882** (512 `painted_photo` quarantined) |
+| Dual-Trace QA Subset (`dual_trace_qa.parquet`) | **878** (mean IoU `0.5281`, median IoU `0.5282`) |
 
 ## Splits & Licensing
 
-- `commercial_safe` (`splits/figures_commercial_safe.parquet`, **6,261** figures): `CC0 1.0`, `Public Domain`, `CC BY`, `CC BY-SA` (`commercial_ok == true`).
-- `research_only` (`splits/figures_research_only.parquet`, **1,673** figures): Open non-commercial research collections (e.g., Alta Museum `CC BY-NC-SA`-equivalent, `commercial_ok == false`).
+- `commercial_safe` (`splits/figures_commercial_safe.parquet`, **15,765** figures): `CC0 1.0`, `Public Domain`, `CC BY`, `CC BY-SA` (`commercial_ok == true`).
+- `research_only` (`splits/figures_research_only.parquet`, **1,765** figures): Open non-commercial research collections (e.g., Alta Museum `CC BY-NC-SA`-equivalent, `commercial_ok == false`).
 
 ## Loading with Hugging Face `datasets` & PyTorch
 

@@ -283,8 +283,8 @@
     if (usingLeaflet() && state.leafletMap && state.clusterLayer) {
       state.clusterLayer.clearLayers();
       const layers = [];
-      // Cap direct Leaflet markers at 15,000 for smooth 60fps clustering
-      const step = markersData.length > 15000 ? Math.ceil(markersData.length / 15000) : 1;
+      // Cap direct Leaflet markers at 35,000 for smooth 60fps clustering
+      const step = markersData.length > 35000 ? Math.ceil(markersData.length / 35000) : 1;
       for (let i = 0; i < markersData.length; i += step) {
         const { rec, isFigure } = markersData[i];
         const marker = window.L.circleMarker([rec.la, rec.lo], {

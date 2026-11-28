@@ -77,6 +77,8 @@ function addText(parent, str, opts = {}) {
     t.layoutSizingHorizontal = "FIXED";
     t.layoutSizingVertical = "HUG";
     t.characters = String(str);
+    t.textAutoResize = "HEIGHT";
+    t.layoutSizingVertical = "HUG";
     if (t.width === 0) throw new Error("Collapsed text width: " + String(str).slice(0, 40));
   } else {
     t.textAutoResize = "WIDTH_AND_HEIGHT";
@@ -358,11 +360,11 @@ function addKeyValCard(parent, title, rows, colWidth, badge = null) {
   return card;
 }
 
-const { section, root } = createEditorialSection("True-Scale Multi-Layer Specimens (mm)", 4210, -546, 1400);
+const { section, root } = createEditorialSection("True-Scale Multi-Layer Specimens (mm)", 9560, -546, 1400);
 
 addSectionHeader(
   root,
-  "MULTI-LAYER VECTOR SPECIMENS · WAVE1",
+  "MULTI-LAYER VECTOR SPECIMENS · WAVE2",
   "True-Scale Multi-Layer Specimens (mm)",
   "Curated archival specimens imported directly from helleristninger/scientific_record/svg/ with preserved named layers (#figures, #cup_marks, #cracks, #uncertain dashed, #scale_bar) and complete archaeological provenance.",
   [

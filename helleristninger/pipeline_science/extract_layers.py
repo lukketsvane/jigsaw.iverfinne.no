@@ -204,8 +204,10 @@ def _clean_svg_bytes(svg_bytes: bytes) -> bytes:
 
     _prune(root)
     xml_out = ET.tostring(root, encoding="utf-8", xml_declaration=True).decode("utf-8", errors="ignore")
-    xml_out = re.sub(r"<(/?)ns\d+:", r"<\1", xml_out)
-    xml_out = re.sub(r"\sxmlns:ns\d+=", " xmlns=", xml_out)
+    # Immune to other modules calling ET.register_namespace("svg", ...) in the same process:
+    # strip both ns0:/svg: element prefixes so svgpathtools always sees unprefixed <svg>/<path> tags.
+    xml_out = re.sub(r"<(/?)(?:ns\d+|svg):", r"<\1", xml_out)
+    xml_out = re.sub(r"\sxmlns:(?:ns\d+|svg)=", " xmlns=", xml_out)
     return xml_out.encode("utf-8")
 
 

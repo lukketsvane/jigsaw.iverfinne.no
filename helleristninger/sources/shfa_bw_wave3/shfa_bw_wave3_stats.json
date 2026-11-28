@@ -1,0 +1,51 @@
+{
+  "candidates_selected": 1085,
+  "aborted_rate_limit": false,
+  "manifest_total": 2098,
+  "manifest_traceable": 2098,
+  "manifest_quarantined": 0,
+  "symbol_tagged_traceable": 252,
+  "human_animal_tagged_traceable": 666,
+  "with_epsg4326_coords": 2087,
+  "by_country": {
+    "SE": 1999,
+    "NO": 97,
+    "DK": 2
+  },
+  "by_doc_type": {
+    "Ritning": 560,
+    "Kalkering (Plast)": 1424,
+    "Grafik": 18,
+    "Kalkering (Papper)": 96
+  },
+  "top_25_parishes": {
+    "Tanum": 402,
+    "Tossene": 377,
+    "Kville": 204,
+    "Askum": 203,
+    "Bottna": 182,
+    "Bro": 153,
+    "Brastad": 128,
+    "Svenneby": 126,
+    "Norway": 97,
+    "Svarteborg": 63,
+    "Lyse": 41,
+    "Lur": 24,
+    "Boglösa": 19,
+    "Jönköping": 19,
+    "Herrestad": 18,
+    "Simrishamn": 17,
+    "Bokenäs": 15,
+    "Foss": 4,
+    "Skredsvik": 2,
+    "Denmark": 2,
+    "Bärfendal": 1,
+    "Husaby": 1
+  },
+  "download_stats": {
+    "http_requests": 1085,
+    "downloaded_ok": 1083,
+    "sha256_duplicate_skipped": 2
+  },
+  "elapsed_sec": 68.5
+}

@@ -444,15 +444,29 @@ def _consolidate_sites(
         rec_for_date.setdefault("region", region_or_fylke or parish_or_kommune)
         rec_for_date.setdefault("country", country)
         rec_for_date.setdefault("period", period_hint)
-        dating = resolve_dating(
-            rec_for_date,
-            core_region=core_guess,
-            site_name=site_name,
-            period_hint=period_hint,
-            dating_text=dating_text,
-            dateringsmetode=dateringsmetode,
-            elevation_m=elevation_m,
-        )
+        existing = sites_by_uid.get(uid)
+        if existing is not None and existing.get("date_from_year") is not None:
+            dating = {
+                "date_from_year": existing["date_from_year"],
+                "date_to_year": existing["date_to_year"],
+                "date_midpoint_year": existing["date_midpoint_year"],
+                "dating_method": existing["dating_method"],
+                "dating_precision_years": existing["dating_precision_years"],
+                "period": existing["period"],
+                "period_label": existing["period_label"],
+                "dating_citation": existing["dating_citation"],
+                "elevation_m_asl": existing["elevation_m_asl"],
+            }
+        else:
+            dating = resolve_dating(
+                rec_for_date,
+                core_region=core_guess,
+                site_name=site_name,
+                period_hint=period_hint,
+                dating_text=dating_text,
+                dateringsmetode=dateringsmetode,
+                elevation_m=elevation_m,
+            )
 
         return {
             "site_uid": uid,
@@ -896,11 +910,12 @@ def _write_parquet(rows: List[Dict[str, Any]], schema: pa.Schema, out_path: Path
     pq.write_table(table, out_path, compression="zstd")
 
 
-def _write_jsonl(rows: List[Dict[str, Any]], out_path: Path) -> None:
+def _write_jsonl(rows: List[Dict[str, Any]], out_path: Path, drop_keys: Tuple[str, ...] = ()) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            payload = {k: v for k, v in r.items() if k not in drop_keys} if drop_keys else r
+            f.write(json.dumps(payload, ensure_ascii=False) + "\n")
 
 
 def _write_csv(rows: List[Dict[str, Any]], fieldnames: List[str], out_path: Path) -> None:
@@ -1226,6 +1241,7 @@ def _render_hf_readme(stats: Dict[str, Any]) -> str:
     n_sites = stats["sites_count"]
     n_src = stats["sources_count"]
     n_qa = stats["dual_trace_qa_count"]
+    size_cat = "10K<n<100K" if max(n_fig, n_sites) >= 10000 else "1K<n<10K"
 
     return f"""---
 pretty_name: Nordic Helleristninger — Open Archaeological Rock Art Dataset
@@ -1255,7 +1271,7 @@ tags:
   - geojson
   - cultural-heritage
 size_categories:
-  - 1K<n<10K
+  - {size_cat}
 configs:
   - config_name: figures
     default: true
@@ -1352,8 +1368,11 @@ def build_all(
     qa_lookup = _load_qa_lookup(base_dir / "qa")
 
     figure_rows, svg_payloads = _build_figure_rows(base_dir, qa_lookup)
+    print(f"[hf_dataset] loaded {len(figure_rows)} figures + SVGs", flush=True)
     source_rows = _load_sources_records(base_dir / "sources")
+    print(f"[hf_dataset] loaded {len(source_rows)} source records", flush=True)
     site_rows = _consolidate_sites(base_dir, figure_rows)
+    print(f"[hf_dataset] consolidated {len(site_rows)} sites", flush=True)
 
     qa_rows = []
     for fid in sorted(qa_lookup.keys()):
@@ -1369,8 +1388,8 @@ def build_all(
             "mean_boundary_dist_px": _clean_float(q.get("mean_boundary_dist_px")) or 0.0,
             "area_delta_pct": _clean_float(q.get("area_delta_pct")) or 0.0,
             "topology_agreement": bool(q.get("topology_agreement", False)),
-            "severity": _clean_str(q.get("severity")),
-            "cause_category": _clean_str(q.get("cause_category")),
+            "severity": _clean_str(q.get("severity"), "pass"),
+            "cause_category": _clean_str(q.get("cause_category"), "none"),
             "overlay_path": _clean_str(q.get("overlay_path")).replace("\\", "/"),
         })
 
@@ -1380,7 +1399,7 @@ def build_all(
     res_rows = [r for r in figure_rows if not r["commercial_ok"]]
     _write_parquet(comm_rows, _FIGURES_SCHEMA, dataset_dir / "splits" / "figures_commercial_safe.parquet")
     _write_parquet(res_rows, _FIGURES_SCHEMA, dataset_dir / "splits" / "figures_research_only.parquet")
-    _write_jsonl(figure_rows, dataset_dir / "figures.jsonl")
+    _write_jsonl(figure_rows, dataset_dir / "figures.jsonl", drop_keys=("svg_figures_d", "literature_json"))
     fig_csv_cols = [f.name for f in _FIGURES_SCHEMA if f.name not in ("svg_figures_d", "literature_json")]
     _write_csv(figure_rows, fig_csv_cols, dataset_dir / "figures.csv")
     _write_geojson(figure_rows, dataset_dir / "figures.geojson", drop_keys=("svg_figures_d", "literature_json"))

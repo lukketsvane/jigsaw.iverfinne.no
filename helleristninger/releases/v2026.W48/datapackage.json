@@ -4,9 +4,9 @@
   "name": "nordic-helleristninger-corpus-v2026-w48",
   "title": "Nordic Helleristninger Scientific Corpus & Weekly Release v2026.W48",
   "version": "2026.W48",
-  "created": "2026-11-28T00:00:00Z",
-  "description": "Self-contained open archival, morphometric, multi-layer SVG, dual-trace QA, and 750-piece laser-cut wooden puzzle release for Scandinavian rock carvings (Alta, Østfold, Bohuslän/Tanum, Nämforsen, Vingen, Trøndelag).",
-  "homepage": "https://github.com/iverfinne/jigsaw.iverfinne.no",
+  "created": "2026-11-28T14:46:00Z",
+  "description": "Self-contained open archival, morphometric, multi-layer SVG (N=17,530), dual-trace QA (n=878), chronological (9000 BCE-500 CE), geolocated (EPSG:4326), and 750-piece laser-cut wooden jigsaw release for Scandinavian rock carvings.",
+  "homepage": "https://github.com/lukketsvane/jigsaw.iverfinne.no",
   "licenses": [
     {
       "name": "heterogeneous-per-record",
@@ -22,29 +22,32 @@
     "Bohuslän",
     "Østfold",
     "Nämforsen",
+    "Vingen",
+    "Trøndelag",
     "morphometrics",
-    "SVG"
+    "SVG",
+    "chronology"
   ],
   "resources": [
     {
       "name": "scientific-figures-jsonl",
-      "path": "../../scientific_record/figures.jsonl",
-      "title": "Master Per-Figure Scientific Record (JSONL)",
+      "path": "data/figures.jsonl",
+      "title": "Master Per-Figure Scientific Record Snapshot (JSONL, N=17,530)",
       "format": "jsonl",
       "mediatype": "application/jsonl",
       "encoding": "utf-8"
     },
     {
       "name": "scientific-figures-csv",
-      "path": "../../scientific_record/figures.csv",
-      "title": "Master Per-Figure Scientific Record (Tabular CSV)",
+      "path": "data/figures.csv",
+      "title": "Master Per-Figure Scientific Record Snapshot (CSV, N=17,530)",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8"
     },
     {
       "name": "scientific-schema",
-      "path": "../../scientific_record/schema.json",
+      "path": "data/schema.json",
       "title": "JSON Schema for figures.jsonl",
       "format": "json",
       "mediatype": "application/json",
@@ -52,59 +55,73 @@
     },
     {
       "name": "site-gazetteer",
-      "path": "../../metadata/site_gazetteer.json",
+      "path": "data/site_gazetteer.json",
       "title": "Verified Nordic Rock-Art Site Gazetteer (Askeladden / RAÄ FMIS / EPSG:4326)",
       "format": "json",
       "mediatype": "application/json"
     },
     {
       "name": "literature-bibliography",
-      "path": "../../metadata/literature.json",
+      "path": "data/literature.json",
       "title": "Peer-Reviewed Rock-Art Literature Bibliography",
       "format": "json",
       "mediatype": "application/json"
     },
     {
+      "name": "taxonomy",
+      "path": "data/taxonomy.json",
+      "title": "Hierarchical Motif Taxonomy v2.0.0",
+      "format": "json",
+      "mediatype": "application/json"
+    },
+    {
       "name": "dual-trace-qa-report",
-      "path": "../../qa/dual_trace_report.json",
-      "title": "Independent Dual-Trace IoU Quality Assurance Report",
+      "path": "data/dual_trace_report.json",
+      "title": "Independent Dual-Trace IoU Quality Assurance Report (n=878)",
       "format": "json",
       "mediatype": "application/json"
     },
     {
       "name": "dual-trace-disagreements",
-      "path": "../../qa/dual_trace_disagreements.jsonl",
-      "title": "Complete Dual-Trace Disagreement Log",
+      "path": "data/dual_trace_disagreements.jsonl",
+      "title": "Complete Dual-Trace Disagreement Log (852 entries)",
       "format": "jsonl",
       "mediatype": "application/jsonl"
     },
     {
       "name": "scientific-findings-metrics",
-      "path": "../../science/findings_metrics.json",
-      "title": "Quantitative Morphometric, Regional Diversity & Dual-Trace Reliability Metrics",
+      "path": "data/findings_metrics.json",
+      "title": "Quantitative Morphometric, Regional Diversity, Chronology & Dual-Trace Reliability Metrics",
       "format": "json",
       "mediatype": "application/json"
     },
     {
       "name": "scientific-findings-report",
-      "path": "../../science/findings_v2026.W48.md",
+      "path": "data/findings_v2026.W48.md",
       "title": "Scientific Findings Report v2026.W48",
       "format": "md",
       "mediatype": "text/markdown"
     },
     {
       "name": "selected-750-catalog",
-      "path": "../../docs/selected-750-catalog.json",
+      "path": "data/selected-750-catalog.json",
       "title": "Locked 750-Piece Commercial-Hygiene Jigsaw Motif Catalog",
       "format": "json",
       "mediatype": "application/json"
     },
     {
       "name": "rights-inventory",
-      "path": "../../docs/rights-inventory.csv",
+      "path": "data/rights-inventory.csv",
       "title": "750-Piece Provenance & Legal Review Inventory (NOT CLEARED FOR SALE)",
       "format": "csv",
       "mediatype": "text/csv"
+    },
+    {
+      "name": "puzzle-750-production-audit",
+      "path": "data/puzzle_750_production_audit.json",
+      "title": "750-Piece Production Geometry & Fabrication Audit",
+      "format": "json",
+      "mediatype": "application/json"
     }
   ]
 }
