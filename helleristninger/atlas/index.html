@@ -1,0 +1,534 @@
+<title>Helleristningsatlas</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<style>
+/* Layout: an Apple Maps–style app for iPhone 16 (393 × 852 pt). Full-screen vector map; a frosted bottom sheet with three
+   detents (search / half / full) holds search, filters and place cards; a glass button stack floats under the Dynamic Island.
+   Wider screens get the same sheet as a floating sidebar. Colour encodes the period, dot size the record kind. */
+:root {
+  --bg: #f2f2f7;               /* systemGroupedBackground */
+  --card: #ffffff;             /* secondarySystemGroupedBackground */
+  --label: #000000;
+  --label-2: rgba(60, 60, 67, .6);
+  --label-3: rgba(60, 60, 67, .3);
+  --separator: rgba(60, 60, 67, .29);
+  --fill: rgba(118, 118, 128, .12);
+  --fill-2: rgba(120, 120, 128, .2);
+  --tint: #007aff;             /* systemBlue */
+  --material: rgba(249, 249, 251, .78);
+  --glass-edge: rgba(255, 255, 255, .7);
+  --sea: #b9d4e3;
+  --land: #f4f2ee;
+  --land-near: #e9e8e4;
+  --coast: #a7b4ba;
+  --stone: #0e8ea6;            /* fangstristningar, steinalder: systemTeal-ish */
+  --bronze: #e36a12;           /* jordbruksristningar, bronsealder: ochre orange */
+  --mixed: #9b51c8;            /* systemPurple */
+  --unknown: #8e8e93;          /* systemGray */
+  --dot-edge: #ffffff;
+  --shadow: 0 10px 34px rgba(0, 0, 0, .14), 0 1px 4px rgba(0, 0, 0, .1);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-display: -apple-system-headline, -apple-system, "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.32, .72, 0, 1); /* the iOS sheet curve */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000; --card: #1c1c1e; --label: #ffffff; --label-2: rgba(235, 235, 245, .6); --label-3: rgba(235, 235, 245, .3);
+    --separator: rgba(84, 84, 88, .6); --fill: rgba(118, 118, 128, .24); --fill-2: rgba(120, 120, 128, .36); --tint: #0a84ff;
+    --material: rgba(30, 30, 32, .74); --glass-edge: rgba(255, 255, 255, .12); --sea: #16232d; --land: #2a2b2d; --land-near: #222325; --coast: #45494d;
+    --stone: #40c8e0; --bronze: #ff9f0a; --mixed: #bf5af2; --unknown: #98989d; --dot-edge: #000000;
+    --shadow: 0 10px 34px rgba(0, 0, 0, .5), 0 1px 4px rgba(0, 0, 0, .4); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000; --card: #1c1c1e; --label: #ffffff; --label-2: rgba(235, 235, 245, .6); --label-3: rgba(235, 235, 245, .3);
+  --separator: rgba(84, 84, 88, .6); --fill: rgba(118, 118, 128, .24); --fill-2: rgba(120, 120, 128, .36); --tint: #0a84ff;
+  --material: rgba(30, 30, 32, .74); --glass-edge: rgba(255, 255, 255, .12); --sea: #16232d; --land: #2a2b2d; --land-near: #222325; --coast: #45494d;
+  --stone: #40c8e0; --bronze: #ff9f0a; --mixed: #bf5af2; --unknown: #98989d; --dot-edge: #000000;
+  --shadow: 0 10px 34px rgba(0, 0, 0, .5), 0 1px 4px rgba(0, 0, 0, .4); color-scheme: dark;
+}
+html, body { height: 100%; }
+html { background: var(--sea); }
+body { background: var(--sea); color: var(--label); font-family: var(--font); font-size: 17px; line-height: 1.29; letter-spacing: -.41px;
+  overflow: hidden; overscroll-behavior: none; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+button { -webkit-user-select: none; user-select: none; touch-action: manipulation; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--tint); outline-offset: 2px; }
+#map { position: fixed; inset: 0; background: var(--sea); }
+
+/* ---- glass button stack, top right, clear of the Dynamic Island ---- */
+.glass { background: var(--material); -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8);
+  box-shadow: var(--shadow), inset 0 0 0 .5px var(--glass-edge); }
+.stack { position: fixed; z-index: 1200; top: calc(env(safe-area-inset-top, 0px) + 10px); right: calc(env(safe-area-inset-right, 0px) + 10px);
+  display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; }
+.stack button { width: 46px; height: 46px; border: 0; background: transparent; display: grid; place-items: center; color: var(--label); }
+.stack button + button { border-top: .5px solid var(--separator); }
+.stack button:active { background: var(--fill); }
+.stack svg { width: 21px; height: 21px; }
+.desk { display: none !important; }
+@media (hover: hover) and (pointer: fine) { .stack .desk { display: grid !important; } }
+
+/* ---- the sheet ---- */
+.sheet { position: fixed; z-index: 1300; left: 0; right: 0; bottom: 0; height: var(--sheet-h, 90%);
+  border-radius: 13px 13px 0 0; display: flex; flex-direction: column; transform: translateY(var(--sheet-y, 70%));
+  transition: transform .5s var(--ease); will-change: transform; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sheet.dragging { transition: none; }
+.head { flex: none; padding: 5px max(16px, env(safe-area-inset-left, 0px)) 10px max(16px, env(safe-area-inset-right, 0px)); touch-action: none; cursor: grab; }
+.grabber { width: 36px; height: 5px; border-radius: 3px; background: var(--label-3); margin: 0 auto 9px; }
+.search { display: flex; align-items: center; gap: 8px; }
+.field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px; border-radius: 10px; background: var(--fill); cursor: text; }
+.field svg { width: 17px; height: 17px; flex: none; color: var(--label-2); }
+.field input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; font-size: 17px; padding: 0; }
+.field input::placeholder { color: var(--label-2); }
+.field input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.clear { border: 0; background: transparent; width: 22px; height: 22px; padding: 0; color: var(--label-3); display: grid; place-items: center; }
+.clear svg { width: 17px; height: 17px; color: var(--label-3); }
+.cancel { border: 0; background: transparent; color: var(--tint); padding: 8px 2px; font-size: 17px; white-space: nowrap; }
+.body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding: 0 max(16px, env(safe-area-inset-left, 0px)) 24px max(16px, env(safe-area-inset-right, 0px)); }
+
+/* home: filters as iOS controls */
+.summary { margin: 2px 2px 14px; font-size: 13px; color: var(--label-2); font-variant-numeric: tabular-nums; }
+.sec { margin: 0 0 22px; }
+.sec-title { margin: 0 0 7px 16px; font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: -.08px; color: var(--label-2); }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); padding: 2px; border-radius: 9px; background: var(--fill); position: relative; }
+.seg button { position: relative; z-index: 1; border: 0; background: transparent; height: 32px; border-radius: 7px; font-size: 13px; font-weight: 500; }
+.seg button[aria-pressed="true"] { background: var(--card); box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 3px 1px rgba(0, 0, 0, .04); font-weight: 600; }
+.group { background: var(--card); border-radius: 12px; overflow: hidden; }
+.cell { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px; position: relative; }
+.cell + .cell::before { content: ""; position: absolute; top: 0; left: 52px; right: 0; border-top: .5px solid var(--separator); }
+.cell .t { flex: 1; min-width: 0; }
+.cell .v { color: var(--label-2); font-variant-numeric: tabular-nums; font-size: 17px; }
+.dot { width: 22px; height: 22px; border-radius: 50%; flex: none; display: grid; place-items: center; }
+.dot i { width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+.switch { position: relative; width: 51px; height: 31px; flex: none; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.switch span { position: absolute; inset: 0; border-radius: 16px; background: var(--fill-2); transition: background .25s; pointer-events: none; }
+.switch span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .15), 0 3px 1px rgba(0, 0, 0, .06); transition: transform .3s var(--ease); }
+.switch input:checked + span { background: #34c759; }
+.switch input:checked + span::after { transform: translateX(20px); }
+.switch input:focus-visible + span { outline: 2px solid var(--tint); outline-offset: 2px; }
+.about { font-size: 13px; color: var(--label-2); margin: 8px 16px 0; line-height: 1.38; }
+
+/* results */
+.list { background: var(--card); border-radius: 12px; overflow: hidden; }
+.row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 16px; border: 0; background: transparent; text-align: left; position: relative; }
+.row + .row::before { content: ""; position: absolute; top: 0; left: 62px; right: 0; border-top: .5px solid var(--separator); }
+.row:active { background: var(--fill); }
+.row .glyph { width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; }
+.row .glyph svg { width: 17px; height: 17px; }
+.row .tt { flex: 1; min-width: 0; }
+.row b { display: block; font-weight: 600; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row small { display: block; font-size: 15px; color: var(--label-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.24px; }
+.empty { text-align: center; color: var(--label-2); font-size: 15px; padding: 28px 12px; }
+
+/* place card */
+.place-top { display: flex; align-items: flex-start; gap: 12px; margin: 2px 0 12px; }
+.place-top .tt { flex: 1; min-width: 0; }
+.place-top h2 { margin: 0; font-family: var(--font-display); font-size: 24px; line-height: 1.15; font-weight: 700; letter-spacing: .07px; text-wrap: balance; overflow-wrap: anywhere; }
+.place-top p { margin: 3px 0 0; font-size: 15px; color: var(--label-2); letter-spacing: -.24px; }
+.xbtn { width: 30px; height: 30px; flex: none; border-radius: 50%; border: 0; background: var(--fill); color: var(--label-2); display: grid; place-items: center; }
+.xbtn svg { width: 12px; height: 12px; }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; padding: 4px; border-radius: 10px; background: var(--fill); font-size: 13px; color: var(--label-2); }
+.pager button { width: 36px; height: 30px; border: 0; border-radius: 8px; background: var(--card); color: var(--tint); display: grid; place-items: center; }
+.pager button:disabled { color: var(--label-3); }
+.pager svg { width: 14px; height: 14px; }
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
+.actions a, .actions button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 56px; border: 0; border-radius: 12px;
+  background: var(--card); color: var(--tint); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.actions .primary { background: var(--tint); color: #fff; }
+.actions svg { width: 20px; height: 20px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 13px; font-weight: 600; color: #fff; margin: 0 0 14px; }
+.drawing { aspect-ratio: 4 / 3; max-width: 100%; border-radius: 12px; background: var(--card); display: grid; place-items: center; margin: 0 0 16px; overflow: hidden; }
+.drawing svg { width: 100%; height: 100%; }
+.drawing path { fill: var(--label); }
+.drawing .wait { font-size: 15px; color: var(--label-2); }
+.facts .cell { align-items: flex-start; padding-top: 11px; padding-bottom: 11px; }
+.facts .cell + .cell::before { left: 16px; }
+.facts .k { flex: none; width: 104px; color: var(--label-2); font-size: 15px; letter-spacing: -.24px; }
+.facts .val { flex: 1; min-width: 0; font-size: 15px; letter-spacing: -.24px; overflow-wrap: anywhere; }
+.mono { font-family: var(--mono); font-size: 13px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+
+.toast { position: fixed; z-index: 1500; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 12px); transform: translate(-50%, -12px); opacity: 0;
+  padding: 10px 16px; border-radius: 20px; font-size: 15px; font-weight: 600; transition: opacity .25s, transform .35s var(--ease); pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.boot { position: fixed; z-index: 1400; left: 50%; top: 38%; transform: translateX(-50%); padding: 12px 18px; border-radius: 14px; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+.spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--fill-2); border-top-color: var(--label-2); animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* sidebar on iPad and desktop */
+@media (min-width: 720px) {
+  .sheet { left: calc(env(safe-area-inset-left, 0px) + 16px); right: auto; top: calc(env(safe-area-inset-top, 0px) + 16px); bottom: auto; width: 380px;
+    height: auto; max-height: calc(100% - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); border-radius: 16px; transform: none !important; padding-bottom: 0; }
+  .head { cursor: default; padding-top: 14px; }
+  .grabber { display: none; }
+}
+
+/* Leaflet essentials (its stylesheet cannot load here) */
+.leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; }
+.leaflet-container { overflow: hidden; -webkit-tap-highlight-color: transparent; outline: 0; }
+.leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; }
+.leaflet-container.leaflet-touch-zoom { touch-action: pan-x pan-y; }
+.leaflet-container.leaflet-touch-drag, .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom { touch-action: none; }
+.leaflet-pane { z-index: 400; } .leaflet-overlay-pane { z-index: 400; } .leaflet-map-pane svg { z-index: 200; } .leaflet-map-pane canvas { z-index: 100; }
+.leaflet-zoom-animated { transform-origin: 0 0; }
+.leaflet-zoom-anim .leaflet-zoom-animated { transition: transform .25s cubic-bezier(0, 0, .25, 1); }
+.leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; }
+.leaflet-grab { cursor: grab; } .leaflet-dragging .leaflet-grab { cursor: grabbing; }
+.leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; }
+canvas.dots { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .sheet, .switch span::after, .toast { transition: none; } .leaflet-zoom-anim .leaflet-zoom-animated { transition: none; } }
+</style>
+
+<div id="map" role="application" aria-label="Kart over helleristningar i Norden"></div>
+
+<div class="stack glass" role="toolbar" aria-label="Kart">
+  <button type="button" id="fit" aria-label="Vis heile Norden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+  <button type="button" class="desk" id="zin" aria-label="Zoom inn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" class="desk" id="zout" aria-label="Zoom ut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+</div>
+
+<section class="sheet glass" id="sheet" aria-label="Helleristningsatlas">
+  <div class="head" id="head">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="search" id="searchbar">
+      <label class="field" for="q">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>
+        <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Søk etter stad eller kommune" aria-label="Søk etter stad eller kommune">
+        <button class="clear" type="button" id="clear" aria-label="Tøm søket" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--card)" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </label>
+      <button class="cancel" type="button" id="cancel" hidden>Avbryt</button>
+    </div>
+  </div>
+  <div class="body" id="body">
+    <div id="home">
+      <p class="summary" id="summary">Lastar …</p>
+      <div class="sec">
+        <h3 class="sec-title">Kartlag</h3>
+        <div class="seg" role="group" aria-label="Kartlag">
+          <button type="button" data-layer="all" aria-pressed="true">Alle</button>
+          <button type="button" data-layer="sites" aria-pressed="false">Felt</button>
+          <button type="button" data-layer="figs" aria-pressed="false">Figurar</button>
+        </div>
+      </div>
+      <div class="sec">
+        <h3 class="sec-title">Periode</h3>
+        <div class="group" id="periods"></div>
+      </div>
+      <div class="sec">
+        <h3 class="sec-title">Om atlaset</h3>
+        <div class="group">
+          <div class="cell"><span class="dot" style="background: var(--fill-2)"><i style="width:6px;height:6px;background:var(--label-2)"></i></span><span class="t">Registrert felt</span></div>
+          <div class="cell"><span class="dot" style="background: var(--fill-2)"><i style="width:11px;height:11px;background:var(--label);box-shadow:0 0 0 2px var(--dot-edge)"></i></span><span class="t">Teikna figur</span></div>
+          <div class="cell"><span class="dot" style="background: var(--fill-2)"><i style="width:10px;height:10px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--label-2)"></i></span><span class="t">Usikker plassering</span></div>
+        </div>
+        <p class="about">Felt frå Askeladden og Kulturminnesøk, RAÄ Fornsök og K-samsök, SHFA, Nationalmuseet og Finna. Teikningar frå Alta Museum, Unimus, SHFA og Wikimedia Commons, kvar med eiga lisens. Kystlinje: Natural Earth. Datasett v2026.W48.</p>
+      </div>
+    </div>
+    <div id="results" hidden></div>
+    <div id="place" hidden></div>
+  </div>
+</section>
+
+<div class="boot glass" id="boot"><span class="spin" aria-hidden="true"></span>Lastar kart …</div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const PER = [
+    { short: 'Steinalder', long: 'Fangstristningar · steinalder', v: '--stone' },
+    { short: 'Bronsealder', long: 'Jordbruksristningar · bronsealder', v: '--bronze' },
+    { short: 'Blanda', long: 'Blanda periodar', v: '--mixed' },
+    { short: 'Udatert', long: 'Udatert', v: '--unknown' }];
+  const COUNTRY = { NO: 'Noreg', SE: 'Sverige', DK: 'Danmark', FI: 'Finland', NON_NORDIC: 'utanfor Norden' };
+  const GEO = { site_centroid: 'Midtpunktet av lokaliteten', unverified: 'Usikker plassering', panel_exact: 'Eksakt feltpunkt' };
+  const ARCHIVE = { askeladden_kulturminnesok: 'Askeladden / Kulturminnesøk', raa_fornsok_ksamsok: 'RAÄ Fornsök / K-samsök', shfa: 'SHFA',
+    sites_denmark: 'Fund og Fortidsminder', sites_finland: 'Muinaisjäännösrekisteri', site_gazetteer: 'stadregister', unimus: 'Unimus',
+    altarockart: 'Alta Museum', wikimedia: 'Wikimedia Commons', europeana: 'Europeana', digitaltmuseum: 'DigitaltMuseum', ksamsok: 'K-samsök', zenodo_shfa: 'SHFA / Zenodo' };
+  const FAMILY = { scene_or_unclassified: 'Scene eller uklassifisert', human: 'Menneske', vessel: 'Båt', animal: 'Dyr', symbol: 'Symbol' };
+  const ICON = {
+    site: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 3-3 6 5"/><circle cx="16.5" cy="7.5" r="1.6" fill="currentColor"/></svg>',
+    fig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c3-2 13-2 16 0M7 16l-1 3M17 16l1 3M9 15V9M15 15V9M9 9h6"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+    register: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
+    focus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>' };
+  const nf = new Intl.NumberFormat(['nn-NO', 'nb-NO', 'no']);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const year = y => y == null ? '' : y < 0 ? `${nf.format(-y)} f.Kr.` : `${nf.format(y)} e.Kr.`;
+  const span = (a, b) => (a == null && b == null) ? '' : a === b ? year(a) : `${year(a)} – ${year(b)}`;
+  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+                  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const wide = () => innerWidth >= 720;
+  const state = { sites: null, figs: null, layer: store.get('atlas.layer', 'all'), per: store.get('atlas.per', [true, true, true, true]),
+                  thumbs: {}, near: [], nearIx: 0, pts: null };
+
+  // ---------------------------------------------------------------- map
+  const map = L.map('map', { zoomControl: false, attributionControl: false, minZoom: 3.5, maxZoom: 16, zoomSnap: .25, zoomDelta: .5,
+    wheelPxPerZoomLevel: 90, preferCanvas: true, maxBounds: [[52.4, -4], [72.6, 38]], maxBoundsViscosity: .9, tapTolerance: 12 });
+  map.createPane('land').style.zIndex = 250;
+  let land = null;
+  const tokens = () => { const cs = getComputedStyle(document.documentElement), g = v => cs.getPropertyValue(v).trim();
+    return { land: g('--land'), near: g('--land-near'), coast: g('--coast'), edge: g('--dot-edge'), per: PER.map(p => g(p.v)) }; };
+  let T = tokens();
+  const styleLand = f => ({ pane: 'land', stroke: true, color: T.coast, weight: f.properties.n ? .7 : .45, fillColor: f.properties.n ? T.land : T.near, fillOpacity: 1 });
+
+  const Dots = L.Layer.extend({
+    onAdd(m) { this._c = L.DomUtil.create('canvas', 'dots leaflet-zoom-hide'); m.getPanes().overlayPane.appendChild(this._c);
+      m.on('moveend zoomend resize viewreset', this.redraw, this); this.redraw(); },
+    onRemove(m) { this._c.remove(); m.off('moveend zoomend resize viewreset', this.redraw, this); },
+    redraw() {
+      if (!state.sites) return;
+      const m = this._map, size = m.getSize(), dpr = Math.min(window.devicePixelRatio || 1, 2.5), c = this._c, z = m.getZoom();
+      c.width = Math.round(size.x * dpr); c.height = Math.round(size.y * dpr); c.style.width = size.x + 'px'; c.style.height = size.y + 'px';
+      L.DomUtil.setPosition(c, m.containerPointToLayerPoint([0, 0]));
+      const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, size.x, size.y);
+      const rs = Math.max(1.3, Math.min(5, 1.3 + (z - 4) * .6)), rf = Math.max(2.6, Math.min(7.5, 2.6 + (z - 4) * .7));
+      const hit = { x: [], y: [], kind: [], ix: [] }, pad = 10;
+      const pass = (rows, kind, r) => {
+        const solid = [[], [], [], []], hollow = [[], [], [], []];
+        for (let i = 0; i < rows.length; i++) {
+          const row = rows[i]; if (!state.per[row[2]]) continue;
+          const p = m.latLngToContainerPoint([row[0], row[1]]);
+          if (p.x < -pad || p.y < -pad || p.x > size.x + pad || p.y > size.y + pad) continue;
+          ((kind === 's' && row[13] === 1) ? hollow : solid)[row[2]].push(p.x, p.y);
+          hit.x.push(p.x); hit.y.push(p.y); hit.kind.push(kind); hit.ix.push(i);
+        }
+        for (let k = 0; k < 4; k++) {
+          const a = solid[k];
+          if (a.length) { ctx.beginPath(); for (let j = 0; j < a.length; j += 2) { ctx.moveTo(a[j] + r, a[j + 1]); ctx.arc(a[j], a[j + 1], r, 0, 6.2832); }
+            ctx.globalAlpha = kind === 's' ? (z < 6 ? .62 : .88) : 1; ctx.fillStyle = T.per[k]; ctx.fill(); ctx.globalAlpha = 1;
+            if (kind === 'f') { ctx.lineWidth = z < 6 ? 1 : 1.5; ctx.strokeStyle = T.edge; ctx.stroke(); } }
+          const h = hollow[k];
+          if (h.length) { ctx.beginPath(); for (let j = 0; j < h.length; j += 2) { ctx.moveTo(h[j] + r + .6, h[j + 1]); ctx.arc(h[j], h[j + 1], r + .6, 0, 6.2832); }
+            ctx.lineWidth = 1.2; ctx.strokeStyle = T.per[k]; ctx.stroke(); }
+        }
+      };
+      if (state.layer !== 'figs') pass(state.sites.rows, 's', rs);
+      if (state.layer !== 'sites') pass(state.figs.rows, 'f', rf);
+      state.pts = hit;
+    }
+  });
+  const dots = new Dots();
+
+  // ---------------------------------------------------------------- sheet with detents
+  const sheet = $('sheet'), head = $('head'), body = $('body');
+  let detent = 'peek';
+  const vh = () => window.innerHeight;
+  const insetTop = () => { const p = document.createElement('div'); p.style.cssText = 'position:fixed;top:0;height:env(safe-area-inset-top,0px)';
+    document.body.appendChild(p); const h = p.getBoundingClientRect().height; p.remove(); return h; };
+  const sizes = () => { const full = vh() - insetTop() - 10, peek = head.offsetHeight + (parseFloat(getComputedStyle(sheet).paddingBottom) || 0) + 8;
+    return { full, peek: Math.min(peek, full), half: Math.max(peek + 140, Math.round(vh() * .47)) }; };
+  const visible = () => wide() ? 0 : sizes()[detent];
+  function setDetent(d, animate = true) {
+    detent = d; if (wide()) { sheet.style.removeProperty('--sheet-y'); return; }
+    const s = sizes(); sheet.style.setProperty('--sheet-h', s.full + 'px');
+    if (!animate) sheet.classList.add('dragging');
+    sheet.style.setProperty('--sheet-y', (s.full - s[d]) + 'px');
+    if (!animate) requestAnimationFrame(() => sheet.classList.remove('dragging'));
+  }
+  // drag the sheet by its head, snap to the detent the gesture is heading for
+  let drag = null;
+  head.addEventListener('pointerdown', e => {
+    if (wide() || e.target.closest('input, button, label')) return;
+    const s = sizes(); drag = { y0: e.clientY, t0: performance.now(), base: s.full - s[detent], s, last: e.clientY, lt: performance.now(), v: 0 };
+    sheet.classList.add('dragging'); head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener('pointermove', e => {
+    if (!drag) return; const now = performance.now();
+    drag.v = (e.clientY - drag.last) / Math.max(1, now - drag.lt); drag.last = e.clientY; drag.lt = now;
+    let y = drag.base + (e.clientY - drag.y0); const max = drag.s.full - drag.s.peek;
+    if (y < 0) y = y / 3; if (y > max) y = max + (y - max) / 3;                     // rubber band past the ends
+    sheet.style.setProperty('--sheet-y', y + 'px');
+  });
+  const endDrag = e => {
+    if (!drag) return; const s = drag.s, moved = e.clientY - drag.y0;
+    const at = drag.base + moved + drag.v * 180;                                     // where the flick is heading
+    sheet.classList.remove('dragging');
+    if (Math.abs(moved) < 4) setDetent(detent === 'peek' ? 'half' : detent === 'half' ? 'full' : 'half');   // a tap on the grabber steps up
+    else { const opts = ['full', 'half', 'peek'].map(d => [d, Math.abs((s.full - s[d]) - at)]); opts.sort((a, b) => a[1] - b[1]); setDetent(opts[0][0]); }
+    drag = null;
+  };
+  head.addEventListener('pointerup', endDrag); head.addEventListener('pointercancel', endDrag);
+  addEventListener('resize', () => setDetent(detent, false));
+
+  // ---------------------------------------------------------------- picking
+  const nearest = (cp, radius) => {
+    const h = state.pts; if (!h) return [];
+    const out = [];
+    for (let i = 0; i < h.x.length; i++) { const dx = h.x[i] - cp.x, dy = h.y[i] - cp.y, d = dx * dx + dy * dy;
+      if (d <= radius * radius) out.push([d - (h.kind[i] === 'f' ? 40 : 0), h.kind[i], h.ix[i]]); }
+    return out.sort((a, b) => a[0] - b[0]).slice(0, 12).map(([, kind, ix]) => ({ kind, ix }));
+  };
+  map.on('click', e => {
+    const hits = nearest(e.containerPoint, touch ? 22 : 12);
+    if (hits.length) { state.near = hits; state.nearIx = 0; openPlace(); }
+    else if (!$('place').hidden) closePlace();
+  });
+  if (!touch) { let queued = false;
+    map.on('mousemove', e => { if (queued) return; queued = true;
+      requestAnimationFrame(() => { queued = false; map.getContainer().style.cursor = nearest(e.containerPoint, 10).length ? 'pointer' : ''; }); }); }
+
+  // keep a chosen point in the part of the map the sheet leaves free
+  function reveal(lat, lon, zoom) {
+    const size = map.getSize(), cover = visible(), side = wide() ? 396 : 0;
+    const target = L.point(side + (size.x - side) / 2, (size.y - cover) / 2);
+    if (zoom != null && zoom !== map.getZoom()) { map.setView([lat, lon], zoom, { animate: false }); }
+    const p = map.latLngToContainerPoint([lat, lon]); map.panBy(p.subtract(target), { animate: true, duration: .45, easeLinearity: .2 });
+  }
+
+  // ---------------------------------------------------------------- views: home, results, place
+  const show = v => { ['home', 'results', 'place'].forEach(id => { $(id).hidden = id !== v; }); $('searchbar').hidden = v === 'place'; body.scrollTop = 0; };
+  const swatch = k => `var(${PER[k].v})`;
+  const urlOf = (t, pre, id) => (t[pre] || '') + (id || '');
+
+  function renderHome() {
+    const per = [0, 0, 0, 0];
+    if (state.layer !== 'figs') for (const r of state.sites.rows) per[r[2]]++;
+    if (state.layer !== 'sites') for (const r of state.figs.rows) per[r[2]]++;
+    $('periods').innerHTML = PER.map((p, k) => `<label class="cell" for="per${k}"><span class="dot" style="background:${swatch(k)}"><i></i></span>
+      <span class="t">${p.short}</span><span class="v">${nf.format(per[k])}</span>
+      <span class="switch"><input type="checkbox" id="per${k}" data-per="${k}" ${state.per[k] ? 'checked' : ''} aria-label="${esc(p.long)}"><span></span></span></label>`).join('');
+    const s = state.sites.rows.length, f = state.figs.rows.length;
+    $('summary').textContent = `${nf.format(s)} registrerte felt og ${nf.format(f)} teikna figurar i Noreg, Sverige, Danmark og Finland`;
+    document.querySelectorAll('[data-layer]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layer === state.layer)));
+  }
+  $('periods').addEventListener('change', e => { const k = e.target.dataset.per; if (k == null) return;
+    state.per[+k] = e.target.checked; store.set('atlas.per', state.per); dots.redraw(); });
+  document.querySelectorAll('[data-layer]').forEach(b => b.addEventListener('click', () => {
+    state.layer = b.dataset.layer; store.set('atlas.layer', state.layer); renderHome(); dots.redraw(); }));
+
+  function openPlace() {
+    const hit = state.near[state.nearIx], place = $('place');
+    const pager = state.near.length > 1 ? `<div class="pager"><button type="button" data-step="-1" aria-label="Førre" ${state.nearIx ? '' : 'disabled'}>${ICON.left}</button>
+      <span>${state.nearIx + 1} av ${state.near.length} postar her</span><button type="button" data-step="1" aria-label="Neste" ${state.nearIx < state.near.length - 1 ? '' : 'disabled'}>${ICON.right}</button></div>` : '';
+    const fact = (k, v) => v ? `<div class="cell"><span class="k">${k}</span><span class="val">${v}</span></div>` : '';
+    let html, lat, lon;
+    if (hit.kind === 's') {
+      const S = state.sites, r = S.rows[hit.ix], link = urlOf(S.url_prefixes, r[8], r[9]); lat = r[0]; lon = r[1];
+      const where = [S.municipalities[r[5]], S.regions[r[6]], COUNTRY[S.countries[r[3]]]].filter(Boolean).join(', ');
+      html = `<div class="place-top"><div class="tt"><h2>${esc(r[4] || 'Utan namn')}</h2><p>Registrert felt · ${esc(where)}</p></div>
+        <button class="xbtn" type="button" data-close aria-label="Lukk">${ICON.x}</button></div>${pager}
+        <span class="badge" style="background:${swatch(r[2])}">${esc(PER[r[2]].long)}</span>
+        <div class="actions">${link ? `<a class="primary" href="${esc(link)}" target="_blank" rel="noopener">${ICON.register}Registeret</a>` : ''}
+          <button type="button" data-copy="${r[0].toFixed(5)}, ${r[1].toFixed(5)}">${ICON.copy}Koordinatar</button>
+          <button type="button" data-zoom>${ICON.focus}Zoom hit</button></div>
+        <div class="group facts">
+          ${fact('Datering', esc([S.dating_texts[r[14]], span(r[11], r[12])].filter(Boolean).join(', ')))}
+          ${fact('Registrert som', esc(S.motifs[r[7]]))}
+          ${fact('Figurar', r[10] ? `${nf.format(r[10])} teikna i datasettet` : 'Ingen teikna enno')}
+          ${fact('Plassering', `${esc(GEO[S.geo_levels[r[13]]] || '')}<br><span class="mono">${r[0].toFixed(5)}° N  ${r[1].toFixed(5)}° Ø</span>`)}
+          ${fact('Kjelder', esc(S.archives[r[15]].split(', ').map(a => ARCHIVE[a] || a).join(', ')))}
+        </div>`;
+    } else {
+      const F = state.figs, r = F.rows[hit.ix], link = urlOf(F.url_prefixes, r[11], r[12]); lat = r[0]; lon = r[1];
+      const motif = (FAMILY[F.families[r[6]]] || F.families[r[6]]) + (F.motif_classes[r[7]] && F.motif_classes[r[7]] !== 'unclassified_motif' ? ' · ' + F.motif_classes[r[7]].replace(/_/g, ' ') : '');
+      const label = r[4] || '', short = label.split(' / ')[0].trim();
+      html = `<div class="place-top"><div class="tt"><h2>${esc(short || 'Utan stadnamn')}</h2><p>Teikna figur · ${esc([F.regions[r[5]], COUNTRY[F.countries[r[3]]]].filter(Boolean).join(', '))}</p></div>
+        <button class="xbtn" type="button" data-close aria-label="Lukk">${ICON.x}</button></div>${pager}
+        <span class="badge" style="background:${swatch(r[2])}">${esc(PER[r[2]].long)}</span>
+        <div class="drawing" id="drawing"><span class="wait">Lastar teikning …</span></div>
+        <div class="actions">${link ? `<a class="primary" href="${esc(link)}" target="_blank" rel="noopener">${ICON.link}Kjelda</a>` : ''}
+          <button type="button" data-copy="${r[0].toFixed(5)}, ${r[1].toFixed(5)}">${ICON.copy}Koordinatar</button>
+          <button type="button" data-zoom>${ICON.focus}Zoom hit</button></div>
+        <div class="group facts">
+          ${fact('Datering', esc(span(r[13], r[14])))}
+          ${label !== short ? fact('I kjelda', esc(label)) : ''}
+          ${fact('Motiv', esc(motif))}
+          ${fact('Arkiv', esc((ARCHIVE[F.archives[r[8]]] || F.archives[r[8]]) + (F.rights_holders[r[10]] ? ' · ' + F.rights_holders[r[10]] : '')))}
+          ${fact('Lisens', esc(F.licences[r[9]]))}
+          ${fact('Plassering', `<span class="mono">${r[0].toFixed(5)}° N  ${r[1].toFixed(5)}° Ø${r[16] ? `<br>± ${nf.format(Math.round(r[16]))} m` : ''}</span>`)}
+          ${fact('Id', `<span class="mono">${esc(r[17])}</span>`)}
+        </div>`;
+      const want = hit.ix;
+      thumb(want).then(d => { const el = $('drawing'); if (!el || state.near[state.nearIx]?.ix !== want) return;
+        el.innerHTML = d ? `<svg viewBox="-4 -4 108 108" role="img" aria-label="Teikna figur"><path fill-rule="evenodd" d="${esc(d)}"/></svg>` : '<span class="wait">Inga teikning</span>'; })
+        .catch(() => { const el = $('drawing'); if (el) el.innerHTML = '<span class="wait">Teikninga kunne ikkje lastast.</span>'; });
+    }
+    place.innerHTML = html; place.dataset.lat = lat; place.dataset.lon = lon; show('place');
+    if (!wide() && detent === 'peek') setDetent('half');
+    reveal(lat, lon);
+  }
+  function closePlace() { state.near = []; show($('q').value.trim().length >= 2 ? 'results' : 'home'); if (!wide()) setDetent('peek'); }
+  $('place').addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) return closePlace();
+    const st = e.target.closest('[data-step]'); if (st) { state.nearIx = Math.max(0, Math.min(state.near.length - 1, state.nearIx + +st.dataset.step)); return openPlace(); }
+    if (e.target.closest('[data-zoom]')) { const p = $('place'); return reveal(+p.dataset.lat, +p.dataset.lon, Math.max(map.getZoom(), 13)); }
+    const cp = e.target.closest('[data-copy]');
+    if (cp) { const text = cp.dataset.copy;
+      const done = () => toast('Koordinatar kopierte'); const fail = () => toast(text);
+      try { navigator.clipboard.writeText(text).then(done, fail); } catch { fail(); } }
+  });
+  let toastTimer = 0;
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 1800); }
+
+  async function thumb(ix) {
+    const part = Math.floor(ix / 1000);
+    if (!state.thumbs[part]) state.thumbs[part] = fetch(`thumbs-${part}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    return (await state.thumbs[part])[ix % 1000];
+  }
+
+  // ---------------------------------------------------------------- search
+  const q = $('q'), norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  let index = null;
+  q.addEventListener('focus', () => { $('cancel').hidden = false; if (!wide()) setDetent('full'); });
+  q.addEventListener('input', () => {
+    const v = norm(q.value.trim()); $('clear').hidden = !q.value;
+    if (v.length < 2) { show('home'); return; }
+    if (!index) { index = [];
+      state.sites.rows.forEach((r, i) => index.push([norm(r[4] + ' ' + state.sites.municipalities[r[5]]), 's', i]));
+      state.figs.rows.forEach((r, i) => index.push([norm(r[4] + ' ' + state.figs.regions[r[5]]), 'f', i])); }
+    const seen = new Set(), found = { s: [], f: [] };
+    for (const [text, kind, i] of index) { if (!text.includes(v) || found[kind].length >= 25) continue;
+      const r = (kind === 's' ? state.sites : state.figs).rows[i], key = kind + (r[4] || '') + (kind === 'f' ? i : r[0].toFixed(3));
+      if (seen.has(key)) continue; seen.add(key); found[kind].push(i); if (found.s.length >= 25 && found.f.length >= 25) break; }
+    const rowsOf = kind => found[kind].map(i => { const t = kind === 's' ? state.sites : state.figs, r = t.rows[i];
+      const where = kind === 's' ? [t.municipalities[r[5]], COUNTRY[t.countries[r[3]]]] : [t.regions[r[5]], COUNTRY[t.countries[r[3]]]];
+      return `<button class="row" type="button" data-kind="${kind}" data-ix="${i}"><span class="glyph" style="background:${swatch(r[2])}">${kind === 's' ? ICON.site : ICON.fig}</span>
+        <span class="tt"><b>${esc(r[4] || 'Utan namn')}</b><small>${esc(where.filter(Boolean).join(', '))}</small></span></button>`; }).join('');
+    const section = (kind, title) => found[kind].length ? `<div class="sec"><h3 class="sec-title">${title}</h3><div class="list">${rowsOf(kind)}</div></div>` : '';
+    $('results').innerHTML = (found.s.length || found.f.length) ? section('s', 'Felt') + section('f', 'Teikna figurar')
+      : `<p class="empty">Ingen treff på «${esc(q.value.trim())}»</p>`;
+    show('results');
+  });
+  $('clear').addEventListener('click', () => { q.value = ''; $('clear').hidden = true; show('home'); q.focus(); });
+  $('cancel').addEventListener('click', () => { q.value = ''; q.blur(); $('clear').hidden = true; $('cancel').hidden = true; show('home'); if (!wide()) setDetent('peek'); });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') { const first = $('results').querySelector('.row'); if (first) first.click(); } });
+  $('results').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return;
+    q.blur(); $('cancel').hidden = true; const kind = b.dataset.kind, ix = +b.dataset.ix, r = (kind === 's' ? state.sites : state.figs).rows[ix];
+    state.near = [{ kind, ix }]; state.nearIx = 0; map.setView([r[0], r[1]], Math.max(map.getZoom(), 12), { animate: false });
+    setDetent('half'); openPlace(); });
+
+  // ---------------------------------------------------------------- buttons, theme, keyboard
+  const NORDEN = [[54.6, 4.6], [71.2, 31.2]];
+  const fitAll = (animate = true) => { const pad = wide() ? { paddingTopLeft: [412, 20], paddingBottomRight: [20, 20] }
+    : { paddingTopLeft: [12, insetTop() + 12], paddingBottomRight: [12, sizes().peek + 12] }; map.fitBounds(NORDEN, { ...pad, animate }); };
+  $('fit').addEventListener('click', () => fitAll());
+  $('zin').addEventListener('click', () => map.zoomIn(.5)); $('zout').addEventListener('click', () => map.zoomOut(.5));
+  const restyle = () => { T = tokens(); if (land) land.setStyle(styleLand); dots.redraw(); };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
+  new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('place').hidden) closePlace(); else if (document.activeElement === q) $('cancel').click(); } });
+
+  // ---------------------------------------------------------------- start
+  setDetent('peek', false);
+  fitAll(false);
+  const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
+  Promise.all([get('outline.json'), get('sites.json'), get('figures.json')]).then(([outline, sites, figs]) => {
+    land = L.geoJSON(outline, { pane: 'land', interactive: false, style: styleLand }).addTo(map);
+    state.sites = sites; state.figs = figs; renderHome(); dots.addTo(map); $('boot').hidden = true; setDetent(detent, false);
+  }).catch(err => { $('boot').innerHTML = 'Kartdata kunne ikkje lastast. Last sida på nytt.'; console.error(err); });
+})();
+</script>
