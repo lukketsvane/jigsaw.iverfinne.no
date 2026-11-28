@@ -47,6 +47,11 @@ function track(node) {
   return node;
 }
 
+function resolveColor(col, fallback) {
+  if (!col) return fallback;
+  return typeof col === "string" ? (C[col] || fallback) : col;
+}
+
 function addText(parent, str, opts = {}) {
   const {
     family = "IBM Plex Sans",
@@ -62,7 +67,7 @@ function addText(parent, str, opts = {}) {
   if (name) t.name = name;
   t.fontName = { family, style };
   t.fontSize = size;
-  t.fills = [{ type: "SOLID", color }];
+  t.fills = [{ type: "SOLID", color: resolveColor(color, C.ink) }];
   if (lh) t.lineHeight = lh;
   if (ls) t.letterSpacing = ls;
   parent.appendChild(t);
@@ -99,9 +104,9 @@ function makeCard(parent, name, opts = {}) {
   }));
   f.primaryAxisAlignItems = "MIN";
   f.counterAxisAlignItems = "MIN";
-  f.fills = [{ type: "SOLID", color: bg }];
+  f.fills = [{ type: "SOLID", color: resolveColor(bg, C.cardBg) }];
   if (border) {
-    f.strokes = [{ type: "SOLID", color: border }];
+    f.strokes = [{ type: "SOLID", color: resolveColor(border, C.border) }];
     f.strokeWeight = 1;
     f.strokeAlign = "INSIDE";
   }
@@ -119,6 +124,8 @@ function makeCard(parent, name, opts = {}) {
 }
 
 function makeBadge(parent, label, fgColor, bgColor) {
+  const fg = resolveColor(fgColor, C.ink);
+  const bg = resolveColor(bgColor, C.subtleBg);
   const b = track(figma.createAutoLayout("HORIZONTAL", {
     name: "Badge/" + label,
     paddingTop: 4,
@@ -129,7 +136,7 @@ function makeBadge(parent, label, fgColor, bgColor) {
   }));
   b.primaryAxisAlignItems = "CENTER";
   b.counterAxisAlignItems = "CENTER";
-  b.fills = [{ type: "SOLID", color: bgColor }];
+  b.fills = [{ type: "SOLID", color: bg }];
   b.cornerRadius = 999;
   parent.appendChild(b);
   b.layoutSizingHorizontal = "HUG";
@@ -138,7 +145,7 @@ function makeBadge(parent, label, fgColor, bgColor) {
     family: "IBM Plex Mono",
     style: "Medium",
     size: 11,
-    color: fgColor,
+    color: fg,
     lh: { value: 14, unit: "PIXELS" }
   });
   return b;
@@ -350,7 +357,7 @@ function addKeyValCard(parent, title, rows, colWidth, badge = null) {
   return card;
 }
 
-const DATA = {"kicker": "COMMERCIAL 750-PIECE PRODUCTION & CONSOLIDATION", "subtitle": "Verified 750-piece figurative birch plywood puzzle partition (0 filler cells, 0 Alta NC-SA), packaging & seam test alignment, and unified self-contained helleristninger/ release.", "gate_badge": "GEOMETRY PASS \u00b7 1 TIP > 6MM", "gate_fg": "amber", "gate_bg": "amberTint", "release_badge": "WAVE 1 \u00b7 PRE-CONSOLIDATION", "kpis": [{"label": "PIECE COUNT", "value": "750", "note": "100% figurative \u00b7 0 filler cells", "accent": "ink"}, {"label": "BOARD DIMENSIONS", "value": "970.6 \u00d7 680.4", "note": "mm \u00b7 area 438,190 mm\u00b2", "accent": "fjord"}, {"label": "360\u00b0 LOCK MARGIN", "value": "3.42 mm", "note": "gate >= 3.0 mm \u00b7 0 unlocked", "accent": "pine"}, {"label": "WORST TIP LOSS", "value": "6.42 mm", "note": "1 piece > 6.0 mm gate", "accent": "amber"}, {"label": "MEAN SILHOUETTE IoU", "value": "0.721", "note": "mean fidelity 0.767", "accent": "pine"}], "gate_rows": [{"k": "Kerf 0.10\u20130.25 mm Pass", "v": "750 / 750 PASS", "color": "pine"}, {"k": "Min Neck >= 3.0 mm (all kerfs)", "v": "750 / 750 PASS", "color": "pine"}, {"k": "Min Segment >= 0.05 mm", "v": "0.06037 mm PASS", "color": "pine"}, {"k": "360\u00b0 Translation Lock (>=3.0 mm)", "v": "3.4219 mm (0 unlocked)", "color": "pine"}, {"k": "Seam Test Samples Generated", "v": "6 clusters (3-piece)", "color": "fjord"}, {"k": "Box / A5 Booklet Cavity Spec", "v": "285 x 215 x 88 mm (birch 3-4 mm)"}], "rights_rows": [{"k": "Commercial-OK Source Pool", "v": "750 / 750 (0 Alta NC-SA)", "color": "pine"}, {"k": "Non-ShareAlike (CC BY / PD / CC0)", "v": "639 pieces (85.2%)"}, {"k": "ShareAlike (Unimus CC BY-SA 4.0)", "v": "111 pieces (14.8%)", "color": "amber"}, {"k": "Unknown Creator Records", "v": "0 (6 excluded)", "color": "pine"}, {"k": "Release v2026.W48 Manifest", "v": "Pending Wave 2 release manifest", "color": "amber"}, {"k": "Seam & Packaging Artifacts", "v": "production-audit + 6 seam SVGs", "color": "fjord"}], "dirs": [{"name": "helleristninger/sources/", "desc": "Verified non-paint archival plates & SHA-256 manifests (+ quarantine)"}, {"name": "helleristninger/metadata/", "desc": "site_gazetteer.json, literature.json, chronology & coverage reports"}, {"name": "helleristninger/scientific_record/", "desc": "Multi-layer SVGs (#figures, #cup_marks, #cracks, #uncertain) + figures.jsonl"}, {"name": "helleristninger/qa/", "desc": "Independent Method A/B dual-trace IoU QA, overlays & disagreements.jsonl"}, {"name": "helleristninger/science/", "desc": "analyze_corpus.py, statistical findings_v2026.W48.md & publication figures"}, {"name": "helleristninger/releases/v2026.W48/", "desc": "RELEASE_MANIFEST.json (SHA-256), CITATION.cff, datapackage.json"}, {"name": "helleristninger/puzzle_750/", "desc": "Locked 750-piece production cut files, audits & fidelity metrics"}, {"name": "helleristninger/commercial_pack/", "desc": "Seam test samples, rights inventory & packaging alignment"}]};
+const DATA = {"kicker": "COMMERCIAL 750-PIECE PRODUCTION & CONSOLIDATION", "subtitle": "Verified 750-piece figurative birch plywood puzzle partition (0 filler cells, 0 Alta NC-SA), packaging & seam test alignment, and unified self-contained helleristninger/ release.", "gate_badge": "ALL DIGITAL GATES PASS", "gate_fg": "pine", "gate_bg": "pineTint", "release_badge": "WAVE 1 \u00b7 PRE-CONSOLIDATION", "kpis": [{"label": "PIECE COUNT", "value": "750", "note": "100% figurative \u00b7 0 filler cells", "accent": "ink"}, {"label": "BOARD DIMENSIONS", "value": "970.6 \u00d7 680.4", "note": "mm \u00b7 area 438,190 mm\u00b2", "accent": "fjord"}, {"label": "360\u00b0 LOCK MARGIN", "value": "3.42 mm", "note": "gate >= 3.0 mm \u00b7 0 unlocked", "accent": "pine"}, {"label": "WORST TIP LOSS", "value": "5.93 mm", "note": "0 piece > 6.0 mm gate", "accent": "pine"}, {"label": "MEAN SILHOUETTE IoU", "value": "0.721", "note": "mean fidelity 0.767", "accent": "pine"}], "gate_rows": [{"k": "Kerf 0.10\u20130.25 mm Pass", "v": "750 / 750 PASS", "color": "pine"}, {"k": "Min Neck >= 3.0 mm (all kerfs)", "v": "750 / 750 PASS", "color": "pine"}, {"k": "Min Segment >= 0.05 mm", "v": "0.06037 mm PASS", "color": "pine"}, {"k": "360\u00b0 Translation Lock (>=3.0 mm)", "v": "3.4219 mm (0 unlocked)", "color": "pine"}, {"k": "Seam Test Samples Generated", "v": "6 clusters (3-piece)", "color": "fjord"}, {"k": "Box / A5 Booklet Cavity Spec", "v": "285 x 215 x 88 mm (birch 3-4 mm)"}], "rights_rows": [{"k": "Commercial-OK Source Pool", "v": "750 / 750 (0 Alta NC-SA)", "color": "pine"}, {"k": "Non-ShareAlike (CC BY / PD / CC0)", "v": "639 pieces (85.2%)"}, {"k": "ShareAlike (Unimus CC BY-SA 4.0)", "v": "111 pieces (14.8%)", "color": "amber"}, {"k": "Unknown Creator Records", "v": "0 (6 excluded)", "color": "pine"}, {"k": "Release v2026.W48 Manifest", "v": "Pending Wave 2 release manifest", "color": "amber"}, {"k": "Seam & Packaging Artifacts", "v": "production-audit + 6 seam SVGs", "color": "fjord"}], "dirs": [{"name": "helleristninger/sources/", "desc": "Verified non-paint archival plates & SHA-256 manifests (+ quarantine)"}, {"name": "helleristninger/metadata/", "desc": "site_gazetteer.json, literature.json, chronology & coverage reports"}, {"name": "helleristninger/scientific_record/", "desc": "Multi-layer SVGs (#figures, #cup_marks, #cracks, #uncertain) + figures.jsonl"}, {"name": "helleristninger/qa/", "desc": "Independent Method A/B dual-trace IoU QA, overlays & disagreements.jsonl"}, {"name": "helleristninger/science/", "desc": "analyze_corpus.py, statistical findings_v2026.W48.md & publication figures"}, {"name": "helleristninger/releases/v2026.W48/", "desc": "RELEASE_MANIFEST.json (SHA-256), CITATION.cff, datapackage.json"}, {"name": "helleristninger/puzzle_750/", "desc": "Locked 750-piece production cut files, audits & fidelity metrics"}, {"name": "helleristninger/commercial_pack/", "desc": "Seam test samples, rights inventory & packaging alignment"}]};
 const { section, root } = createEditorialSection("Helleristning 750 — Production & Consolidation", 5770, -546, 1400);
 
 addSectionHeader(

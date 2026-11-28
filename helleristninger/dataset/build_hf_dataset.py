@@ -622,10 +622,14 @@ def _consolidate_sites(
             raw_rec=rec,
         ))
 
-    # 4. Nordic Neighbours site files (Denmark / Finland / Europeana) if present
+    # 4. Nordic Neighbours site files & manifest (Denmark / Finland / Europeana) if present
     nn_dir = base_dir / "sources" / "nordic_neighbours"
     if nn_dir.is_dir():
-        for sp in sorted(nn_dir.glob("*sites*.jsonl")):
+        nn_files = sorted(nn_dir.glob("*sites*.jsonl"))
+        nn_mf = nn_dir / "manifest.jsonl"
+        if nn_mf.is_file():
+            nn_files.append(nn_mf)
+        for sp in nn_files:
             for rec in _load_jsonl(sp):
                 sid = _clean_str(rec.get("site_id") or rec.get("id") or rec.get("source_id"))
                 site_name = _clean_str(rec.get("site") or rec.get("site_name") or rec.get("title"))
@@ -633,10 +637,12 @@ def _consolidate_sites(
                 if not sid and not site_name:
                     continue
                 lat, lon, prec_str, c_prov = _extract_coords(rec)
-                uid = f"{country.lower()}:{sid or _norm_name(site_name)}"
+                # For manifest records without explicit site_id, key by normalized site name so multiple photos merge per site
+                canon = _clean_str(rec.get("site_id")) or _norm_name(site_name) or sid
+                uid = f"{country.lower()}:{canon}"
                 _register_site(_make_site_entry(
                     uid=uid,
-                    site_panel_id=_clean_str(rec.get("site_panel_id")) or sid or None,
+                    site_panel_id=_clean_str(rec.get("site_panel_id") or rec.get("site_id")) or None,
                     site_name=site_name or uid,
                     parish_or_kommune=_clean_str(rec.get("municipality") or rec.get("parish")),
                     region_or_fylke=_clean_str(rec.get("region")),
@@ -652,9 +658,84 @@ def _consolidate_sites(
                     motif_summary=_clean_str(rec.get("subtype") or rec.get("site_type") or rec.get("motifs")),
                     archives=[_clean_str(rec.get("source_archive"), sp.stem)],
                     source_url=_clean_str(rec.get("source_url") or rec.get("url")),
+                    source_record_count=1 if sp.name == "manifest.jsonl" else 0,
                     alias_keys=[f"{country.lower()}:{_norm_name(site_name)}"],
                     raw_rec=rec,
                 ))
+
+    # 4b. Unimus full catalog (NO) — enriches Askeladden sites & adds geolocated museum sites
+    uni_cat = base_dir / "sources" / "unimus_full" / "catalog_all.jsonl"
+    for rec in _load_jsonl(uni_cat):
+        ask = _clean_str(rec.get("askeladden_id"))
+        site_name = _clean_str(rec.get("site"))
+        lat, lon, prec_str, c_prov = _extract_coords(rec)
+        if not ask and (lat is None or lon is None):
+            continue
+        aliases = [
+            f"askeladden:{ask}" if ask else "",
+            f"no:{_norm_name(site_name)}" if site_name else "",
+        ]
+        matched_uid = next((alias_to_uid[a] for a in aliases if a and a in alias_to_uid), None)
+        uid = matched_uid or (f"askeladden:{ask}" if ask else f"unimus:{_norm_name(site_name)}")
+        _register_site(_make_site_entry(
+            uid=uid,
+            site_panel_id=f"Askeladden:{ask}" if ask else None,
+            site_name=site_name or uid,
+            parish_or_kommune=_clean_str(rec.get("municipality")),
+            region_or_fylke=_clean_str(rec.get("county")),
+            country="NO",
+            lat=lat,
+            lon=lon,
+            precision_str=prec_str or "unimus_record",
+            coord_source=c_prov or "unimus_portal",
+            period_hint="",
+            dating_text=_clean_str(rec.get("datering")),
+            dateringsmetode="",
+            elevation_m=None,
+            motif_summary=_clean_str(rec.get("motif")),
+            archives=["unimus"],
+            source_url="",
+            askeladden_id=ask or None,
+            source_record_count=1,
+            alias_keys=aliases,
+            raw_rec=rec,
+        ))
+
+    # 4c. Wikimedia full catalog — adds geolocated Nordic/Baltic rock-art sites
+    wm_cat = base_dir / "sources" / "wikimedia_full" / "catalog_all.jsonl"
+    for rec in _load_jsonl(wm_cat):
+        lat, lon, prec_str, c_prov = _extract_coords(rec)
+        if lat is None or lon is None:
+            continue
+        country = _clean_str(rec.get("country"), "NORDIC").upper()
+        site_name = _clean_str(rec.get("site") or rec.get("title"))
+        if not site_name:
+            continue
+        aliases = [f"{country.lower()}:{_norm_name(site_name)}"]
+        matched_uid = alias_to_uid.get(aliases[0])
+        uid = matched_uid or f"wm:{country.lower()}:{_norm_name(site_name)}"
+        _register_site(_make_site_entry(
+            uid=uid,
+            site_panel_id=None,
+            site_name=site_name,
+            parish_or_kommune="",
+            region_or_fylke=_clean_str(rec.get("region")),
+            country=country,
+            lat=lat,
+            lon=lon,
+            precision_str=prec_str or "wikimedia_page_coordinates",
+            coord_source=c_prov or "wikimedia_commons",
+            period_hint=_clean_str(rec.get("period")),
+            dating_text="",
+            dateringsmetode=_clean_str(rec.get("dating_method")),
+            elevation_m=_clean_float(rec.get("elevation_m_asl")),
+            motif_summary=", ".join(str(m) for m in (rec.get("motif_hints") or [])[:6]),
+            archives=["wikimedia"],
+            source_url=_clean_str(rec.get("source_url")),
+            source_record_count=1,
+            alias_keys=aliases,
+            raw_rec=rec,
+        ))
 
     # 5. Baseline verified site_gazetteer.json
     gaz_path = base_dir / "metadata" / "site_gazetteer.json"

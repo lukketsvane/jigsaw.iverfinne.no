@@ -14,7 +14,7 @@
 |---|---|---|
 | **Product Title (NO / EN)** | *Helleristningar — 750 brikkers trepuslespel* / *Nordic Rock Art — 750-Piece Wooden Jigsaw* | Align exact typography & brand voice with Figma `Northern` concept (`node-id=299-65`) |
 | **Piece Count** | **750 pieces** | 100% figurative helleristning silhouettes (0 filler cells, 0 Alta NC-SA) |
-| **Assembled Board Dimensions** | **971.6 × 656.5 mm** | Footprint area `442,301.2 mm²` (`~589.7 mm²/piece`) |
+| **Assembled Board Dimensions** | **970.6 × 680.4 mm** | Footprint area `438,190.3 mm²` (`~584.3 mm²/piece`) |
 | **Outline Style** | Organic / edge-extended rock-art silhouette perimeter (verified gapless planar partition, 750 pieces) | Border motifs preserved without straight-frame amputation |
 | **Material Spec** | Nordic/Finnish Birch Plywood (`3.0 mm` or `4.0 mm`), Grade B/BB | REACH Annex XVII Entry 77 (`≤ 0.062 mg/m³`), Non-RU/BY origin, FSC/PEFC CoC |
 | **Recommended Age Grade** | **14+ (Adult / Collector Puzzle)** | Exempt from Toy Safety Directive 2009/48/EC (>500 pieces); **DO NOT print CE mark** |
@@ -23,12 +23,12 @@
 
 ## 2. Box Volume, Weight & Inner Packaging Engineering
 
-Calculated from actual puzzle wood area (`442,301 mm²`, birch plywood density `~680 kg/m³`, loose-piece packing factor `2.25×` inside a drawstring linen/cotton pouch):
+Calculated from actual puzzle wood area (`438,190 mm²`, birch plywood density `~680 kg/m³`, loose-piece packing factor `2.25×` inside a drawstring linen/cotton pouch):
 
 | Plywood Thickness | Solid Wood Mass | Estimated Loose Piece Volume | Recommended Internal Box Cavity | Box Cavity Volume | Est. Total Gross Weight (Wood + Box + Pouch + Booklet) |
 |---|---:|---:|---|---:|---:|
-| **3.0 mm** | ~902 g | ~2,986 cm³ | `285 × 215 × 88 mm` | 5,392 cm³ | **~1,322 g** (`1.32 kg`) |
-| **4.0 mm** | ~1,203 g | ~3,981 cm³ | `285 × 215 × 88 mm` (or `295 × 220 × 95 mm` for extra headspace) | 5,392 cm³ | **~1,623 g** (`1.62 kg`) |
+| **3.0 mm** | ~894 g | ~2,958 cm³ | `285 × 215 × 88 mm` | 5,392 cm³ | **~1,314 g** (`1.31 kg`) |
+| **4.0 mm** | ~1,192 g | ~3,944 cm³ | `285 × 215 × 88 mm` (or `295 × 220 × 95 mm` for extra headspace) | 5,392 cm³ | **~1,612 g** (`1.61 kg`) |
 
 ### Structural Alignment with Figma `GK5-modul-2 · Northern` (`node-id=299-65`)
 - **Nordic Tactile Presentation:** Two-piece rigid telescope box (uncoated matte FSC kraft/stone-toned paper wrap over 2.0 mm greyboard, embossed or ochre-foil rock-art emblem matching the *Northern* Scandinavian design direction).
@@ -60,7 +60,7 @@ Place the following structured label block cleanly on the bottom/back panel of t
 ```text
 ------------------------------------------------------------------------
 HELLERISTNINGAR — 750-PIECE WOODEN JIGSAW PUZZLE (14+)
-Dimensions: 972 × 657 mm  |  Material: Nordic Birch Plywood (FSC/PEFC)
+Dimensions: 971 × 680 mm  |  Material: Nordic Birch Plywood (FSC/PEFC)
 SKU / Batch: HELL-750-ED01-B2026-__  |  Made in: [Country of Manufacture]
 
 [NO] ADVARSEL: Inneholder små deler. Kvelningsfare — ikke egnet for barn
@@ -90,7 +90,7 @@ Packaging Disposal / Kildesortering:
 
 ## 5. Pre-Print Sign-Off Gates
 
-- [x] Sync final locked assembled dimensions from `runs/helleristning-750/partition.json` (locked: **971.6 × 656.5 mm**, `442,301.2 mm²`, 750 pieces).
+- [x] Sync final locked assembled dimensions from `runs/helleristning-750/partition.json` (locked: **970.6 × 680.4 mm**, `438,190.3 mm²`, 750 pieces).
 - [ ] Confirm final birch plywood thickness (`3.0 mm` vs. `4.0 mm`) from physical calibration coupon testing and lock box depth (`88 mm` vs. `95 mm`).
 - [ ] Close ShareAlike & PD-term legal gates in [`rights-inventory.md`](./rights-inventory.md) before typesetting the booklet.
 - [ ] Complete all 6 safety gates (`SAF-01..SAF-06`) in [`eu-norway-safety-provisional-review.md`](./eu-norway-safety-provisional-review.md) and populate Producer / EU Responsible Person / Batch fields.

@@ -47,6 +47,11 @@ function track(node) {
   return node;
 }
 
+function resolveColor(col, fallback) {
+  if (!col) return fallback;
+  return typeof col === "string" ? (C[col] || fallback) : col;
+}
+
 function addText(parent, str, opts = {}) {
   const {
     family = "IBM Plex Sans",
@@ -62,7 +67,7 @@ function addText(parent, str, opts = {}) {
   if (name) t.name = name;
   t.fontName = { family, style };
   t.fontSize = size;
-  t.fills = [{ type: "SOLID", color }];
+  t.fills = [{ type: "SOLID", color: resolveColor(color, C.ink) }];
   if (lh) t.lineHeight = lh;
   if (ls) t.letterSpacing = ls;
   parent.appendChild(t);
@@ -99,9 +104,9 @@ function makeCard(parent, name, opts = {}) {
   }));
   f.primaryAxisAlignItems = "MIN";
   f.counterAxisAlignItems = "MIN";
-  f.fills = [{ type: "SOLID", color: bg }];
+  f.fills = [{ type: "SOLID", color: resolveColor(bg, C.cardBg) }];
   if (border) {
-    f.strokes = [{ type: "SOLID", color: border }];
+    f.strokes = [{ type: "SOLID", color: resolveColor(border, C.border) }];
     f.strokeWeight = 1;
     f.strokeAlign = "INSIDE";
   }
@@ -119,6 +124,8 @@ function makeCard(parent, name, opts = {}) {
 }
 
 function makeBadge(parent, label, fgColor, bgColor) {
+  const fg = resolveColor(fgColor, C.ink);
+  const bg = resolveColor(bgColor, C.subtleBg);
   const b = track(figma.createAutoLayout("HORIZONTAL", {
     name: "Badge/" + label,
     paddingTop: 4,
@@ -129,7 +136,7 @@ function makeBadge(parent, label, fgColor, bgColor) {
   }));
   b.primaryAxisAlignItems = "CENTER";
   b.counterAxisAlignItems = "CENTER";
-  b.fills = [{ type: "SOLID", color: bgColor }];
+  b.fills = [{ type: "SOLID", color: bg }];
   b.cornerRadius = 999;
   parent.appendChild(b);
   b.layoutSizingHorizontal = "HUG";
@@ -138,7 +145,7 @@ function makeBadge(parent, label, fgColor, bgColor) {
     family: "IBM Plex Mono",
     style: "Medium",
     size: 11,
-    color: fgColor,
+    color: fg,
     lh: { value: 14, unit: "PIXELS" }
   });
   return b;

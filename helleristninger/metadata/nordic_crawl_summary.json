@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0.0",
+  "chronology_engine": {
+    "module": "helleristninger/metadata/chronology.py",
+    "bibliography_file": "helleristninger/metadata/chronology_bibliography.json",
+    "bibliography_sources_count": 20,
+    "valid_dating_methods": [
+      "radiocarbon_14c",
+      "shoreline_displacement",
+      "stratigraphic",
+      "typological_stylistic",
+      "composite_archival",
+      "unknown"
+    ],
+    "all_manifest_records_evaluated": 4882,
+    "all_manifest_records_dated": 4840,
+    "all_manifest_dated_pct": 99.14,
+    "all_manifest_dating_methods": {
+      "shoreline_displacement": 2560,
+      "typological_stylistic": 1963,
+      "unknown": 42,
+      "radiocarbon_14c": 257,
+      "stratigraphic": 32,
+      "composite_archival": 28
+    }
+  },
+  "wikimedia_full": {
+    "catalog_all": {
+      "total": 4290,
+      "traceable": 0,
+      "quarantined_painted_photo": 0,
+      "geolocated_epsg4326": 1818,
+      "dated": 4235,
+      "by_country": {
+        "SE": 2827,
+        "NO": 1054,
+        "FI": 129,
+        "DK": 50,
+        "RU": 230
+      },
+      "by_archive": {
+        "wikimedia": 4290
+      },
+      "by_media_type": {
+        "photo_other": 4163,
+        "bw_tracing": 105,
+        "rubbing_frottage": 4,
+        "svg_vector": 15,
+        "painted_photo": 3
+      },
+      "by_dating_method": {
+        "radiocarbon_14c": 74,
+        "typological_stylistic": 1231,
+        "shoreline_displacement": 2896,
+        "unknown": 55,
+        "stratigraphic": 30,
+        "composite_archival": 4
+      },
+      "by_license": {
+        "CC BY-SA 3.0": 1293,
+        "CC BY-SA 4.0": 882,
+        "CC0 1.0": 156,
+        "CC BY 2.5": 1272,
+        "CC BY 2.0": 47,
+        "CC BY 3.0": 59,
+        "Public domain": 258,
+        "CC BY-SA 2.5": 10,
+        "CC BY 4.0": 82,
+        "CC BY-SA 2.0": 179,
+        "CC BY-SA 3.0 de": 1,
+        "CC BY-SA 3.0 no": 40,
+        "CC BY-SA 3.0 igo": 5,
+        "CC BY-SA 2.0 de": 6
+      }
+    },
+    "manifest": {
+      "total": 145,
+      "traceable": 16,
+      "quarantined_painted_photo": 59,
+      "geolocated_epsg4326": 124,
+      "dated": 143,
+      "by_country": {
+        "DK": 1,
+        "FI": 8,
+        "NO": 118,
+        "RU": 4,
+        "SE": 14
+      },
+      "by_archive": {
+        "wikimedia": 145
+      },
+      "by_media_type": {
+        "painted_photo": 59,
+        "photo_other": 70,
+        "svg_vector": 5,
+        "bw_tracing": 10,
+        "rubbing_frottage": 1
+      },
+      "by_dating_method": {
+        "typological_stylistic": 10,
+        "shoreline_displacement": 132,
+        "unknown": 2,
+        "radiocarbon_14c": 1
+      },
+      "by_license": {
+        "CC BY-SA 3.0": 116,
+        "Public domain": 15,
+        "CC BY-SA 4.0": 5,
+        "CC0 1.0": 3,
+        "CC BY 2.5": 5,
+        "CC BY 2.0": 1
+      }
+    },
+    "sha256_integrity": {
+      "verified_ok": 145,
+      "sha256_mismatch": 0,
+      "missing_files": 0
+    }
+  },
+  "nordic_neighbours": {
+    "sites_finland": {
+      "total": 207,
+      "geolocated_epsg4326": 207,
+      "dated": 207,
+      "by_dating_method": {
+        "typological_stylistic": 107,
+        "shoreline_displacement": 8,
+        "composite_archival": 92
+      }
+    },
+    "sites_denmark": {
+      "total": 290,
+      "geolocated_epsg4326": 290,
+      "dated": 290,
+      "by_dating_method": {
+        "typological_stylistic": 290
+      }
+    },
+    "manifest": {
+      "total": 519,
+      "traceable": 7,
+      "quarantined_painted_photo": 130,
+      "geolocated_epsg4326": 490,
+      "dated": 519,
+      "by_country": {
+        "DK": 275,
+        "FI": 235,
+        "NO": 2,
+        "SE": 7
+      },
+      "by_archive": {
+        "kuas_europeana": 270,
+        "nationalmuseet": 6,
+        "museovirasto_europeana": 235,
+        "europeana": 8
+      },
+      "by_media_type": {
+        "photo_other": 382,
+        "painted_photo": 130,
+        "bw_tracing": 7
+      },
+      "by_dating_method": {
+        "typological_stylistic": 473,
+        "composite_archival": 27,
+        "shoreline_displacement": 19
+      },
+      "by_license": {
+        "Public Domain Mark 1.0": 97,
+        "CC0 1.0": 179,
+        "CC BY-SA 4.0": 8,
+        "CC BY 4.0": 235
+      }
+    },
+    "sha256_integrity": {
+      "verified_ok": 519,
+      "sha256_mismatch": 0,
+      "missing_files": 0
+    },
+    "finna_api_note": "api.finna.fi returns HTTP 403 Cloudflare anti-bot challenge (never bypassed); Museovirasto GeoServer WFS + Europeana CC BY 4.0 harvested instead."
+  },
+  "deduplication_across_all_source_manifests": {
+    "manifests_scanned": [
+      "alta_expansion",
+      "alta_full",
+      "askeladden_kulturminnesok",
+      "dimu_no",
+      "dimu_se",
+      "ksamsok_dimu_expansion",
+      "nordic_archives",
+      "nordic_neighbours",
+      "norway_archives",
+      "raa_fornsok_ksamsok",
+      "shfa_expansion",
+      "shfa_full",
+      "unimus_expansion",
+      "unimus_full",
+      "wikimedia",
+      "wikimedia_full"
+    ],
+    "total_records_across_all_manifests": 4882,
+    "duplicate_sha256_count": 0,
+    "duplicate_source_id_count": 0
+  }
+}
