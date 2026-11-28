@@ -6,11 +6,15 @@ on:
     paths:
       - "web/sound-in-pieces/**"
       - "web/fossilnet/index.html"
+      - "pathnet/decoder.json"
+      - "pathnet/reference.json"
       - ".github/workflows/studio-validation.yml"
   pull_request:
     paths:
       - "web/sound-in-pieces/**"
       - "web/fossilnet/index.html"
+      - "pathnet/decoder.json"
+      - "pathnet/reference.json"
       - ".github/workflows/studio-validation.yml"
   workflow_dispatch:
 
@@ -40,7 +44,11 @@ jobs:
           cache-dependency-path: web/sound-in-pieces/src/package-lock.json
       - name: Check static build and local asset references
         run: python build.py --check
-      - name: Run static build tests
+      - name: Install decoder validation dependency
+        run: python -m pip install numpy==1.26.4
+      - name: Validate committed browser decoder and quantization
+        run: python pathnet_export.py --check
+      - name: Run static build and decoder tests
         run: python -m unittest discover -s . -p 'test_*.py'
       - name: Verify offline behavior with simulated service worker
         run: node --test test_service_worker.mjs

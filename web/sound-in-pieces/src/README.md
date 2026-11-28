@@ -35,7 +35,7 @@ node --test test_service_worker.mjs
 python build.py --check
 ```
 
-The repository's Studio validation workflow also installs locked npm dependencies and verifies that rebuilding the hero does not change its committed JavaScript bundle. These are offline static and simulated service-worker tests, not an end-to-end browser or deployment test.
+The Python tests require NumPy 1.26.4 for decoder validation. Use `python pathnet_export.py --check` to verify the exact committed browser decoder and its actual float16 weights against the full source decoder on 67 deterministic latent samples. The repository's Studio validation workflow also installs locked npm dependencies and verifies that rebuilding the hero does not change its committed JavaScript bundle. These are offline static and simulated service-worker tests, not an end-to-end browser or deployment test.
 
 The live cut follows the three-stage Seed 22 sequence on the homepage. It uses the designer's PathNet model to generate silhouettes, pack them and trace shared seams. Tap for a new layout or drag sideways to reshape the cut.
 
