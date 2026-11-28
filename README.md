@@ -2,6 +2,8 @@
 
 Whole-piece neural SVG geometry and constrained puzzle composition for laser cutting.
 
+[Repository maintenance and verification](docs/REPOSITORY_MAINTENANCE.md) · [Nordic rock-art archive](helleristninger/README.md)
+
 ## Formverk custom jigsaw workshop
 
 Run `.\.venv\Scripts\python.exe -m dendrite_engine serve` from the repository root and open [Formverk Studio](http://127.0.0.1:8765/). Design a board from a photograph or a generated print, place fixed figures and cut letters, and export registered front and reverse artwork alongside the cutting paths. The same engine runs from the command line. [Feature inventory, algorithms and usage](resources/nervous-system/feature-inventory.md)

@@ -55,7 +55,7 @@ configs:
 
 Production-grade open scientific dataset of Nordic prehistoric rock carvings (*helleristninger* / *hällristningar*) spanning Norway, Sweden, Denmark, and Finland (`9000 BCE – 500 CE`), combining:
 
-1. **Multi-layer true-scale SVG figure tracings** (`figures`, **26,260** traced figures; `#figures`, `#cup_marks`, `#cracks`, `#uncertain`, `#scale_bar`).
+1. **Multi-layer SVG figure tracings (not scale-calibrated)** (`figures`, **26,260** traced figures; `#figures`, `#cup_marks`, `#cracks`, `#uncertain`, `#scale_bar`).
 2. **Consolidated geolocated site & panel register** (`sites`, **27,136** sites/panels across Askeladden/Kulturminnesøk, RAÄ/Fornsök/SHFA, Nationalmuseet, and Finna/Europeana).
 3. **SHA-256 verified archival manifest index** (`sources`, **7,007** archival records with strict `painted_photo` quarantine).
 4. **Independent >=5% stratified dual-trace QA** (`dual_trace_qa`, **1,314** evaluated figures comparing Sauvola/local-gradient vs Otsu/morphological marching-squares).
