@@ -73,7 +73,8 @@ def build_puzzle(
     weakest_count: int = 123,
 ) -> dict:
     t0 = time.perf_counter()
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=False)
     log_lines: list[str] = []
 
     def log(msg: str) -> None:

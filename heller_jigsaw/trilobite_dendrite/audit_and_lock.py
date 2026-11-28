@@ -9,7 +9,6 @@ from __future__ import annotations
 import math
 import time
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import cv2
@@ -208,11 +207,19 @@ def sparse_translation_audit(
 ) -> Dict[str, Any]:
     """Sparse O(E) finite-motion translation interlock audit (exact parity with audit.translation_audit).
 
-    Uses `shapely.prepare` + progressive active-direction skipping (since cumulative blocking is
-    monotonic across increasing distances) + ThreadPoolExecutor for ~15x speedup with 0 approximation.
+    Uses prepared geometry and progressive active-direction skipping. Directions
+    are paired with their exact opposites; the sampled displacement grid must
+    therefore have an even number of directions and increasing distances.
     """
     t0 = time.perf_counter()
     n = partition.num_pieces
+    if n < 1 or not isinstance(ndir, int) or ndir < 2 or ndir % 2:
+        raise ValueError("Translation audit requires a nonempty partition and an even direction count >= 2")
+    if (not distances or any(not math.isfinite(d) or d <= 0 for d in distances)
+            or any(b <= a for a, b in zip(distances, distances[1:]))):
+        raise ValueError("Translation distances must be finite, positive and strictly increasing")
+    if not math.isfinite(kerf) or kerf < 0:
+        raise ValueError("Kerf must be finite and nonnegative")
     polys = [f.polygon.buffer(-kerf * 0.5, quad_segs=8) for f in partition.faces]
     if any(p.geom_type != "Polygon" or not p.is_valid for p in polys):
         raise ValueError("Kerf breaks a piece during translation audit")
@@ -1317,6 +1324,8 @@ def run_full_750_audit(
     """Run all geometry, kerf/neck, tip, 360-deg sparse lock, finite-motion, rigid-motion, and fidelity audits."""
     t0 = time.perf_counter()
     n = partition.num_pieces
+    if n < 1 or not (len(motifs) == len(placed_silhouettes) == len(poses) == n):
+        raise ValueError("Partition, motifs, placed silhouettes and poses must have matching nonzero counts")
 
     # 1. Motif fidelity across ALL 750 pieces (trilobites + helleristninger)
     trilo_ious: List[float] = []
@@ -1395,7 +1404,9 @@ def run_full_750_audit(
 
     hard_gates = {
         "geometry_all_hard_gates": bool(val_report["all_hard_gates_passed"]),
-        "exact_750_pieces": n == len(motifs),
+        "exact_requested_piece_count": n == len(motifs),
+        "exact_750_pieces": n == 750,
+        "minimum_100_trilobites": len(trilo_ious) >= 100,
         "zero_anonymous_filler": filler == 0,
         "zero_alta_nc_sa": alta_nc == 0,
         "zero_synthetic_vae": synth_vae == 0,
@@ -1406,6 +1417,10 @@ def run_full_750_audit(
         "zero_thin_tips_over_6mm": tip_audit["pieces_tip_loss_over_6mm"] == 0,
         "lock_margin_ge_3mm": lock_res["lock_margin_mm"] >= 3.0 and lock_res["unlocked_directions_at_3mm"] == 0,
         "finite_motion_blocked_within_3mm": bool(trans_res["all_proper_groups_blocked_within_3mm"]),
+        "sampled_rigid_motion_blocked": (
+            rigid_res["pieces_with_rotation_4deg_or_more"] == 0
+            and rigid_res["pieces_with_translation_3mm"] == 0
+        ),
         "engraving_clearance_ge_1_5mm": bool(engrave_audit["all_passed"]),
     }
 

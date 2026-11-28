@@ -635,11 +635,38 @@ def render_contact_sheet_subset(
 # Complete Bundle Export Entrypoint
 # ---------------------------------------------------------------------------
 
+def write_audit_inputs(path: Path, motifs: Sequence[PuzzleMotif],
+                       placed_silhouettes: Sequence[Polygon],
+                       poses: Sequence[Dict[str, float]]) -> None:
+    """Persist exact pre-partition motif targets for independent future audits."""
+    if not (len(motifs) == len(placed_silhouettes) == len(poses)) or not motifs:
+        raise ValueError("Audit inputs require matching nonempty motif, silhouette and pose inventories")
+    entries = []
+    for fid, (motif, placed, pose) in enumerate(zip(motifs, placed_silhouettes, poses)):
+        local = motif.polygon_local
+        if any(p.geom_type != "Polygon" or not p.is_valid or p.interiors or p.is_empty
+               for p in (local, placed)):
+            raise ValueError(f"Invalid source motif target: {fid}")
+        entries.append({
+            "face_id": fid, "asset_id": motif.asset_id, "kind": motif.kind,
+            "family": motif.family, "motif_class": motif.motif_class,
+            "target_area_mm2": float(motif.target_area_mm2),
+            "local_polygon": [list(x) for x in local.exterior.coords],
+            "placed_polygon": [list(x) for x in placed.exterior.coords],
+            "pose": {key: float(pose[key]) for key in ("cx", "cy", "angle_rad", "scale")},
+            "local_engraving": [[list(x) for x in line] for line in motif.engrave_paths_local],
+        })
+    payload = {"schema_version": 1, "units": "mm", "entries": entries}
+    with path.open("x", encoding="utf-8") as file:
+        json.dump(payload, file, indent=2, allow_nan=False)
+
+
 def export_dendrite_trilobite_bundle(
     out_dir: str | Path,
     partition: PlanarPartition,
     motifs: Sequence[PuzzleMotif],
     placed_silhouettes: Sequence[Polygon],
+    poses: Sequence[Dict[str, float]],
     engrave_by_face: Dict[int, List[Polyline]],
     engrave_audit: Dict[str, Any],
     rights_summary: Dict[str, Any],
@@ -650,8 +677,10 @@ def export_dendrite_trilobite_bundle(
 ) -> Dict[str, Any]:
     """Export all laser SVGs, JSON audits, per-piece files, and high-res visual QA renders."""
     out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=False)
     pieces_dir = out_dir / "pieces"
-    pieces_dir.mkdir(parents=True, exist_ok=True)
+    pieces_dir.mkdir()
+    write_audit_inputs(out_dir / "audit-inputs.json", motifs, placed_silhouettes, poses)
 
     # 1. Authoritative SVGs (strictly separated cut.svg, engrave.svg, production.svg)
     write_outline_svg(partition.outline, out_dir / "outline.svg")

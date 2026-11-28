@@ -8,6 +8,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -17,7 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from heller_jigsaw.data.corpus import resolve_recorded_path
 from heller_jigsaw.geometry.partition import extract_partition_from_labels
+from heller_jigsaw.scale750.lock_repair import rebalance_area_ratio
 from heller_jigsaw.trilobite_dendrite.audit_and_lock import (
     build_and_audit_trilobite_engraving,
     clean_partition_micro_segments,
@@ -43,15 +46,26 @@ def build_puzzle(
     pack_steps: int = 300,
     dendrite_steps: int = 220,
     allow_share_alike: bool = False,
+    catalog_path: Path = ROOT / "helleristninger" / "jigsaw_corpus" / "processed" / "catalog.json",
 ) -> dict:
     """Run the full 7-stage GPU build, dendritic evolution, locking, audit, and export pipeline."""
+    out_dir = Path(out_dir)
+    if out_dir.exists():
+        raise FileExistsError(f"Refusing to overwrite an existing puzzle run: {out_dir}")
+    if n_pieces < 2 or not 1 <= n_trilobites < n_pieces:
+        raise ValueError("Expected at least two pieces and both trilobite and rock-art motifs")
+    catalog_path = resolve_recorded_path(catalog_path)
+    if catalog_path.is_dir():
+        catalog_path = catalog_path / "catalog.json"
+    with catalog_path.open("rb") as file:
+        catalog_hash = hashlib.file_digest(file, "sha256").hexdigest()
     t_start = time.perf_counter()
     log = lambda msg: print(msg, flush=True)
     log(f"=== Building {n_pieces}-Piece Dendrite + Trilobites ({n_trilobites}) + Helleristninger ({n_pieces - n_trilobites}) ===")
 
     # Stage 1: Curate commercial-clean all-figurative motifs (0 Alta NC-SA, 0 filler!)
     motifs, rights_summary = curate_750_motifs(
-        catalog_path=ROOT / "helleristninger" / "jigsaw_corpus" / "processed" / "catalog.json",
+        catalog_path=catalog_path,
         n_total=n_pieces,
         n_trilobites=n_trilobites,
         seed=seed,
@@ -159,6 +173,14 @@ def build_puzzle(
         )
         lock_report["post_repair_relock"] = lock_report2
     partition = clean_partition_micro_segments(partition, min_seg_mm=0.06)
+    # A thin-tip-only repair can still fail the independent area ratio gate.
+    # Reuse the guarded scale750 rebalancer against the actual placed targets.
+    partition, area_repairs = rebalance_area_ratio(
+        partition, composed.placed_silhouettes, max_ratio=3.95,
+        min_neck_mm=3.0, max_tip_mm=5.95, preserve_lock_mm=3.1,
+        max_iters=16, log=log,
+    )
+    partition = clean_partition_micro_segments(partition, min_seg_mm=0.06)
 
     # Stage 6: Map & verify strictly inset (>= 1.50 mm) trilobite anatomical engraving + Full 750-pc Audit
     engrave_by_face, engrave_audit = build_and_audit_trilobite_engraving(
@@ -182,6 +204,9 @@ def build_puzzle(
     )
 
     # Stage 7: Dual-layer SVG export, independent SVG re-import check, and high-res visual renders
+    with catalog_path.open("rb") as file:
+        if hashlib.file_digest(file, "sha256").hexdigest() != catalog_hash:
+            raise RuntimeError("Source catalog changed during puzzle generation")
     config_payload = {
         "edition": "dendrite-trilobite-750",
         "num_pieces": n_pieces,
@@ -197,6 +222,10 @@ def build_puzzle(
         "pre_repair": pre_repair,
         "lock_report": lock_report,
         "post_repair": post_repair,
+        "area_repairs": area_repairs,
+        "source_catalog": str(catalog_path),
+        "source_catalog_sha256": catalog_hash,
+        "audit_inputs": "audit-inputs.json",
         "total_build_seconds": round(time.perf_counter() - t_start, 2),
     }
 
@@ -205,6 +234,7 @@ def build_puzzle(
         partition=partition,
         motifs=motifs,
         placed_silhouettes=composed.placed_silhouettes,
+        poses=composed.poses,
         engrave_by_face=engrave_by_face,
         engrave_audit=engrave_audit,
         rights_summary=rights_summary,
@@ -219,7 +249,7 @@ def build_puzzle(
     return final_audit
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(description="Build 750-Piece Dendrite + Trilobites + Helleristninger Jigsaw")
     parser.add_argument("--pieces", type=int, default=750)
     parser.add_argument("--trilobites", type=int, default=150)
@@ -231,10 +261,11 @@ def main() -> None:
     parser.add_argument("--pack-steps", type=int, default=300)
     parser.add_argument("--dendrite-steps", type=int, default=220)
     parser.add_argument("--allow-share-alike", action="store_true")
+    parser.add_argument("--catalog", type=Path, default=ROOT / "helleristninger" / "jigsaw_corpus" / "processed" / "catalog.json")
     parser.add_argument("--output", type=Path, default=ROOT / "runs" / "dendrite-trilobite-750")
     args = parser.parse_args()
 
-    build_puzzle(
+    audit = build_puzzle(
         out_dir=args.output,
         n_pieces=args.pieces,
         n_trilobites=args.trilobites,
@@ -246,8 +277,10 @@ def main() -> None:
         pack_steps=args.pack_steps,
         dendrite_steps=args.dendrite_steps,
         allow_share_alike=args.allow_share_alike,
+        catalog_path=args.catalog,
     )
+    return 0 if audit["all_production_gates_passed"] else 2
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

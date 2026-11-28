@@ -372,11 +372,10 @@ def validate_partition(
     mean_area = float(np.mean(areas))
     area_ratio = (max_area / min_area) if min_area > 0 else float("inf")
     area_floor = min(cfg.min_area_mm2, mean_area * cfg.min_area_fraction_of_mean)
-    no_slivers_ok = (
-        min_area >= area_floor
-        and area_ratio <= cfg.max_area_ratio
-        and len(tiny_segment_edges) == 0
-    )
+    area_floor_ok = min_area >= area_floor
+    area_ratio_ok = area_ratio <= cfg.max_area_ratio
+    segment_length_ok = len(tiny_segment_edges) == 0
+    no_slivers_ok = area_floor_ok and area_ratio_ok and segment_length_ok
 
     # 7. Fabrication kerf & conservative neck erosion check
     fab_per_piece: List[Dict[str, Any]] = []
@@ -434,6 +433,9 @@ def validate_partition(
         "no_overlaps": no_overlaps,
         "planar_edge_incidence": edge_incidence_ok,
         "no_slivers_or_tiny_segments": no_slivers_ok,
+        "piece_area_floor": area_floor_ok,
+        "piece_area_ratio": area_ratio_ok,
+        "minimum_segment_length": segment_length_ok,
         "kerf_erosion_survival": kerf_ok,
         "neck_thickness_survival": neck_ok,
         "interlocking_pass": interlocking_ok,
@@ -480,6 +482,8 @@ def validate_partition(
             "max_piece_area_mm2": round(max_area, 3),
             "mean_piece_area_mm2": round(mean_area, 3),
             "area_ratio_max_min": round(area_ratio, 4) if math.isfinite(area_ratio) else None,
+            "area_ratio_limit": cfg.max_area_ratio,
+            "effective_area_floor_mm2": round(area_floor, 4),
             "mean_edge_tortuosity": round(mean_tortuosity, 4),
             "mean_edge_deviation_mm": round(mean_max_dev, 3),
             "interlocked_edge_fraction": round(interlocked_edge_frac, 4),
@@ -494,6 +498,10 @@ def validate_partition(
             "self_intersecting_edges": self_intersecting_edges,
             "duplicate_or_crossing_edges": duplicate_or_crossing_edges,
             "tiny_segment_edges": tiny_segment_edges,
+            "faces_below_area_floor": [f.face_id for f in faces if f.area_mm2 < area_floor],
+            "faces_below_ratio_target": [f.face_id for f in faces if f.area_mm2 < max_area / cfg.max_area_ratio],
+            "smallest_face_id": min(faces, key=lambda f: f.area_mm2).face_id if faces else None,
+            "largest_face_id": max(faces, key=lambda f: f.area_mm2).face_id if faces else None,
             "kerf_failed_faces": kerf_failed,
             "neck_failed_faces": neck_failed,
         },

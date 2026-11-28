@@ -36,11 +36,14 @@ initialization failure observed on Shadow. If native DLL loading still fails,
 fix the local environment rather than skipping ML tests. Generated scripts
 under `runs/` are not collected by default; run them explicitly when needed.
 
-The 750-piece dendrite/trilobite production bundle on Shadow remains blocked:
-its recorded audit reports two tips above the 6 mm limit (pieces 541 and 441,
-7.6048 and 7.4849 mm respectively). This is an experimental run, not a passed
-release. The production assertion stays strict; repair and re-audit the actual
-geometry in a new run before considering manufacture.
+The original 750-piece dendrite/trilobite production bundle on Shadow remains
+blocked: its recorded audit reports two tips above the 6 mm limit (pieces 541
+and 441, 7.6048 and 7.4849 mm respectively), and a max/min area ratio of 5.4277
+against a limit of 4.0. The independent geometry gate now distinguishes the
+area ratio, area floor and minimum segment length rather than hiding them
+behind a combined sliver gate. See [snapshot repair and audit](DENDRITE_REPAIR.md)
+for the non-destructive candidate workflow. The production assertion stays
+strict; a candidate preflight is not approval for manufacture.
 
 Frozen releases preserve their original byte sequence through `.gitattributes`.
 Do not normalize line endings or regenerate their manifest as part of routine

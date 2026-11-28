@@ -220,6 +220,8 @@ def build_edition(
         "logo_to_median_glyph_ratio": round(logo_area / median_glyph_area, 3),
         "max_to_min_area_ratio": round(max(areas) / min(areas), 3),
         "quality_all_hard_gates_passed": bool(quality["all_hard_gates_passed"]),
+        "quality_gate_count": len(quality["gates"]),
+        "quality_gates_passed": sum(bool(v) for v in quality["gates"].values()),
         "production_lock_margin_mm": prod_audit["lock_margin_mm"],
         "strict_lock_margin_mm": strict_audit["assembly_lock_margin_mm"],
         "strict_pieces_failing_any": strict_audit["pieces_failing_any"],
@@ -253,14 +255,14 @@ def build_edition(
 ## Digital Fabrication & Interlocking Audit Summary
 | Check | Result | Target |
 |---|---|---|
-| `heller_jigsaw` hard gates (`quality.json`) | **{"PASS" if summary["quality_all_hard_gates_passed"] else "FAIL"}** (`17/17`) | All pass |
+| `heller_jigsaw` hard gates (`quality.json`) | **{"PASS" if summary["quality_all_hard_gates_passed"] else "FAIL"}** (`{summary["quality_gates_passed"]}/{summary["quality_gate_count"]}`) | All pass |
 | SVG re-import faces / coverage error / duplicates | `{strict_audit["pieces"]}/{pieces}` / `{strict_audit["coverage_error_mm2"]}` mm² / `{strict_audit["duplicate_segments"]}` | Exact N / `0.0` / `0` |
 | Kerf erosion `0.10–0.25 mm` (`audit_field` & `heller_jigsaw`) | `0` failures (`100/100` pass) | `0` failures |
 | Strict `audit_field` 2.5 mm / 3.0 mm neck failures | `{strict_audit["neck_2_5mm_failures"]}` / `{strict_audit["neck_3mm_failures"]}` | `0` / `0` |
 | Strict `audit_field` tips > 3.0 mm (worst reach) | `{strict_audit["tips_over_3mm"]}` (`{strict_audit["worst_tip_reach_mm"]:.2f} mm`) | `0` (`<= 3.0 mm`) |
 | `heller_jigsaw` thin-feature tips > 3 mm / > 6 mm (worst) | `{thin_audit["pieces_tip_loss_over_3mm"]}` / `{thin_audit["pieces_tip_loss_over_6mm"]}` (`{thin_audit["worst_tip_loss_mm"]:.2f} mm`) | `0` / `0` (`<= 3.0 mm`) |
 | Frameless assembly lock margin (`audit_field` / `production-audit`) | **`{strict_audit["assembly_lock_margin_mm"]:.4f} mm`** / **`{prod_audit["lock_margin_mm"]:.4f} mm`** | `>= 3.5 mm` |
-| Finite-motion translation audit (`0.25 mm` kerf, 1–3 mm) | `0` unblocked dirs @ 3 mm (`{finite_audit["unblocked_directions_by_distance"]}`) | `0` @ 3 mm |
+| Finite-motion translation audit (`0.25 mm` kerf, 1–3 mm) | `{finite_audit["unblocked_directions_by_distance"].get("3.0", "not measured")}` unblocked dirs @ 3 mm (`{finite_audit["unblocked_directions_by_distance"]}`) | `0` @ 3 mm |
 | Rigid-motion screen (`rot >= 4°` / `trans >= 3 mm`) | `{rigid_audit["pieces_with_rotation_4deg_or_more"]}` / `{rigid_audit["pieces_with_translation_3mm"]}` | `0` / `0` |
 | Silhouette fidelity (mean / min aligned IoU; mean fidelity) | `{summary["mean_aligned_iou"]:.4f}` / `{summary["min_aligned_iou"]:.4f}`; `{summary["mean_fidelity"]:.4f}` | High recognition |
 
