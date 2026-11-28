@@ -1,0 +1,2318 @@
+{
+  "schema_version": 1,
+  "orientation_convention": "positive clockwise in SVG coordinates",
+  "archive_policy": "archival scientific SVGs unchanged; display orientation overrides only",
+  "reviewed_collection_size": 4005,
+  "corrections": [
+    {
+      "figure_id": "hr_5da67b2637fa_006",
+      "category": "human",
+      "clockwise_degrees": -90,
+      "figma_component_id": "139:27",
+      "figma_vector_id": "139:26",
+      "original_dimensions": [
+        42.400001525878906,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        42.40000200000001
+      ],
+      "path_count": 1,
+      "vertex_count": 112,
+      "original_sha256": "91f127a0177d10705c36d7e994205a4c0c42d06cf7b76a9e96553cfaed00e47d",
+      "corrected_sha256": "1704629aed8d104720d7f3bdccd0c9a05e6e053ce3be8eba8649f9cc41217a40",
+      "original_svg": "original_svg/hr_5da67b2637fa_006.svg",
+      "corrected_svg": "svg/hr_5da67b2637fa_006.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_c50a8099c3de_007",
+      "category": "human",
+      "clockwise_degrees": -90,
+      "figma_component_id": "139:35",
+      "figma_vector_id": "139:34",
+      "original_dimensions": [
+        35.5,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        35.49999999999999
+      ],
+      "path_count": 1,
+      "vertex_count": 143,
+      "original_sha256": "52a3ca1ddf4ef3907566818e65647b014f4ac42477d772999947658f93d282d8",
+      "corrected_sha256": "d53fa31880fd628ae4cacc67de2c0531e7e53c67f8baa3631e6ceeced9586331",
+      "original_svg": "original_svg/hr_c50a8099c3de_007.svg",
+      "corrected_svg": "svg/hr_c50a8099c3de_007.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_8e9665770efa_003",
+      "category": "human",
+      "clockwise_degrees": 90,
+      "figma_component_id": "139:37",
+      "figma_vector_id": "139:36",
+      "original_dimensions": [
+        43,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        42.99999999999999
+      ],
+      "path_count": 1,
+      "vertex_count": 118,
+      "original_sha256": "a7d788b1ea5786278d0b8b9c96c8f6f39451680cdfc65e20003d6051c7ad7ad5",
+      "corrected_sha256": "b02cb8a3d619deba159e2b830dbdff4db9def0e0d94b3080f33af6e69259d36d",
+      "original_svg": "original_svg/hr_8e9665770efa_003.svg",
+      "corrected_svg": "svg/hr_8e9665770efa_003.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_b171b8bf5672_000",
+      "category": "human",
+      "clockwise_degrees": 90,
+      "figma_component_id": "140:7",
+      "figma_vector_id": "140:6",
+      "original_dimensions": [
+        24.700000762939453,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        24.700001
+      ],
+      "path_count": 1,
+      "vertex_count": 144,
+      "original_sha256": "63717ac997df5604cc966bdb6cc6c0b0bc53bc41b5f3efd0dd14ec3aa2d4f7dc",
+      "corrected_sha256": "55c5a7b1f9ef31f4be3b723ceb04b81d71bc449bd873bcb74716388ba36f2bc0",
+      "original_svg": "original_svg/hr_b171b8bf5672_000.svg",
+      "corrected_svg": "svg/hr_b171b8bf5672_000.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_6db2290e6d10_007",
+      "category": "human",
+      "clockwise_degrees": -60,
+      "figma_component_id": "140:21",
+      "figma_vector_id": "140:20",
+      "original_dimensions": [
+        45.599998474121094,
+        80
+      ],
+      "corrected_dimensions": [
+        85.43203130275508,
+        25.313912303261255
+      ],
+      "path_count": 1,
+      "vertex_count": 91,
+      "original_sha256": "a38b58d9e5b7447fa2efbccd0feaf598a582d39894e8db277912e4b47a7715d1",
+      "corrected_sha256": "ce581a01c0d8a70fd0a0265b5fd3ef9280917b93cb57a8d623f7cc5a01c4fe90",
+      "original_svg": "original_svg/hr_6db2290e6d10_007.svg",
+      "corrected_svg": "svg/hr_6db2290e6d10_007.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_8ad51af48f07_005",
+      "category": "human",
+      "clockwise_degrees": -90,
+      "figma_component_id": "140:27",
+      "figma_vector_id": "140:26",
+      "original_dimensions": [
+        21.799999237060547,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        21.799999
+      ],
+      "path_count": 1,
+      "vertex_count": 108,
+      "original_sha256": "3183fb0546cd5c346b69b1d90ab8cc51d16f6f032aa7a2ababdcbdacc5dc3ad0",
+      "corrected_sha256": "129dba627ca896985e31d5a08bf7dbe6f0fd06734c00c8ec26a0608873cdc0f3",
+      "original_svg": "original_svg/hr_8ad51af48f07_005.svg",
+      "corrected_svg": "svg/hr_8ad51af48f07_005.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_0fff40f04a6f_003",
+      "category": "human",
+      "clockwise_degrees": 90,
+      "figma_component_id": "141:51",
+      "figma_vector_id": "141:50",
+      "original_dimensions": [
+        46.900001525878906,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        46.900002
+      ],
+      "path_count": 1,
+      "vertex_count": 94,
+      "original_sha256": "913b489b2f54f779f8ae4f2d9b8bb9a1ac4e18f385ae736731b27a2d750b2a96",
+      "corrected_sha256": "451c58ccf2e13a88a789a848e7a68991a0d892b24df87904446316c21e86501b",
+      "original_svg": "original_svg/hr_0fff40f04a6f_003.svg",
+      "corrected_svg": "svg/hr_0fff40f04a6f_003.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_06cebcc3c787_012",
+      "category": "human",
+      "clockwise_degrees": -65,
+      "figma_component_id": "142:15",
+      "figma_vector_id": "142:14",
+      "original_dimensions": [
+        51.79999923706055,
+        80
+      ],
+      "corrected_dimensions": [
+        90.25923248483483,
+        26.120947638579352
+      ],
+      "path_count": 1,
+      "vertex_count": 148,
+      "original_sha256": "b84ef1fce7a72d1961f1cfac8118dcd19d328fc05f9d651e52cdaaf3fbf20c9a",
+      "corrected_sha256": "de75180d47ec93a5739ef56df543ff0f6d6de2e1c029a87d9ad2adacf7498bbd",
+      "original_svg": "original_svg/hr_06cebcc3c787_012.svg",
+      "corrected_svg": "svg/hr_06cebcc3c787_012.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_6db2290e6d10_003",
+      "category": "human",
+      "clockwise_degrees": -115,
+      "figma_component_id": "142:21",
+      "figma_vector_id": "142:20",
+      "original_dimensions": [
+        38.29999923706055,
+        80
+      ],
+      "corrected_dimensions": [
+        83.70400689906053,
+        23.598954941398993
+      ],
+      "path_count": 1,
+      "vertex_count": 87,
+      "original_sha256": "10d4d85e8709c4bef34fae79a903a6d25ecfc7e3c22559576550bc77c9e0b7d9",
+      "corrected_sha256": "f075320ccc1110c2490305fcc402fbd04fa81064a4f42db6896b5028119041bd",
+      "original_svg": "original_svg/hr_6db2290e6d10_003.svg",
+      "corrected_svg": "svg/hr_6db2290e6d10_003.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_ea8c0fef4b95_003",
+      "category": "human",
+      "clockwise_degrees": 90,
+      "figma_component_id": "142:33",
+      "figma_vector_id": "142:32",
+      "original_dimensions": [
+        36.5,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        36.5
+      ],
+      "path_count": 1,
+      "vertex_count": 107,
+      "original_sha256": "0843931106a107ee863429bfa333a426f59c5ec57fb536b1374c41d116a44aaa",
+      "corrected_sha256": "42fb4b070a698388bc79023d56b5a3ca78a0aa58ea833aa060373e2051e89953",
+      "original_svg": "original_svg/hr_ea8c0fef4b95_003.svg",
+      "corrected_svg": "svg/hr_ea8c0fef4b95_003.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_93d86ba2ae99_008",
+      "category": "human",
+      "clockwise_degrees": 90,
+      "figma_component_id": "142:35",
+      "figma_vector_id": "142:34",
+      "original_dimensions": [
+        31.399999618530273,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        31.4
+      ],
+      "path_count": 1,
+      "vertex_count": 74,
+      "original_sha256": "e30ef65a9fb0801290b1b455de81c03dccf18b0c1d27f62873b124eb8437ff9e",
+      "corrected_sha256": "7d946b2b7fff74966a19f37b568c0075a5001028877277e0ade085ba5f1d8188",
+      "original_svg": "original_svg/hr_93d86ba2ae99_008.svg",
+      "corrected_svg": "svg/hr_93d86ba2ae99_008.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_7108c5b5d677_006",
+      "category": "human",
+      "clockwise_degrees": -120,
+      "figma_component_id": "143:5",
+      "figma_vector_id": "143:4",
+      "original_dimensions": [
+        41.70000076293945,
+        80
+      ],
+      "corrected_dimensions": [
+        86.0820318027551,
+        23.671796135749883
+      ],
+      "path_count": 1,
+      "vertex_count": 92,
+      "original_sha256": "51f3722f5a28b2c2e25a8815650c6b0271212d0cf4318bb3f372d975bc0fa766",
+      "corrected_sha256": "c977616276b9d8ccd7fbb634cc7f880d293328def0f96f4ddbbe24c67145ffc5",
+      "original_svg": "original_svg/hr_7108c5b5d677_006.svg",
+      "corrected_svg": "svg/hr_7108c5b5d677_006.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_7d87597b9fe6_004",
+      "category": "human",
+      "clockwise_degrees": 90,
+      "figma_component_id": "143:7",
+      "figma_vector_id": "143:6",
+      "original_dimensions": [
+        32.599998474121094,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        32.59999800000001
+      ],
+      "path_count": 1,
+      "vertex_count": 205,
+      "original_sha256": "8a318a74ac70bf19e06293f857a7079f64167f6384722449db5b7dd1fb2aceab",
+      "corrected_sha256": "9cfc06f9951ceaa57bf52a56b840e0f2e5d12caf5a748225055e3ff4a7889fad",
+      "original_svg": "original_svg/hr_7d87597b9fe6_004.svg",
+      "corrected_svg": "svg/hr_7d87597b9fe6_004.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_9dda640ff6d1_007",
+      "category": "human",
+      "clockwise_degrees": 60,
+      "figma_component_id": "143:15",
+      "figma_vector_id": "143:14",
+      "original_dimensions": [
+        43.29999923706055,
+        80
+      ],
+      "corrected_dimensions": [
+        79.77414847026644,
+        32.890639527624536
+      ],
+      "path_count": 1,
+      "vertex_count": 117,
+      "original_sha256": "3fb49f5afb4c0a3fcc9f3795d50443af3b98e5b39ccfe64f19963bded72f4cce",
+      "corrected_sha256": "fe047e9aed29918824578c7cd41668ad57a33a43823633b773cf614e174232e5",
+      "original_svg": "original_svg/hr_9dda640ff6d1_007.svg",
+      "corrected_svg": "svg/hr_9dda640ff6d1_007.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_e744bd945496_010",
+      "category": "human",
+      "clockwise_degrees": -90,
+      "figma_component_id": "143:23",
+      "figma_vector_id": "143:22",
+      "original_dimensions": [
+        20.799999237060547,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        20.799999000000003
+      ],
+      "path_count": 1,
+      "vertex_count": 96,
+      "original_sha256": "588882fe381cafc0c3a1a956b6bdd6aebfb1783b4adcbeab09d303a0b76caf9a",
+      "corrected_sha256": "9533251dfac66a92c4c3a01fdd27f1716a57f36adc63e9d6eb59cbc4ff10cf6d",
+      "original_svg": "original_svg/hr_e744bd945496_010.svg",
+      "corrected_svg": "svg/hr_e744bd945496_010.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_04c98a6f32b5_004",
+      "category": "human",
+      "clockwise_degrees": -70,
+      "figma_component_id": "144:39",
+      "figma_vector_id": "144:38",
+      "original_dimensions": [
+        37.599998474121094,
+        80
+      ],
+      "corrected_dimensions": [
+        85.2992062473326,
+        17.66170839137812
+      ],
+      "path_count": 1,
+      "vertex_count": 107,
+      "original_sha256": "a0a7f85f2a42b2b364a7c16cc05e42a955a418942ee1a3f3a69bd8eb2087ffe8",
+      "corrected_sha256": "5c6b01ad17f14413039e378b43fb7f95bc2fe5b86e7aa0912211c95fc0417179",
+      "original_svg": "original_svg/hr_04c98a6f32b5_004.svg",
+      "corrected_svg": "svg/hr_04c98a6f32b5_004.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_93d86ba2ae99_012",
+      "category": "human",
+      "clockwise_degrees": 90,
+      "figma_component_id": "144:41",
+      "figma_vector_id": "144:40",
+      "original_dimensions": [
+        36.5,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        36.5
+      ],
+      "path_count": 1,
+      "vertex_count": 40,
+      "original_sha256": "a8fe226ae6c5f5f428e561b4bb9adaa0d32e432f3b09be753685bb38bd00fd66",
+      "corrected_sha256": "f5562da6a25ccba74ea155e76a2623da634e5f65d906bcf1770c30203a3ed9ea",
+      "original_svg": "original_svg/hr_93d86ba2ae99_012.svg",
+      "corrected_svg": "svg/hr_93d86ba2ae99_012.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_64a6c4e7f671_004",
+      "category": "human",
+      "clockwise_degrees": 90,
+      "figma_component_id": "145:9",
+      "figma_vector_id": "145:8",
+      "original_dimensions": [
+        36.900001525878906,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        36.900002
+      ],
+      "path_count": 1,
+      "vertex_count": 80,
+      "original_sha256": "d85036497d9a33ece544c699e29adac6336884b84e8df3a949addb9b518cf0d5",
+      "corrected_sha256": "b96aee47025ae3528bf1825c7b8e350bbccb0c1e4f1bc4477412c9c8fd2d9dac",
+      "original_svg": "original_svg/hr_64a6c4e7f671_004.svg",
+      "corrected_svg": "svg/hr_64a6c4e7f671_004.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_06eff8809a6f_004",
+      "category": "human",
+      "clockwise_degrees": 45,
+      "figma_component_id": "147:11",
+      "figma_vector_id": "147:10",
+      "original_dimensions": [
+        50.29999923706055,
+        80
+      ],
+      "corrected_dimensions": [
+        88.95403307326768,
+        27.86000859296354
+      ],
+      "path_count": 1,
+      "vertex_count": 105,
+      "original_sha256": "bcd4f30855d009951a6eff5b424b2d9c8366f18bb97c295a4df38626789df8df",
+      "corrected_sha256": "dbffb8abca5d230146573141d64b1902bdb0e546523e377b78d1366cc003f3e5",
+      "original_svg": "original_svg/hr_06eff8809a6f_004.svg",
+      "corrected_svg": "svg/hr_06eff8809a6f_004.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_bb970bcfb5df_010",
+      "category": "human",
+      "clockwise_degrees": 90,
+      "figma_component_id": "163:1778",
+      "figma_vector_id": "163:1779",
+      "original_dimensions": [
+        38.70000076293945,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        38.70000100000001
+      ],
+      "path_count": 1,
+      "vertex_count": 78,
+      "original_sha256": "e207f727807296d91eb99c496fa897b398413c75fe0a016e7d55941058f27403",
+      "corrected_sha256": "4f7b96ca67e3a71ac15c5e39eb005d0fa32064588a49774127ebea49bd2e90c5",
+      "original_svg": "original_svg/hr_bb970bcfb5df_010.svg",
+      "corrected_svg": "svg/hr_bb970bcfb5df_010.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_2874c274bad5_001",
+      "category": "human",
+      "clockwise_degrees": -110,
+      "figma_component_id": "163:1784",
+      "figma_vector_id": "163:1785",
+      "original_dimensions": [
+        44.099998474121094,
+        80
+      ],
+      "corrected_dimensions": [
+        81.47341148885903,
+        38.849702152396105
+      ],
+      "path_count": 1,
+      "vertex_count": 187,
+      "original_sha256": "f55ac41c55c86dc47aa678c6ff183036043d25fa8c51a3011156bcd46b012af5",
+      "corrected_sha256": "ad45929425110a51caf4fce33a14ef353ef50efc838f917bc210dcfa2afad235",
+      "original_svg": "original_svg/hr_2874c274bad5_001.svg",
+      "corrected_svg": "svg/hr_2874c274bad5_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_0c4468b24ddf_004",
+      "category": "human",
+      "clockwise_degrees": -90,
+      "figma_component_id": "163:1792",
+      "figma_vector_id": "163:1793",
+      "original_dimensions": [
+        36.599998474121094,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        36.59999799999999
+      ],
+      "path_count": 1,
+      "vertex_count": 115,
+      "original_sha256": "ddf4fbf4583e7a1ec49c1134dfa4cdeec1a67800b10e9b4702b35a9ca6998dd2",
+      "corrected_sha256": "55aa12b21f66e360cf5d884ec77da22776aa08347e4dcbf9498611c9eae9cc1a",
+      "original_svg": "original_svg/hr_0c4468b24ddf_004.svg",
+      "corrected_svg": "svg/hr_0c4468b24ddf_004.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_eec101ac2105_005",
+      "category": "human",
+      "clockwise_degrees": -90,
+      "figma_component_id": "163:1832",
+      "figma_vector_id": "163:1833",
+      "original_dimensions": [
+        18.899999618530273,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        18.899999999999995
+      ],
+      "path_count": 1,
+      "vertex_count": 152,
+      "original_sha256": "7d0d194226412e98ee773a609fe7838de2c015274db72c363fb8135d7939224a",
+      "corrected_sha256": "5fb4856142be421f3c13c47afee716aaaca00e1f3ffbc816739c693c1a23f745",
+      "original_svg": "original_svg/hr_eec101ac2105_005.svg",
+      "corrected_svg": "svg/hr_eec101ac2105_005.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_5fc135b98bfc_001",
+      "category": "human",
+      "clockwise_degrees": 90,
+      "figma_component_id": "163:1876",
+      "figma_vector_id": "163:1877",
+      "original_dimensions": [
+        35.5,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        35.49999999999999
+      ],
+      "path_count": 1,
+      "vertex_count": 182,
+      "original_sha256": "5bb66a610bfe4e5e682610327f54ce6ded41aeffc024dc57b753d64a833d784a",
+      "corrected_sha256": "d0d71c755ca9c833efab93193adce2c64a0ef2714b57c69ed0b8be4b3a39abbc",
+      "original_svg": "original_svg/hr_5fc135b98bfc_001.svg",
+      "corrected_svg": "svg/hr_5fc135b98bfc_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_92ef67da98c4_002",
+      "category": "human",
+      "clockwise_degrees": -60,
+      "figma_component_id": "163:1916",
+      "figma_vector_id": "163:1917",
+      "original_dimensions": [
+        41,
+        80
+      ],
+      "corrected_dimensions": [
+        87.98299419707843,
+        34.51602440378444
+      ],
+      "path_count": 1,
+      "vertex_count": 82,
+      "original_sha256": "c064dfeb62feb8bc49a3f94d38d7dce5376ac7bfb621fb72fc758c5532c0a308",
+      "corrected_sha256": "3679b30f291cb7f100c497d5de2a4c9e73f22ca99b70723ee8c1a5cef1701dee",
+      "original_svg": "original_svg/hr_92ef67da98c4_002.svg",
+      "corrected_svg": "svg/hr_92ef67da98c4_002.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_00064",
+      "category": "animals",
+      "clockwise_degrees": 180,
+      "figma_component_id": "28:9978",
+      "figma_vector_id": "28:9979",
+      "original_dimensions": [
+        80,
+        45.84800338745117
+      ],
+      "corrected_dimensions": [
+        80.0,
+        45.848003000000006
+      ],
+      "path_count": 1,
+      "vertex_count": 105,
+      "original_sha256": "a88866bff5d165d08f13e863f74e4cf090214c1709ddff8c8fc0a93e71e88b93",
+      "corrected_sha256": "777721edbf3f9cbd6237d28d072ab33ad7fc79cc750d2fd3d0f9e7b3f3f2173a",
+      "original_svg": "original_svg/helleristning_00064.svg",
+      "corrected_svg": "svg/helleristning_00064.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_00208",
+      "category": "animals",
+      "clockwise_degrees": 180,
+      "figma_component_id": "28:10106",
+      "figma_vector_id": "28:10107",
+      "original_dimensions": [
+        80,
+        47.951995849609375
+      ],
+      "corrected_dimensions": [
+        80.0,
+        47.951996
+      ],
+      "path_count": 1,
+      "vertex_count": 98,
+      "original_sha256": "9c04d1e68d6319f6f2228de3f37a811a6aa75c947e2fa0a37a70a0467842a83d",
+      "corrected_sha256": "1f089025b0031e4ec0602861840730d357f87d3839280b24a1c25d483b1f4b16",
+      "original_svg": "original_svg/helleristning_00208.svg",
+      "corrected_svg": "svg/helleristning_00208.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_00211",
+      "category": "animals",
+      "clockwise_degrees": 180,
+      "figma_component_id": "28:10108",
+      "figma_vector_id": "28:10109",
+      "original_dimensions": [
+        80,
+        64.09599304199219
+      ],
+      "corrected_dimensions": [
+        80.0,
+        64.09599300000002
+      ],
+      "path_count": 1,
+      "vertex_count": 124,
+      "original_sha256": "3e9a8992a03527b3bad25d0f57c6158f24c1a7c80f8135a38c845201489fd9a0",
+      "corrected_sha256": "5a12202d81e4a279e0e04b589c88b68139ce2e687c6e67ed3b05401e03ceed0e",
+      "original_svg": "original_svg/helleristning_00211.svg",
+      "corrected_svg": "svg/helleristning_00211.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_00252",
+      "category": "animals",
+      "clockwise_degrees": 180,
+      "figma_component_id": "28:10170",
+      "figma_vector_id": "28:10171",
+      "original_dimensions": [
+        80,
+        59.33599853515625
+      ],
+      "corrected_dimensions": [
+        80.0,
+        59.33599900000001
+      ],
+      "path_count": 1,
+      "vertex_count": 119,
+      "original_sha256": "f9288647676a16e5eb81ae0c023587c28c8e637f41de2679d6f52c9cd950028c",
+      "corrected_sha256": "ffaf568470560c84c1353cd50e86ce6646761ae776cb5e87bcc588a51aa1cec4",
+      "original_svg": "original_svg/helleristning_00252.svg",
+      "corrected_svg": "svg/helleristning_00252.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_00289",
+      "category": "animals",
+      "clockwise_degrees": 90,
+      "figma_component_id": "28:10218",
+      "figma_vector_id": "28:10219",
+      "original_dimensions": [
+        74.05799865722656,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        74.057999
+      ],
+      "path_count": 1,
+      "vertex_count": 103,
+      "original_sha256": "e23cd2f5edd4285e7a5cb2fa8b7d9bb9ad4eb5c01c222b657c2b07fefa988cb4",
+      "corrected_sha256": "841df303ee284584b430f8735916ee704b54f1450baffab9e62758e9b81ae967",
+      "original_svg": "original_svg/helleristning_00289.svg",
+      "corrected_svg": "svg/helleristning_00289.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_00313",
+      "category": "animals",
+      "clockwise_degrees": -90,
+      "figma_component_id": "28:10258",
+      "figma_vector_id": "28:10259",
+      "original_dimensions": [
+        80,
+        66.76800537109375
+      ],
+      "corrected_dimensions": [
+        66.768005,
+        80.0
+      ],
+      "path_count": 1,
+      "vertex_count": 149,
+      "original_sha256": "5570028b047174a8a651d277fedd55b55085c392e1a931133d75a01788e17c79",
+      "corrected_sha256": "90960d8543ce6c9af54872b0417ee2f44d39f8397b9d67d46a9b42560802dfd9",
+      "original_svg": "original_svg/helleristning_00313.svg",
+      "corrected_svg": "svg/helleristning_00313.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_00329",
+      "category": "animals",
+      "clockwise_degrees": 180,
+      "figma_component_id": "28:10280",
+      "figma_vector_id": "28:10281",
+      "original_dimensions": [
+        80,
+        45.589996337890625
+      ],
+      "corrected_dimensions": [
+        80.0,
+        45.589996
+      ],
+      "path_count": 1,
+      "vertex_count": 99,
+      "original_sha256": "a4f4fcc739270e82ba9e3d6ede6810d14b21a2d3ef94c431ac71a119fc9493a2",
+      "corrected_sha256": "2f471c01791c3532e08ace7d6b9352ba1a4ecb3939beac8af65027cbb9d6feb5",
+      "original_svg": "original_svg/helleristning_00329.svg",
+      "corrected_svg": "svg/helleristning_00329.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_00372",
+      "category": "animals",
+      "clockwise_degrees": -90,
+      "figma_component_id": "28:10352",
+      "figma_vector_id": "28:10353",
+      "original_dimensions": [
+        71.56599426269531,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        71.565994
+      ],
+      "path_count": 1,
+      "vertex_count": 105,
+      "original_sha256": "22c8c112937931b84cbffe252fc620a05469068dcb8f85a44d3efb1a229d7814",
+      "corrected_sha256": "83fc0f0c46662d5d0c9d982ef112e586d5f3a60a201a935b3f4a5a8eaeda0cc7",
+      "original_svg": "original_svg/helleristning_00372.svg",
+      "corrected_svg": "svg/helleristning_00372.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_beeef6a18abe_005",
+      "category": "animals",
+      "clockwise_degrees": 180,
+      "figma_component_id": "163:380",
+      "figma_vector_id": "163:381",
+      "original_dimensions": [
+        80,
+        61
+      ],
+      "corrected_dimensions": [
+        80.0,
+        61.00000000000001
+      ],
+      "path_count": 1,
+      "vertex_count": 196,
+      "original_sha256": "ab0c675dc1b84f17af129751564521776e702e900b5eb1143e6d2d7e381d32a1",
+      "corrected_sha256": "1e4019eb52b7cf4dc983b5fda21266e242b03fd16a0e0298586d387a12074ae4",
+      "original_svg": "original_svg/hr_beeef6a18abe_005.svg",
+      "corrected_svg": "svg/hr_beeef6a18abe_005.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_5b9e4242df47_005",
+      "category": "animals",
+      "clockwise_degrees": -90,
+      "figma_component_id": "163:382",
+      "figma_vector_id": "163:383",
+      "original_dimensions": [
+        63.70000076293945,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        63.70000099999999
+      ],
+      "path_count": 1,
+      "vertex_count": 149,
+      "original_sha256": "ecf725f0b437ac6a79a6da127017555fc9486ddd69722e71d84d13274fcc4570",
+      "corrected_sha256": "87433ced6cbadb2b86de471efa91c272e2297c00e492e21d7e501e435427026c",
+      "original_svg": "original_svg/hr_5b9e4242df47_005.svg",
+      "corrected_svg": "svg/hr_5b9e4242df47_005.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_a54634307f05_010",
+      "category": "animals",
+      "clockwise_degrees": -90,
+      "figma_component_id": "163:452",
+      "figma_vector_id": "163:453",
+      "original_dimensions": [
+        61,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        60.99999999999999
+      ],
+      "path_count": 1,
+      "vertex_count": 36,
+      "original_sha256": "315d24e2484c7d29d5196f976ab36042d6cdd000ebc09776aa5c6cc2e4793dc5",
+      "corrected_sha256": "3c81f87b30aff9ff8643cc6157b7378d6bcf14dfc6d695fe4ef13a78a0df557d",
+      "original_svg": "original_svg/hr_a54634307f05_010.svg",
+      "corrected_svg": "svg/hr_a54634307f05_010.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_bf6bc9b776a6_014",
+      "category": "animals",
+      "clockwise_degrees": 180,
+      "figma_component_id": "163:682",
+      "figma_vector_id": "163:683",
+      "original_dimensions": [
+        80,
+        41.599998474121094
+      ],
+      "corrected_dimensions": [
+        80.0,
+        41.59999800000001
+      ],
+      "path_count": 1,
+      "vertex_count": 47,
+      "original_sha256": "d766ef4602dd5f1e41025b144d43a4a274522c2049221d3b3586522b2a61babc",
+      "corrected_sha256": "14f844dc01f0d7fe7de6963ffa049e7d8a0f54299dff108753e83d94db4d482b",
+      "original_svg": "original_svg/hr_bf6bc9b776a6_014.svg",
+      "corrected_svg": "svg/hr_bf6bc9b776a6_014.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_d5a031be087d_001",
+      "category": "animals",
+      "clockwise_degrees": 65,
+      "figma_component_id": "163:2920",
+      "figma_vector_id": "163:2921",
+      "original_dimensions": [
+        60.400001525878906,
+        80
+      ],
+      "corrected_dimensions": [
+        90.42363641550112,
+        40.04511519975299
+      ],
+      "path_count": 1,
+      "vertex_count": 107,
+      "original_sha256": "8d106a40668a7cdefd5e6d4c55e1ac5d59bb2e8f8fb879dc1fedc1231340dbde",
+      "corrected_sha256": "36b4e8464651d25a9f66391be1b13d35e38219866a76fa46df1ae7d6f3bc668e",
+      "original_svg": "original_svg/hr_d5a031be087d_001.svg",
+      "corrected_svg": "svg/hr_d5a031be087d_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_01578",
+      "category": "vessels",
+      "clockwise_degrees": 180,
+      "figma_component_id": "28:9817",
+      "figma_vector_id": "28:9818",
+      "original_dimensions": [
+        80,
+        29.292003631591797
+      ],
+      "corrected_dimensions": [
+        80.0,
+        29.292003999999995
+      ],
+      "path_count": 1,
+      "vertex_count": 81,
+      "original_sha256": "b79ed8729c5abe52490dffaf653b3297a21ddfb3f919037474b98fffd8e8485e",
+      "corrected_sha256": "4affa05833501acd60eb02cc320eba9fedc6bed470e0079ff498d290c57ad922",
+      "original_svg": "original_svg/helleristning_01578.svg",
+      "corrected_svg": "svg/helleristning_01578.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_01638",
+      "category": "vessels",
+      "clockwise_degrees": 180,
+      "figma_component_id": "28:9917",
+      "figma_vector_id": "28:9918",
+      "original_dimensions": [
+        80,
+        38.28199768066406
+      ],
+      "corrected_dimensions": [
+        80.0,
+        38.281997999999994
+      ],
+      "path_count": 1,
+      "vertex_count": 106,
+      "original_sha256": "db966ce45534cf14e6d4a317b03c36cab0458516bac88043b6924f1776935c21",
+      "corrected_sha256": "19bb5b09a88043e5fee39e33cdaa9116bf67640253b19a70f279bb0100459a8c",
+      "original_svg": "original_svg/helleristning_01638.svg",
+      "corrected_svg": "svg/helleristning_01638.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_eae45658db27_002",
+      "category": "vessels",
+      "clockwise_degrees": 180,
+      "figma_component_id": "160:5",
+      "figma_vector_id": "160:4",
+      "original_dimensions": [
+        80,
+        31.899999618530273
+      ],
+      "corrected_dimensions": [
+        80.0,
+        31.899999999999995
+      ],
+      "path_count": 1,
+      "vertex_count": 123,
+      "original_sha256": "482d97445f8a200913acfeda7e11864dbe7843083aa9cbcf75c8f18b1bd85d31",
+      "corrected_sha256": "bdfc0fee2a9fcd49013dac23e84769ea9ebef07ff2a4671583582dd4129d88f6",
+      "original_svg": "original_svg/hr_eae45658db27_002.svg",
+      "corrected_svg": "svg/hr_eae45658db27_002.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_30f8be2c000e_005",
+      "category": "vessels",
+      "clockwise_degrees": 180,
+      "figma_component_id": "160:9",
+      "figma_vector_id": "160:8",
+      "original_dimensions": [
+        80,
+        26.700000762939453
+      ],
+      "corrected_dimensions": [
+        80.0,
+        26.700000999999997
+      ],
+      "path_count": 1,
+      "vertex_count": 59,
+      "original_sha256": "7582a5b95d387afab9eb49ed5ab2ff1a1529dec51c49ee0894d0f891cf1e39fd",
+      "corrected_sha256": "7a0da74baf0b221c1ae19db5c71a5a02ff391fad04b5326ef15ee17904403790",
+      "original_svg": "original_svg/hr_30f8be2c000e_005.svg",
+      "corrected_svg": "svg/hr_30f8be2c000e_005.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_2ed53a647fe4_006",
+      "category": "vessels",
+      "clockwise_degrees": 180,
+      "figma_component_id": "160:27",
+      "figma_vector_id": "160:26",
+      "original_dimensions": [
+        80,
+        27
+      ],
+      "corrected_dimensions": [
+        80.0,
+        26.999999999999996
+      ],
+      "path_count": 1,
+      "vertex_count": 89,
+      "original_sha256": "311429e5c04e89ae0291af2505b2005ea419032d518f20107a364e3b6ce39579",
+      "corrected_sha256": "c4a3d755c92023067ee2c9622bb29c56636fd41fedc40c4983bc0b016c27d659",
+      "original_svg": "original_svg/hr_2ed53a647fe4_006.svg",
+      "corrected_svg": "svg/hr_2ed53a647fe4_006.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_792fac630421_003",
+      "category": "vessels",
+      "clockwise_degrees": 180,
+      "figma_component_id": "160:45",
+      "figma_vector_id": "160:44",
+      "original_dimensions": [
+        80,
+        20.600000381469727
+      ],
+      "corrected_dimensions": [
+        80.0,
+        20.60000000000001
+      ],
+      "path_count": 1,
+      "vertex_count": 52,
+      "original_sha256": "dfd433c2e4d1e66b5b82059f68ccd02c3680bdb5ea64bc1d2c984382a8d37ff9",
+      "corrected_sha256": "6d9fca21bd5578c31d1816e9e48b31fa434135dc940069b613af7e683920e7c0",
+      "original_svg": "original_svg/hr_792fac630421_003.svg",
+      "corrected_svg": "svg/hr_792fac630421_003.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_0197876df4e4_003",
+      "category": "vessels",
+      "clockwise_degrees": 180,
+      "figma_component_id": "162:8",
+      "figma_vector_id": "162:9",
+      "original_dimensions": [
+        80,
+        31
+      ],
+      "corrected_dimensions": [
+        80.0,
+        30.999999999999996
+      ],
+      "path_count": 1,
+      "vertex_count": 97,
+      "original_sha256": "45c01c6d583c31e58291e20e64371a57dd385c375193a9cc504f622b89d75b51",
+      "corrected_sha256": "88e513d4bae6ef929d6835c48e41ad9afeb37e614aa2ba0adfadce34bdb35370",
+      "original_svg": "original_svg/hr_0197876df4e4_003.svg",
+      "corrected_svg": "svg/hr_0197876df4e4_003.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_547ee4bf0ed4_003",
+      "category": "vessels",
+      "clockwise_degrees": 180,
+      "figma_component_id": "163:108",
+      "figma_vector_id": "163:109",
+      "original_dimensions": [
+        80,
+        32.900001525878906
+      ],
+      "corrected_dimensions": [
+        80.0,
+        32.90000200000001
+      ],
+      "path_count": 1,
+      "vertex_count": 125,
+      "original_sha256": "ea5a646dc072a1215dec9c830fe547e0161f5ac7d30d5162031fe31949ea0747",
+      "corrected_sha256": "742e411d268578439018420964b2f577c433e10f9e9da60f675f4b7a3f76baa3",
+      "original_svg": "original_svg/hr_547ee4bf0ed4_003.svg",
+      "corrected_svg": "svg/hr_547ee4bf0ed4_003.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_e432905ef62e_001",
+      "category": "vessels",
+      "clockwise_degrees": -60,
+      "figma_component_id": "163:2074",
+      "figma_vector_id": "163:2075",
+      "original_dimensions": [
+        55.5,
+        80
+      ],
+      "corrected_dimensions": [
+        87.44831717739748,
+        21.716800486231282
+      ],
+      "path_count": 1,
+      "vertex_count": 114,
+      "original_sha256": "142023919dca2717002cff92058514089ac40cfeff5ddf6904c5cc41f96858c1",
+      "corrected_sha256": "32af2a1297ba186f845d3fd281ee8bbc39faeffb138ef7c24dc73f95ffedc4ce",
+      "original_svg": "original_svg/hr_e432905ef62e_001.svg",
+      "corrected_svg": "svg/hr_e432905ef62e_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_154687ce3637_000",
+      "category": "vessels",
+      "clockwise_degrees": -50,
+      "figma_component_id": "163:2086",
+      "figma_vector_id": "163:2087",
+      "original_dimensions": [
+        67.30000305175781,
+        80
+      ],
+      "corrected_dimensions": [
+        91.47972830714599,
+        29.723545783006728
+      ],
+      "path_count": 1,
+      "vertex_count": 156,
+      "original_sha256": "634798e22e3359e7c0635892ced0152449b9430e6bfb546a20db0b7503eec790",
+      "corrected_sha256": "768aa41ab5432659e13eed8c9648cc39eb1321ed61535396af1fea8021431089",
+      "original_svg": "original_svg/hr_154687ce3637_000.svg",
+      "corrected_svg": "svg/hr_154687ce3637_000.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_b77c3a5ce19a_003",
+      "category": "vessels",
+      "clockwise_degrees": 90,
+      "figma_component_id": "163:2110",
+      "figma_vector_id": "163:2111",
+      "original_dimensions": [
+        22.600000381469727,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        22.600000000000005
+      ],
+      "path_count": 1,
+      "vertex_count": 114,
+      "original_sha256": "dff7c63dfa602674c261aaa8f693245d5aceead53240d9c6f0228ba2a2fdea16",
+      "corrected_sha256": "5bd8632bdf017e20802e701d5cf54ecacabd218428a28549df5e987dfb5761e9",
+      "original_svg": "original_svg/hr_b77c3a5ce19a_003.svg",
+      "corrected_svg": "svg/hr_b77c3a5ce19a_003.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_7d87597b9fe6_002",
+      "category": "vessels",
+      "clockwise_degrees": 180,
+      "figma_component_id": "163:2172",
+      "figma_vector_id": "163:2173",
+      "original_dimensions": [
+        80,
+        38.70000076293945
+      ],
+      "corrected_dimensions": [
+        80.0,
+        38.70000100000001
+      ],
+      "path_count": 1,
+      "vertex_count": 205,
+      "original_sha256": "78a7ac975a3d615d640efe86b31671b0693e3eb985dc91621f1844df87468307",
+      "corrected_sha256": "2f67e5fbbe77d7c9ee8102a6994f444a4afa8bbb5b39970a72d0823c14e93adf",
+      "original_svg": "original_svg/hr_7d87597b9fe6_002.svg",
+      "corrected_svg": "svg/hr_7d87597b9fe6_002.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_99ca5e5dabf0_005",
+      "category": "vessels",
+      "clockwise_degrees": 180,
+      "figma_component_id": "163:2224",
+      "figma_vector_id": "163:2225",
+      "original_dimensions": [
+        80,
+        42.70000076293945
+      ],
+      "corrected_dimensions": [
+        80.0,
+        42.70000099999999
+      ],
+      "path_count": 1,
+      "vertex_count": 109,
+      "original_sha256": "580f043e4509304800a72f9f15899f282a94c5d4a3b9c937e05193f51ebda69c",
+      "corrected_sha256": "b4a1ccaedf7676b601edd5744f8be2341bc10a9f70ed11167cf91790f888c4c7",
+      "original_svg": "original_svg/hr_99ca5e5dabf0_005.svg",
+      "corrected_svg": "svg/hr_99ca5e5dabf0_005.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_216afe35cbaf_001",
+      "category": "vessels",
+      "clockwise_degrees": -90,
+      "figma_component_id": "163:2236",
+      "figma_vector_id": "163:2237",
+      "original_dimensions": [
+        37.599998474121094,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        37.59999800000001
+      ],
+      "path_count": 1,
+      "vertex_count": 94,
+      "original_sha256": "943106f66961c67f9a66eeba82710faee6b3d78ec33d8d05fb0e5765539cbccb",
+      "corrected_sha256": "826d99c5a9240cd5d6d113519c51bdc8ded3e383b14fe006b878c7cf95b4e9c9",
+      "original_svg": "original_svg/hr_216afe35cbaf_001.svg",
+      "corrected_svg": "svg/hr_216afe35cbaf_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_e432905ef62e_002",
+      "category": "vessels",
+      "clockwise_degrees": -90,
+      "figma_component_id": "163:2242",
+      "figma_vector_id": "163:2243",
+      "original_dimensions": [
+        24.700000762939453,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        24.700000999999997
+      ],
+      "path_count": 1,
+      "vertex_count": 108,
+      "original_sha256": "4d4be66d679b2f9d35448ae7feb9afab11fbc367f5f3c58aa97165fd40eb4825",
+      "corrected_sha256": "f5bd9612f4538bda9f823af75a9d0c69a9274ad3b9dca9a89748feaafb154fa6",
+      "original_svg": "original_svg/hr_e432905ef62e_002.svg",
+      "corrected_svg": "svg/hr_e432905ef62e_002.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_b36973fe3606_004",
+      "category": "vessels",
+      "clockwise_degrees": -60,
+      "figma_component_id": "163:2254",
+      "figma_vector_id": "163:2255",
+      "original_dimensions": [
+        54.5,
+        80
+      ],
+      "corrected_dimensions": [
+        91.37151692802736,
+        42.182753963085084
+      ],
+      "path_count": 1,
+      "vertex_count": 72,
+      "original_sha256": "c541bf0768c301e413feb7eb5cc04de9faf1c81d47b4327c854cfcb27814a364",
+      "corrected_sha256": "ee665f6e9e4ae8abf795138d71e6ea1dd81bcb4d16d0c316685a84365013ab5c",
+      "original_svg": "original_svg/hr_b36973fe3606_004.svg",
+      "corrected_svg": "svg/hr_b36973fe3606_004.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_b36973fe3606_003",
+      "category": "vessels",
+      "clockwise_degrees": -120,
+      "figma_component_id": "163:2256",
+      "figma_vector_id": "163:2257",
+      "original_dimensions": [
+        63.70000076293945,
+        80
+      ],
+      "corrected_dimensions": [
+        83.00453372799578,
+        38.95396582826463
+      ],
+      "path_count": 1,
+      "vertex_count": 80,
+      "original_sha256": "24f029dbe328829b256bf2f42ecf32efdad4c86e3a0e830688dfb3a0b34bdbfc",
+      "corrected_sha256": "e63afafcd9e160a959788e2d213abc27ea99b74f5d975630095dd848b4102259",
+      "original_svg": "original_svg/hr_b36973fe3606_003.svg",
+      "corrected_svg": "svg/hr_b36973fe3606_003.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_23ec849d4a97_000",
+      "category": "vessels",
+      "clockwise_degrees": 70,
+      "figma_component_id": "163:2280",
+      "figma_vector_id": "163:2281",
+      "original_dimensions": [
+        49.70000076293945,
+        80
+      ],
+      "corrected_dimensions": [
+        83.790168794616,
+        30.406635203373682
+      ],
+      "path_count": 1,
+      "vertex_count": 137,
+      "original_sha256": "efa2cf68f6d605ce74447e5cd460ceffc6e570649ac623d2e2f676fdff492848",
+      "corrected_sha256": "e7fd3774e0f6976d7056a2897bc64cdb7d150ea4fbdbde46693d8151693d4ae3",
+      "original_svg": "original_svg/hr_23ec849d4a97_000.svg",
+      "corrected_svg": "svg/hr_23ec849d4a97_000.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_0360fa02b53d_000",
+      "category": "vessels",
+      "clockwise_degrees": -60,
+      "figma_component_id": "163:2304",
+      "figma_vector_id": "163:2305",
+      "original_dimensions": [
+        52.70000076293945,
+        80
+      ],
+      "corrected_dimensions": [
+        91.5820328027551,
+        17.220438880808942
+      ],
+      "path_count": 1,
+      "vertex_count": 74,
+      "original_sha256": "165fb053bc9887ca477031f8fa0bbaf5708986079c70874d200f299fe4865f23",
+      "corrected_sha256": "4c1f1a8b27cefdf8be6a87337d107d513972ddefbdda88d091aa695aa9e3a06e",
+      "original_svg": "original_svg/hr_0360fa02b53d_000.svg",
+      "corrected_svg": "svg/hr_0360fa02b53d_000.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_887dee7d8e4f_000",
+      "category": "vessels",
+      "clockwise_degrees": 180,
+      "figma_component_id": "163:2312",
+      "figma_vector_id": "163:2313",
+      "original_dimensions": [
+        80,
+        37.599998474121094
+      ],
+      "corrected_dimensions": [
+        80.0,
+        37.59999800000001
+      ],
+      "path_count": 1,
+      "vertex_count": 106,
+      "original_sha256": "1ff4ff2693607fef76d333d7975dfc74adb420cb7681771070b5f1a84459a67f",
+      "corrected_sha256": "54bf21eb0233414b26b9d55e6c3cbdc4b8dbf3b111a4cc091c6e43f45f6c2974",
+      "original_svg": "original_svg/hr_887dee7d8e4f_000.svg",
+      "corrected_svg": "svg/hr_887dee7d8e4f_000.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_57ff4b1a4066_001",
+      "category": "vessels",
+      "clockwise_degrees": 45,
+      "figma_component_id": "163:2334",
+      "figma_vector_id": "163:2335",
+      "original_dimensions": [
+        76,
+        80
+      ],
+      "corrected_dimensions": [
+        90.9339292321629,
+        40.446510005190866
+      ],
+      "path_count": 1,
+      "vertex_count": 148,
+      "original_sha256": "ee45db89968cf5b8b7c08b81671cbae93aef1534422f99e5000f06e7ff42533d",
+      "corrected_sha256": "cd0a1814b4fe79bfe41d1662cec4d8c3098c79edf9757901a8afe4c52fa0f8eb",
+      "original_svg": "original_svg/hr_57ff4b1a4066_001.svg",
+      "corrected_svg": "svg/hr_57ff4b1a4066_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_bb970bcfb5df_002",
+      "category": "vessels",
+      "clockwise_degrees": 180,
+      "figma_component_id": "163:2352",
+      "figma_vector_id": "163:2353",
+      "original_dimensions": [
+        80,
+        42.5
+      ],
+      "corrected_dimensions": [
+        80.0,
+        42.50000000000001
+      ],
+      "path_count": 1,
+      "vertex_count": 103,
+      "original_sha256": "b13058fd1e404e7321b3c7cb435b0d1eaa1248d9205fc1101266eb79b3d08d5e",
+      "corrected_sha256": "bfcafa2ef59c20e356b49593ce85f7c74af856efa5f160346c010bc6b4ff59a5",
+      "original_svg": "original_svg/hr_bb970bcfb5df_002.svg",
+      "corrected_svg": "svg/hr_bb970bcfb5df_002.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_1461d4ad5232_004",
+      "category": "vessels",
+      "clockwise_degrees": -45,
+      "figma_component_id": "163:2394",
+      "figma_vector_id": "163:2395",
+      "original_dimensions": [
+        80,
+        80
+      ],
+      "corrected_dimensions": [
+        111.01576464628796,
+        22.415284256506773
+      ],
+      "path_count": 1,
+      "vertex_count": 61,
+      "original_sha256": "b502f61f796e956129f8babe6d1dd6431247aeadc0d58976839a4a646c9d034f",
+      "corrected_sha256": "7486e42851b60ded328efca382c2228d38ceb2f934a8fcb4567dd24bff54c67f",
+      "original_svg": "original_svg/hr_1461d4ad5232_004.svg",
+      "corrected_svg": "svg/hr_1461d4ad5232_004.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_66653548cdfb_006",
+      "category": "vessels",
+      "clockwise_degrees": 45,
+      "figma_component_id": "163:2410",
+      "figma_vector_id": "163:2411",
+      "original_dimensions": [
+        73.0999984741211,
+        80
+      ],
+      "corrected_dimensions": [
+        74.6704768004062,
+        49.49747609727189
+      ],
+      "path_count": 1,
+      "vertex_count": 121,
+      "original_sha256": "12d36991b0cc322c0aff991633e4bed53e7db1a8ee1ca88c54e57f4ad217445b",
+      "corrected_sha256": "61aa3cd45230b71610314c05323ce3669e19f1caaf64de74b1ba2777b9b5654d",
+      "original_svg": "original_svg/hr_66653548cdfb_006.svg",
+      "corrected_svg": "svg/hr_66653548cdfb_006.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_1bd4ed1e95c6_001",
+      "category": "vessels",
+      "clockwise_degrees": 120,
+      "figma_component_id": "163:2450",
+      "figma_vector_id": "163:2451",
+      "original_dimensions": [
+        55.400001525878906,
+        80
+      ],
+      "corrected_dimensions": [
+        82.94113676837424,
+        28.27313228780085
+      ],
+      "path_count": 1,
+      "vertex_count": 128,
+      "original_sha256": "83029779d9cbbb1f9887fa720056c9c8f667259fe5c2b05b01683c8c95f21dd8",
+      "corrected_sha256": "32367641479065cce06deda9099f65e36458d245e820344ea079c35b95e22458",
+      "original_svg": "original_svg/hr_1bd4ed1e95c6_001.svg",
+      "corrected_svg": "svg/hr_1bd4ed1e95c6_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_0360fa02b53d_001",
+      "category": "vessels",
+      "clockwise_degrees": -90,
+      "figma_component_id": "163:2468",
+      "figma_vector_id": "163:2469",
+      "original_dimensions": [
+        39.29999923706055,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        39.29999900000001
+      ],
+      "path_count": 1,
+      "vertex_count": 48,
+      "original_sha256": "4c3080c2d67dfe71f9426749d5bfeca7ad65c0bf371589a7a6c0398a7b3d6ba2",
+      "corrected_sha256": "945cdcfe897e104fbd038142340be0aa0e4aeaaa1835d40af912c9803fdaa51d",
+      "original_svg": "original_svg/hr_0360fa02b53d_001.svg",
+      "corrected_svg": "svg/hr_0360fa02b53d_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_6dfd5149f4cb_000",
+      "category": "vessels",
+      "clockwise_degrees": 90,
+      "figma_component_id": "163:2496",
+      "figma_vector_id": "163:2497",
+      "original_dimensions": [
+        52.900001525878906,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        52.900002
+      ],
+      "path_count": 1,
+      "vertex_count": 223,
+      "original_sha256": "a6b456aa373681c30c462f1f39a233a208c48866e5ce6fda8cad27ce01b352c1",
+      "corrected_sha256": "4d625922fbfdcf341805386a58c8274703d87fa45854d4a35e93b3f3b807643c",
+      "original_svg": "original_svg/hr_6dfd5149f4cb_000.svg",
+      "corrected_svg": "svg/hr_6dfd5149f4cb_000.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_9203057d2fb5_001",
+      "category": "vessels",
+      "clockwise_degrees": -90,
+      "figma_component_id": "163:2530",
+      "figma_vector_id": "163:2531",
+      "original_dimensions": [
+        21.299999237060547,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        21.299998999999996
+      ],
+      "path_count": 1,
+      "vertex_count": 126,
+      "original_sha256": "e30c124e6325212789c9b80ea39009a07f611958ab5f61cd563a2397af9ce243",
+      "corrected_sha256": "ce4cb913fdf25ad4b561cf4a7f7d70c2ab07170cceede5efa4773523aed14430",
+      "original_svg": "original_svg/hr_9203057d2fb5_001.svg",
+      "corrected_svg": "svg/hr_9203057d2fb5_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_fef968707777_000",
+      "category": "vessels",
+      "clockwise_degrees": 90,
+      "figma_component_id": "163:2532",
+      "figma_vector_id": "163:2533",
+      "original_dimensions": [
+        36.400001525878906,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        36.400002
+      ],
+      "path_count": 1,
+      "vertex_count": 61,
+      "original_sha256": "29dffd4367c2b7c78d94d060571bed06fbc15d6164f49e7a4cd19a54817439e1",
+      "corrected_sha256": "2398bbe26d84dc454b333a50d0fa09f427a3e7f31e9855b78ca8693563d0be6a",
+      "original_svg": "original_svg/hr_fef968707777_000.svg",
+      "corrected_svg": "svg/hr_fef968707777_000.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_1cda7aa03f9b_009",
+      "category": "vessels",
+      "clockwise_degrees": 180,
+      "figma_component_id": "163:2550",
+      "figma_vector_id": "163:2551",
+      "original_dimensions": [
+        80,
+        26.100000381469727
+      ],
+      "corrected_dimensions": [
+        80.0,
+        26.10000000000001
+      ],
+      "path_count": 1,
+      "vertex_count": 57,
+      "original_sha256": "0864db7f9587afa3cf60cc14496e12533158cb85e1124413b016f0c1edae3d81",
+      "corrected_sha256": "496271d67f57395d903433b230e89cd24262794ea8ce48a0e0699111e48dd1f7",
+      "original_svg": "original_svg/hr_1cda7aa03f9b_009.svg",
+      "corrected_svg": "svg/hr_1cda7aa03f9b_009.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_58762c0cdcd9_003",
+      "category": "vessels",
+      "clockwise_degrees": -60,
+      "figma_component_id": "163:2638",
+      "figma_vector_id": "163:2639",
+      "original_dimensions": [
+        45.20000076293945,
+        80
+      ],
+      "corrected_dimensions": [
+        81.71337845480777,
+        37.37909642971903
+      ],
+      "path_count": 1,
+      "vertex_count": 107,
+      "original_sha256": "547cb327cb72a94e4a536a9837c793f690ac8b809a328c09d88cfe658c8582cf",
+      "corrected_sha256": "84077061264f4851409de3b131b2fbcf244e91586245c4e1cc256a6dfa3221ad",
+      "original_svg": "original_svg/hr_58762c0cdcd9_003.svg",
+      "corrected_svg": "svg/hr_58762c0cdcd9_003.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_87d6de9153ab_001",
+      "category": "vessels",
+      "clockwise_degrees": -120,
+      "figma_component_id": "163:2640",
+      "figma_vector_id": "163:2641",
+      "original_dimensions": [
+        60.900001525878906,
+        80
+      ],
+      "corrected_dimensions": [
+        95.4561976797591,
+        26.55640632657642
+      ],
+      "path_count": 1,
+      "vertex_count": 94,
+      "original_sha256": "89ac643a9bd56c85c1f1bad5723064699a5df28fedf6d294bcd1127f4d39ac73",
+      "corrected_sha256": "e9b6493e04d0918318b35c3ba24d700d46510c8ef3f4d098f0af99c9debc04ea",
+      "original_svg": "original_svg/hr_87d6de9153ab_001.svg",
+      "corrected_svg": "svg/hr_87d6de9153ab_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_bb970bcfb5df_012",
+      "category": "vessels",
+      "clockwise_degrees": 180,
+      "figma_component_id": "163:2658",
+      "figma_vector_id": "163:2659",
+      "original_dimensions": [
+        80,
+        27.299999237060547
+      ],
+      "corrected_dimensions": [
+        80.0,
+        27.299999000000007
+      ],
+      "path_count": 1,
+      "vertex_count": 50,
+      "original_sha256": "125a1821c79a09ccbf3ec7ce7705ce9329460c471a52cb9d52a09702dd559966",
+      "corrected_sha256": "ceb44fb4a44a594d4731b1817d008770882e46b80f44970769794646b4b1ef3d",
+      "original_svg": "original_svg/hr_bb970bcfb5df_012.svg",
+      "corrected_svg": "svg/hr_bb970bcfb5df_012.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_21d0f02b350f_003",
+      "category": "vessels",
+      "clockwise_degrees": -90,
+      "figma_component_id": "163:2724",
+      "figma_vector_id": "163:2725",
+      "original_dimensions": [
+        23.299999237060547,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        23.299998999999996
+      ],
+      "path_count": 1,
+      "vertex_count": 81,
+      "original_sha256": "6a622bb5233916fa4e00bf89d2ebcae6bbd0e7959292759db46f69617b7a971f",
+      "corrected_sha256": "d1d889a8f65c3fdcfe92988349e99879634cb1ebca03442a3a05076eeb759f8e",
+      "original_svg": "original_svg/hr_21d0f02b350f_003.svg",
+      "corrected_svg": "svg/hr_21d0f02b350f_003.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_00389",
+      "category": "unclassified",
+      "clockwise_degrees": 90,
+      "figma_component_id": "28:10717",
+      "figma_vector_id": "28:10718",
+      "original_dimensions": [
+        80,
+        47.1300048828125
+      ],
+      "corrected_dimensions": [
+        47.130005,
+        80.0
+      ],
+      "path_count": 1,
+      "vertex_count": 110,
+      "original_sha256": "ebafa19bf4f2d563d5c719ce00927893d318d1e70484c377dc781e5d1e0cc3c0",
+      "corrected_sha256": "f85e50656561882878a86680ffcaa92b43af4a3ac2ee9cff5e4a7dc52168afee",
+      "original_svg": "original_svg/helleristning_00389.svg",
+      "corrected_svg": "svg/helleristning_00389.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_00568",
+      "category": "unclassified",
+      "clockwise_degrees": -90,
+      "figma_component_id": "28:11001",
+      "figma_vector_id": "28:11002",
+      "original_dimensions": [
+        80,
+        58.070003509521484
+      ],
+      "corrected_dimensions": [
+        58.070004,
+        80.0
+      ],
+      "path_count": 1,
+      "vertex_count": 111,
+      "original_sha256": "9427e9c1245ef75434feb01b31c968fe82b1cf6b2c9e41808a4993fe92b743ec",
+      "corrected_sha256": "96d0120bab918357ec05017313c7c5c243d502a13dc4e0696cd455af8a6c1c84",
+      "original_svg": "original_svg/helleristning_00568.svg",
+      "corrected_svg": "svg/helleristning_00568.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_00589",
+      "category": "unclassified",
+      "clockwise_degrees": -90,
+      "figma_component_id": "28:11039",
+      "figma_vector_id": "28:11040",
+      "original_dimensions": [
+        70.49400329589844,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        70.494003
+      ],
+      "path_count": 1,
+      "vertex_count": 130,
+      "original_sha256": "78aa0fe85d6ae2358f89f66e8304f18d8df88f92ff1434060293eaaab9a78b01",
+      "corrected_sha256": "5c58f4bc43f7b4dd1d49731d7458666348e0ef287b77e3c23048449ebe3b125e",
+      "original_svg": "original_svg/helleristning_00589.svg",
+      "corrected_svg": "svg/helleristning_00589.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_00669",
+      "category": "unclassified",
+      "clockwise_degrees": -90,
+      "figma_component_id": "28:11185",
+      "figma_vector_id": "28:11186",
+      "original_dimensions": [
+        76.32400512695312,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        76.324005
+      ],
+      "path_count": 1,
+      "vertex_count": 128,
+      "original_sha256": "045a1b3f496cf1f4307b4b6274fa00fc627a22458dc6a5d98875c2567c14e932",
+      "corrected_sha256": "64a952706b8e3dd9b70115ec3e3e02b4088810238a975847c1a72cc6079b8f68",
+      "original_svg": "original_svg/helleristning_00669.svg",
+      "corrected_svg": "svg/helleristning_00669.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_00794",
+      "category": "unclassified",
+      "clockwise_degrees": 180,
+      "figma_component_id": "28:11397",
+      "figma_vector_id": "28:11398",
+      "original_dimensions": [
+        80,
+        23.047996520996094
+      ],
+      "corrected_dimensions": [
+        80.0,
+        23.047997000000006
+      ],
+      "path_count": 1,
+      "vertex_count": 67,
+      "original_sha256": "ea912e9c842fc8f76946e450a07a1e144ef808fa649da0665f1d51dedb075d2e",
+      "corrected_sha256": "0577ee2724a1b1cfa938412c4f3e094f96dc5cb32184812c03a1db4fc9175b07",
+      "original_svg": "original_svg/helleristning_00794.svg",
+      "corrected_svg": "svg/helleristning_00794.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_00930",
+      "category": "unclassified",
+      "clockwise_degrees": 180,
+      "figma_component_id": "28:11615",
+      "figma_vector_id": "28:11616",
+      "original_dimensions": [
+        80,
+        35.37600326538086
+      ],
+      "corrected_dimensions": [
+        80.0,
+        35.376003
+      ],
+      "path_count": 1,
+      "vertex_count": 119,
+      "original_sha256": "5e47676bb269d1ff845d139feea44fcd48719a90bbb641e70dceb8c29075456c",
+      "corrected_sha256": "b17c9c6ad78cf860f7ce5e8bc37315522ab628bad01ef01be31f880fbb4d1ee0",
+      "original_svg": "original_svg/helleristning_00930.svg",
+      "corrected_svg": "svg/helleristning_00930.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_01075",
+      "category": "unclassified",
+      "clockwise_degrees": -45,
+      "figma_component_id": "28:11865",
+      "figma_vector_id": "28:11866",
+      "original_dimensions": [
+        80,
+        74.42999267578125
+      ],
+      "corrected_dimensions": [
+        95.33920235763475,
+        39.72384404639109
+      ],
+      "path_count": 1,
+      "vertex_count": 131,
+      "original_sha256": "0850fc0290dea2e2578d5cd20f2d1ea36c7b682243f6d0714bd8eee8dac710ae",
+      "corrected_sha256": "ba9bf54380352677c57009eadcf23cf1715d8c1df963c4578d3ffc17a66d52de",
+      "original_svg": "original_svg/helleristning_01075.svg",
+      "corrected_svg": "svg/helleristning_01075.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_01155",
+      "category": "unclassified",
+      "clockwise_degrees": -90,
+      "figma_component_id": "28:11939",
+      "figma_vector_id": "28:11940",
+      "original_dimensions": [
+        60.25999450683594,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        60.25999500000001
+      ],
+      "path_count": 1,
+      "vertex_count": 114,
+      "original_sha256": "21329e6aaa7594c627e8bfe5c1ee8a2ed05c79657e479e739ee257d1f89640f6",
+      "corrected_sha256": "53fddbc16312ee65bbec7f02227ba25626d68e8ab1074f4b8bf735d91c895147",
+      "original_svg": "original_svg/helleristning_01155.svg",
+      "corrected_svg": "svg/helleristning_01155.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_01267",
+      "category": "unclassified",
+      "clockwise_degrees": 90,
+      "figma_component_id": "28:12095",
+      "figma_vector_id": "28:12096",
+      "original_dimensions": [
+        39.608001708984375,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        39.60800199999999
+      ],
+      "path_count": 1,
+      "vertex_count": 103,
+      "original_sha256": "c2210f7387ef7bbc54b9c88c6c8fbde47e7210542537c1a4c2fe54118e99b13f",
+      "corrected_sha256": "d954c9b0c611a2cb1f01459ef0446b16d2e17624cfe64f7366d0c68907390757",
+      "original_svg": "original_svg/helleristning_01267.svg",
+      "corrected_svg": "svg/helleristning_01267.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "helleristning_01461",
+      "category": "unclassified",
+      "clockwise_degrees": 90,
+      "figma_component_id": "28:12377",
+      "figma_vector_id": "28:12378",
+      "original_dimensions": [
+        52.83000183105469,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        52.830002
+      ],
+      "path_count": 1,
+      "vertex_count": 162,
+      "original_sha256": "8ce4cbf9ddab5ad31e798ad8b124f2db0c4265b03e480a745656972a3b60b31d",
+      "corrected_sha256": "24322130472e618ec00a9edbfd561edabe517dff8c2c0f32a79be2ccc9eb3c09",
+      "original_svg": "original_svg/helleristning_01461.svg",
+      "corrected_svg": "svg/helleristning_01461.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_f2d0bfc0dc45_003",
+      "category": "unclassified",
+      "clockwise_degrees": 45,
+      "figma_component_id": "163:918",
+      "figma_vector_id": "163:919",
+      "original_dimensions": [
+        80,
+        59
+      ],
+      "corrected_dimensions": [
+        84.8528137423857,
+        38.18376618407357
+      ],
+      "path_count": 1,
+      "vertex_count": 87,
+      "original_sha256": "71c1d4b745cb9dd64205db99970daed74aca37ccacee0de88810c4439d7105bc",
+      "corrected_sha256": "a11f6283ffa984f8f914d0e5a355998262af0f449c76c74bc36652b04ed8b2dc",
+      "original_svg": "original_svg/hr_f2d0bfc0dc45_003.svg",
+      "corrected_svg": "svg/hr_f2d0bfc0dc45_003.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_5451c77efb82_000",
+      "category": "unclassified",
+      "clockwise_degrees": -90,
+      "figma_component_id": "163:1058",
+      "figma_vector_id": "163:1059",
+      "original_dimensions": [
+        44,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        44.0
+      ],
+      "path_count": 1,
+      "vertex_count": 138,
+      "original_sha256": "65c303b7618e5b468045b2aecceaaf67f324524f60e1f8fda5fa0f66619c0533",
+      "corrected_sha256": "f1560e81cd9b1505659e4d032a05d9497da87eeb57d461be263b1b5d2b338b68",
+      "original_svg": "original_svg/hr_5451c77efb82_000.svg",
+      "corrected_svg": "svg/hr_5451c77efb82_000.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_dc4c31ba58cf_002",
+      "category": "unclassified",
+      "clockwise_degrees": 45,
+      "figma_component_id": "163:1070",
+      "figma_vector_id": "163:1071",
+      "original_dimensions": [
+        54.5,
+        80
+      ],
+      "corrected_dimensions": [
+        93.4795157657548,
+        40.94148050938076
+      ],
+      "path_count": 1,
+      "vertex_count": 144,
+      "original_sha256": "a734a26f187b307cb3fcc100399d9984fc8c540ddac8e2a084a692d86221e283",
+      "corrected_sha256": "7b4ca2ca3ef0b662949103d6155731b435b08eb393b6203fe17a895be8590453",
+      "original_svg": "original_svg/hr_dc4c31ba58cf_002.svg",
+      "corrected_svg": "svg/hr_dc4c31ba58cf_002.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_308d216d94c2_005",
+      "category": "unclassified",
+      "clockwise_degrees": -45,
+      "figma_component_id": "163:1074",
+      "figma_vector_id": "163:1075",
+      "original_dimensions": [
+        77,
+        80
+      ],
+      "corrected_dimensions": [
+        98.28784470625045,
+        35.77960171382574
+      ],
+      "path_count": 1,
+      "vertex_count": 123,
+      "original_sha256": "56893d59c061388d1196c58c653d9c5fc854d34483efb6d75cd8f0cab64f4774",
+      "corrected_sha256": "edbc65ab742151c1716fd3ecbcc8b94c79332015f3a150144c63f2a0cbc50f5b",
+      "original_svg": "original_svg/hr_308d216d94c2_005.svg",
+      "corrected_svg": "svg/hr_308d216d94c2_005.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_53610a2747ea_001",
+      "category": "unclassified",
+      "clockwise_degrees": 180,
+      "figma_component_id": "163:1130",
+      "figma_vector_id": "163:1131",
+      "original_dimensions": [
+        80,
+        77.30000305175781
+      ],
+      "corrected_dimensions": [
+        80.0,
+        77.30000299999999
+      ],
+      "path_count": 1,
+      "vertex_count": 163,
+      "original_sha256": "ef8626cdd2d217ead9c2608415d1748b7996500ed4b015e8f87592b1e4cbc085",
+      "corrected_sha256": "1fa682980cd0f35cb6815dafd02405394879442f761648e47114f6d4f66c27bf",
+      "original_svg": "original_svg/hr_53610a2747ea_001.svg",
+      "corrected_svg": "svg/hr_53610a2747ea_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_50d9c135bdd8_005",
+      "category": "unclassified",
+      "clockwise_degrees": -90,
+      "figma_component_id": "163:1176",
+      "figma_vector_id": "163:1177",
+      "original_dimensions": [
+        56.099998474121094,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        56.099998
+      ],
+      "path_count": 1,
+      "vertex_count": 120,
+      "original_sha256": "75b0be6cc460e39111a02ba38d04261bcf5cef3c95190acd73a718dae6618d12",
+      "corrected_sha256": "4cff580a936418b5ff604bc931caaecf9b81266ae51f4e7d2149e6fdaaac268d",
+      "original_svg": "original_svg/hr_50d9c135bdd8_005.svg",
+      "corrected_svg": "svg/hr_50d9c135bdd8_005.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_02b549dd9484_009",
+      "category": "unclassified",
+      "clockwise_degrees": -90,
+      "figma_component_id": "163:1276",
+      "figma_vector_id": "163:1277",
+      "original_dimensions": [
+        48.70000076293945,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        48.70000100000001
+      ],
+      "path_count": 1,
+      "vertex_count": 142,
+      "original_sha256": "cd551a2bc16830a68a3e96547e621e5c7f9f58b2d709cd21ff31261864148ec1",
+      "corrected_sha256": "8967bc32cf268aea0bc12bf927459ee4dfa5e0c8a5ea1eecc5ae2b692623d9da",
+      "original_svg": "original_svg/hr_02b549dd9484_009.svg",
+      "corrected_svg": "svg/hr_02b549dd9484_009.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_761a0dfa18a1_001",
+      "category": "unclassified",
+      "clockwise_degrees": 45,
+      "figma_component_id": "163:1280",
+      "figma_vector_id": "163:1281",
+      "original_dimensions": [
+        80,
+        54.099998474121094
+      ],
+      "corrected_dimensions": [
+        84.28712690322291,
+        33.87041481883563
+      ],
+      "path_count": 1,
+      "vertex_count": 98,
+      "original_sha256": "337642ce941da8b3874887e1c5e4c00a570c556f5eaf240206af688c2286add2",
+      "corrected_sha256": "a3c823008f60afdff52e30ac031da8a1e9b325909d3ed1ffe4b6c929db0019f2",
+      "original_svg": "original_svg/hr_761a0dfa18a1_001.svg",
+      "corrected_svg": "svg/hr_761a0dfa18a1_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_15eaab81ae52_013",
+      "category": "unclassified",
+      "clockwise_degrees": -50,
+      "figma_component_id": "163:1508",
+      "figma_vector_id": "163:1509",
+      "original_dimensions": [
+        58.79999923706055,
+        80
+      ],
+      "corrected_dimensions": [
+        88.10382643358939,
+        29.335219412490652
+      ],
+      "path_count": 1,
+      "vertex_count": 133,
+      "original_sha256": "e13a696db2459f58b59939ff468eaedb70b4384c8d95e7f5a4543bba2f6cc0de",
+      "corrected_sha256": "530d60fce8cf294918cc6e2a57bf3e14959319f6fcdb3994ed717694466e8fbc",
+      "original_svg": "original_svg/hr_15eaab81ae52_013.svg",
+      "corrected_svg": "svg/hr_15eaab81ae52_013.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_7db904578b2d_002",
+      "category": "unclassified",
+      "clockwise_degrees": 180,
+      "figma_component_id": "163:1618",
+      "figma_vector_id": "163:1619",
+      "original_dimensions": [
+        80,
+        54.79999923706055
+      ],
+      "corrected_dimensions": [
+        80.0,
+        54.799999
+      ],
+      "path_count": 1,
+      "vertex_count": 162,
+      "original_sha256": "951b7dac385ab6119fc3bbfa73b515873e1d0a2b281019b6fef76b28351efe8b",
+      "corrected_sha256": "9fb552988d39888ce20d5ebf4459d0610adef19076c2afaa823e335726a8e646",
+      "original_svg": "original_svg/hr_7db904578b2d_002.svg",
+      "corrected_svg": "svg/hr_7db904578b2d_002.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_9a86b52912cf_002",
+      "category": "unclassified",
+      "clockwise_degrees": -45,
+      "figma_component_id": "163:1682",
+      "figma_vector_id": "163:1683",
+      "original_dimensions": [
+        80,
+        69.5999984741211
+      ],
+      "corrected_dimensions": [
+        86.83271272970804,
+        36.34528926009533
+      ],
+      "path_count": 1,
+      "vertex_count": 110,
+      "original_sha256": "fddf402af4a820e82e05963ca02477fdaf4eebe1f9b6448cbbea69e2e9b2756a",
+      "corrected_sha256": "ea5279567840343c72521b5b21b9ca727fa39ff8fade5870e6066d7dca6f15eb",
+      "original_svg": "original_svg/hr_9a86b52912cf_002.svg",
+      "corrected_svg": "svg/hr_9a86b52912cf_002.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_1e6f52b89144_001",
+      "category": "unclassified",
+      "clockwise_degrees": -90,
+      "figma_component_id": "163:3128",
+      "figma_vector_id": "163:3129",
+      "original_dimensions": [
+        35.099998474121094,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        35.099998
+      ],
+      "path_count": 1,
+      "vertex_count": 111,
+      "original_sha256": "2a20ddc3dde1cd286b76121de4afd02efff7d0f1b824355f754163e980223d41",
+      "corrected_sha256": "f399fe5179ee9c650c58e867068cb9ae69c8550b20783701142b7af5a1d4899c",
+      "original_svg": "original_svg/hr_1e6f52b89144_001.svg",
+      "corrected_svg": "svg/hr_1e6f52b89144_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_684d768974ce_001",
+      "category": "unclassified",
+      "clockwise_degrees": 180,
+      "figma_component_id": "163:3182",
+      "figma_vector_id": "163:3183",
+      "original_dimensions": [
+        80,
+        27.5
+      ],
+      "corrected_dimensions": [
+        80.0,
+        27.500000000000007
+      ],
+      "path_count": 1,
+      "vertex_count": 103,
+      "original_sha256": "c7eda3506b713d8e9da2c5d00647fc75e8b08b45477b82daa78f90729d4572cd",
+      "corrected_sha256": "3fa6c45258b425db8f952dd697e5de78e790229e076e425135c142f8cae5ab57",
+      "original_svg": "original_svg/hr_684d768974ce_001.svg",
+      "corrected_svg": "svg/hr_684d768974ce_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_afc5dc841f6b_001",
+      "category": "unclassified",
+      "clockwise_degrees": 115,
+      "figma_component_id": "163:3198",
+      "figma_vector_id": "163:3199",
+      "original_dimensions": [
+        60.29999923706055,
+        80
+      ],
+      "corrected_dimensions": [
+        87.7728684061677,
+        37.72219215258713
+      ],
+      "path_count": 1,
+      "vertex_count": 151,
+      "original_sha256": "3441f56a8624d84e77ce85934339662a8447e9e26e59c7276b3a9fd33308e350",
+      "corrected_sha256": "adef4cdb288a3f5551719f636aaadf73804a7ddf043f333f18a445a382485295",
+      "original_svg": "original_svg/hr_afc5dc841f6b_001.svg",
+      "corrected_svg": "svg/hr_afc5dc841f6b_001.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_0d1eb79def0c_012",
+      "category": "unclassified",
+      "clockwise_degrees": 120,
+      "figma_component_id": "164:3274",
+      "figma_vector_id": "164:3275",
+      "original_dimensions": [
+        56.400001525878906,
+        80
+      ],
+      "corrected_dimensions": [
+        87.49017437405088,
+        37.60755976482707
+      ],
+      "path_count": 1,
+      "vertex_count": 90,
+      "original_sha256": "0e4408d748809db2a5e23d3324c5f5c1aeace3590034a844db2c512cd8702697",
+      "corrected_sha256": "4f6e594b7802ed0df92e558cfb2611f95a68f477ba63a92d23f0265333c21c89",
+      "original_svg": "original_svg/hr_0d1eb79def0c_012.svg",
+      "corrected_svg": "svg/hr_0d1eb79def0c_012.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_4afdaa6cdfcd_005",
+      "category": "unclassified",
+      "clockwise_degrees": 180,
+      "figma_component_id": "164:3304",
+      "figma_vector_id": "164:3305",
+      "original_dimensions": [
+        80,
+        52.70000076293945
+      ],
+      "corrected_dimensions": [
+        80.0,
+        52.70000099999999
+      ],
+      "path_count": 1,
+      "vertex_count": 81,
+      "original_sha256": "34356ff3554d4059df895af8dcd33d9aac3e95a552ff9e239d6164a4e503e9ee",
+      "corrected_sha256": "c09546f17c41bfdbe75733204fd5194436b33b4833041bf3959c511c9810cec3",
+      "original_svg": "original_svg/hr_4afdaa6cdfcd_005.svg",
+      "corrected_svg": "svg/hr_4afdaa6cdfcd_005.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_63ff5c3a8754_005",
+      "category": "unclassified",
+      "clockwise_degrees": 180,
+      "figma_component_id": "164:3452",
+      "figma_vector_id": "164:3453",
+      "original_dimensions": [
+        80,
+        30.700000762939453
+      ],
+      "corrected_dimensions": [
+        80.0,
+        30.70000099999999
+      ],
+      "path_count": 1,
+      "vertex_count": 159,
+      "original_sha256": "883d535e8f88a0acce057c3c56221940e710c31d401ab7b6b79a49b17adacdd2",
+      "corrected_sha256": "b7726b5af43ced1a367ee2c6186270f29a57d2356ff2f1221ef6afafd96b6474",
+      "original_svg": "original_svg/hr_63ff5c3a8754_005.svg",
+      "corrected_svg": "svg/hr_63ff5c3a8754_005.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_fc2cc08f9136_002",
+      "category": "unclassified",
+      "clockwise_degrees": -90,
+      "figma_component_id": "164:3526",
+      "figma_vector_id": "164:3527",
+      "original_dimensions": [
+        64.9000015258789,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        64.900002
+      ],
+      "path_count": 1,
+      "vertex_count": 87,
+      "original_sha256": "7ae5cabfeb71af23093830bcc067662c13e437c217ff7846a3b3dc297dddf40f",
+      "corrected_sha256": "112e3b69f0709cb8075a5d64a4e86ec11a3fdef17bb7d453876cd049cb8acccb",
+      "original_svg": "original_svg/hr_fc2cc08f9136_002.svg",
+      "corrected_svg": "svg/hr_fc2cc08f9136_002.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_5f49ff715a31_006",
+      "category": "unclassified",
+      "clockwise_degrees": -90,
+      "figma_component_id": "164:3618",
+      "figma_vector_id": "164:3619",
+      "original_dimensions": [
+        46.20000076293945,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        46.20000099999999
+      ],
+      "path_count": 1,
+      "vertex_count": 51,
+      "original_sha256": "2926f49e4824e29738db64c87e18cbfe64c8ad9fc1b2e3c3004584d617ca7fd5",
+      "corrected_sha256": "3c948a42f61dde4ac7b8f7c2675cf490e114aa8fcfa7c465e29f9d4807ffa8d4",
+      "original_svg": "original_svg/hr_5f49ff715a31_006.svg",
+      "corrected_svg": "svg/hr_5f49ff715a31_006.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_8ad51af48f07_006",
+      "category": "unclassified",
+      "clockwise_degrees": -45,
+      "figma_component_id": "164:3646",
+      "figma_vector_id": "164:3647",
+      "original_dimensions": [
+        73.30000305175781,
+        80
+      ],
+      "corrected_dimensions": [
+        82.80220619826507,
+        70.2157026647174
+      ],
+      "path_count": 1,
+      "vertex_count": 116,
+      "original_sha256": "cb24ef568536d81eebe8786c3db7677e2e25a2bd84385b416ca3ccf3c84d19c2",
+      "corrected_sha256": "92252a74bceb39b9cdb31ef06b7967be1364e436fb0aa743ed85600e0f64003e",
+      "original_svg": "original_svg/hr_8ad51af48f07_006.svg",
+      "corrected_svg": "svg/hr_8ad51af48f07_006.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_528c38ce3c74_006",
+      "category": "unclassified",
+      "clockwise_degrees": -115,
+      "figma_component_id": "164:3680",
+      "figma_vector_id": "164:3681",
+      "original_dimensions": [
+        49.599998474121094,
+        80
+      ],
+      "corrected_dimensions": [
+        88.84676016819333,
+        19.722817419908665
+      ],
+      "path_count": 1,
+      "vertex_count": 90,
+      "original_sha256": "413d58ec47caeb8f1fa9b7de8c9f42c67823f47e1ef3653c786158cfa61e8f1a",
+      "corrected_sha256": "be03dfad6fda1d5ed435b67a9012b9baafaf090910f4c0f1117e53a6e10e52aa",
+      "original_svg": "original_svg/hr_528c38ce3c74_006.svg",
+      "corrected_svg": "svg/hr_528c38ce3c74_006.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_ae24aa990ad0_006",
+      "category": "unclassified",
+      "clockwise_degrees": 90,
+      "figma_component_id": "164:3736",
+      "figma_vector_id": "164:3737",
+      "original_dimensions": [
+        33.29999923706055,
+        80
+      ],
+      "corrected_dimensions": [
+        80.0,
+        33.299999
+      ],
+      "path_count": 1,
+      "vertex_count": 44,
+      "original_sha256": "977941a8b6d63adfc50ff83f6100979c6a369b0a8ade96312ec85b48ec18ccb8",
+      "corrected_sha256": "9407af5d136b0da2e0846ee3fcfcff91948b1950ba91bda96ee48b159036e4bd",
+      "original_svg": "original_svg/hr_ae24aa990ad0_006.svg",
+      "corrected_svg": "svg/hr_ae24aa990ad0_006.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    },
+    {
+      "figure_id": "hr_c169211e3a2a_014",
+      "category": "unclassified",
+      "clockwise_degrees": -90,
+      "figma_component_id": "164:3938",
+      "figma_vector_id": "164:3939",
+      "original_dimensions": [
+        80,
+        48.099998474121094
+      ],
+      "corrected_dimensions": [
+        48.099998,
+        80.0
+      ],
+      "path_count": 1,
+      "vertex_count": 86,
+      "original_sha256": "801fae60a38de01dc1b2b1b1f5a2b4035831e92ef08ca65c64c4e50e387d5fd3",
+      "corrected_sha256": "f324fb5486ffe921f9ebdbbe40ddd7f62709c54767056d312f5e07165a93bd27",
+      "original_svg": "original_svg/hr_c169211e3a2a_014.svg",
+      "corrected_svg": "svg/hr_c169211e3a2a_014.svg",
+      "orientation_basis": "visual semantic review of complete 4,005-glyph display collection"
+    }
+  ]
+}

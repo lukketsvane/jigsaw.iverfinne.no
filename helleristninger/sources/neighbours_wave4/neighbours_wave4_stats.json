@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "elapsed_seconds": 467.18,
+  "baseline_manifests_checked": 21,
+  "candidates_discovered": 2080,
+  "candidates_after_id_url_dedup": 2079,
+  "manifest_total": 210,
+  "traceable_total": 172,
+  "quarantined_painted_photo": 38,
+  "geolocated_epsg4326": 30,
+  "dated_total": 194,
+  "by_country": {
+    "FI": 27,
+    "GB": 4,
+    "LT": 1,
+    "NO": 1,
+    "RU": 5,
+    "SE": 172
+  },
+  "by_archive": {
+    "europeana": 202,
+    "wikimedia": 8
+  },
+  "by_media_type": {
+    "bw_tracing": 156,
+    "painted_photo": 38,
+    "rubbing_frottage": 16
+  },
+  "by_license": {
+    "CC BY 4.0": 78,
+    "Public Domain": 1,
+    "CC BY-SA 2.0": 1,
+    "GFDL": 1,
+    "CC BY-SA 4.0": 57,
+    "CC BY 3.0": 4,
+    "CC0 1.0": 68
+  },
+  "sha256_integrity": {
+    "verified_ok": 210,
+    "sha256_mismatch": 0
+  },
+  "reject_and_dedup_stats": {
+    "reject_not_tracing": 874,
+    "reject_outdoor_scenic_photo": 59,
+    "reject_http_429": 814,
+    "reject_too_small_176x200": 1,
+    "reject_too_small_157x374": 1,
+    "reject_prose_text_sheet": 3,
+    "reject_color_not_rubbing": 4,
+    "dedup_sha256": 29,
+    "reject_too_small_299x179": 8,
+    "reject_too_small_298x179": 2,
+    "reject_corrupt": 3,
+    "reject_too_small_400x179": 1,
+    "reject_too_small_400x157": 1,
+    "reject_too_small_400x178": 1,
+    "reject_too_small_400x139": 2,
+    "reject_too_small_400x172": 3,
+    "reject_too_small_400x120": 3,
+    "reject_too_small_400x158": 2,
+    "reject_too_small_400x166": 1,
+    "reject_too_small_400x127": 2,
+    "reject_too_small_400x151": 2,
+    "reject_too_small_400x163": 1,
+    "reject_too_small_400x91": 1,
+    "reject_too_small_400x135": 1,
+    "reject_too_small_400x129": 1,
+    "reject_http_403": 49
+  }
+}
