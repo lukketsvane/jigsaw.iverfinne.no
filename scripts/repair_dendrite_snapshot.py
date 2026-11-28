@@ -11,6 +11,7 @@ import copy
 import hashlib
 import json
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -23,12 +24,16 @@ from shapely.errors import GEOSException
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
+from heller_jigsaw.geometry.export import write_outline_svg, write_cut_svg, write_pieces_svg
 from heller_jigsaw.geometry.outline import from_svg
 from heller_jigsaw.geometry.partition import CanonicalEdge, FaceRecord, PlanarPartition
 from heller_jigsaw.geometry.validate import ValidationConfig, analyze_piece_fabrication, validate_partition
 from heller_jigsaw.production.audit import measure
 from heller_jigsaw.production.geometry import face_from_edges
 from heller_jigsaw.trilobite_dendrite.audit_and_lock import sparse_lock_check, sparse_pair_margin
+from heller_jigsaw.trilobite_dendrite.export_and_render import (
+    verify_exported_svgs, write_dendrite_assembly_svg, write_engrave_svg, write_production_svg,
+)
 from heller_jigsaw.trilobite_dendrite.trilobites import verify_engraving_clearance
 
 TIP_LIMIT = 6.0
@@ -341,6 +346,22 @@ def propose(data, outline, strokes, max_area_edits=16):
     }
 
 
+
+def verify_candidate_svg(candidate, strokes):
+    """Round-trip temporary manufacturing layers without publishing cut files."""
+    with tempfile.TemporaryDirectory(prefix="dendrite-reimport-") as directory:
+        folder = Path(directory)
+        write_outline_svg(candidate.outline, folder / "outline.svg")
+        write_cut_svg(candidate, folder / "cut.svg")
+        write_pieces_svg(candidate, folder / "pieces.svg")
+        write_engrave_svg(candidate, strokes, folder / "engrave.svg")
+        write_production_svg(candidate, strokes, folder / "production.svg")
+        return verify_exported_svgs(
+            folder, expected_n=candidate.num_pieces, expected_trilobites=len(strokes),
+            min_segment_mm=0.05, min_engrave_clearance_mm=1.5,
+        )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
@@ -379,14 +400,21 @@ def main():
         and report["engraving_clearance"]["all_passed"]
         and all(fabrication_ok(f.polygon) for f in candidate.faces)
     )
+    report["independent_svg_reimport"] = verify_candidate_svg(candidate, strokes)
+    report["preflight_passed"] = (
+        report["preflight_passed"] and report["independent_svg_reimport"]["all_svg_gates_passed"]
+    )
     report["pending_checks"] = ["source motif fidelity", "full finite translation motion",
-        "full sampled rigid motion", "independent production SVG re-import", "physical fabrication"]
+        "full sampled rigid motion", "physical fabrication"]
+    if not report["independent_svg_reimport"]["all_svg_gates_passed"]:
+        report["pending_checks"].append("independent production SVG re-import")
     report["all_production_gates_passed"] = False
     if {name: sha256(source/name) for name in files} != hashes:
         raise RuntimeError("Source bundle changed during candidate generation")
     output.mkdir(parents=True,exist_ok=False)
     (output/"partition.json").write_text(json.dumps(candidate.to_dict(),indent=2),encoding="utf-8")
     report["candidate_partition_sha256"] = sha256(output/"partition.json")
+    write_dendrite_assembly_svg(candidate, strokes, output/"REVIEW-ONLY-assembly.svg")
     (output/"candidate-audit.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     print(json.dumps({k:report[k] for k in ("before","after","preflight_passed","changed_faces","pending_checks")},indent=2),flush=True)
     print("Candidate only:",output,flush=True)

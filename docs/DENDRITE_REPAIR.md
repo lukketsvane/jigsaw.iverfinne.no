@@ -26,9 +26,11 @@ grown by transferring area along an existing interior seam; the original
 outline is preserved. The final candidate is independently reconstructed and
 checked as a complete partition.
 
-The new directory contains a candidate partition and a preflight audit with
-source hashes, changed faces and before/after metrics. It deliberately does not
-contain a production cut file or a copied production approval. Changed faces
+The new directory contains a candidate partition, a review-only assembly SVG,
+and a preflight audit with source hashes, changed faces and before/after metrics.
+Temporary cut, pieces, engraving and layered SVGs are independently re-imported
+and then discarded. The candidate deliberately does not contain a production
+cut file or a copied production approval. Changed faces
 have stale aligned/direct IoU removed, because the old saved run did not retain
 the original placed motif geometry.
 
@@ -49,10 +51,37 @@ labeled as a passed 750-piece release.
 .\.venv\Scripts\python.exe scripts/run_tests.py -q tests/test_dendrite_snapshot_repair.py
 ```
 
+## Verified Shadow candidate (2026-11-28)
+
+The local candidate at `runs/dendrite-trilobite-750-repair-preflight/` was
+created by ten shared-seam edits affecting 16 faces. The original source
+partition, outline, engraving and production-audit hashes were verified after
+repair. All 750 asset IDs, all 1,497 junction vertices and all 86 exterior
+edges match the original.
+
+| Metric | Original | Candidate | Limit |
+| --- | ---: | ---: | ---: |
+| Worst thin-tip loss (mm) | 7.6048 | 5.9631 | 6.0 max |
+| Pieces with thin-tip loss above 6 mm | 2 | 0 | 0 |
+| Max/min piece area ratio | 5.4277 | 3.9466 | 4.0 max |
+| Smallest piece area (mm²) | 304.093 | 418.210 | — |
+| Sampled directional lock margin (mm) | 3.46875 | 3.46875 | 3.0 min |
+| Reported coverage symmetric difference (mm²) | 0 | 0 | 0 |
+| Reported pairwise overlap (mm²) | 0 | 0 | 0 |
+| Minimum segment (mm) | 0.06486 | 0.06486 | 0.05 min |
+
+All geometric preflight gates and the four-kerf fabrication sweep passed.
+The independently generated SVGs passed all 12 round-trip gates: 750 faces,
+zero duplicate cuts, zero reported gaps/overlaps and 7,701 engraving paths
+with no clearance violations (minimum 1.637 mm). Candidate partition SHA-256:
+`b3f6847234a68f121137c6db8a789b19e4921ce753c14c3aacba83d9f495ec2f`.
+The actual candidate files remain in the private ignored run directory.
+
 ## Remaining verification
 
 Even when a candidate passes preflight, do not manufacture or distribute it
 as a final release. Recompute the original motif fidelity, the full finite
 translation and sampled rigid-motion screens, then independently re-import
-the exported cut, engraving and production SVGs. Physical material trials
+the final exported cut, engraving and production SVGs. The temporary SVG
+round-trip does not replace verification of the eventual final bundle. Physical material trials
 and rights review remain separate requirements.

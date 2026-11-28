@@ -135,3 +135,14 @@ def test_pair_edit_validates_both_incident_faces():
     a,b,_,_ = result
     assert a.union(b).symmetric_difference(polys[0].union(polys[1])).area < 1e-6
     assert row["coords"] == old
+
+
+def test_candidate_independent_svg_roundtrip():
+    part = fixture_partition()
+    strokes = {0: [[(4, y), (12, y)] for y in (4, 7, 10, 13, 16, 19)]}
+    result = repair.verify_candidate_svg(part, strokes)
+    assert result["all_svg_gates_passed"], result["gates"]
+    assert result["reimported_face_count"] == 2
+    assert result["duplicate_cut_pairs"] == 0
+    assert result["engrave_path_count"] == 6
+    assert result["engrave_reimport_violations"] == 0
