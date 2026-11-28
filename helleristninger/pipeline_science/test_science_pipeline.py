@@ -310,11 +310,27 @@ def test_end_to_end_pipeline_science_and_disagreement_logging(tmp_path: Path) ->
             assert root.attrib["width"].endswith("px")
             assert r["size_mm"]["width_mm"] is None
 
-    # Check Alta gazetteer & literature match
+    # Check Alta gazetteer, chronology, & literature match
     alta_rec = next(r for r in recs if r["core_region"] == "alta")
     assert alta_rec["site_panel_id"] == "Askeladden:1001"
     assert alta_rec["coordinates"]["crs"] == "EPSG:4326"
     assert len(alta_rec["literature"]) >= 1
+    assert alta_rec["dating_method"] == "shoreline_displacement"
+    assert alta_rec["date_from_year"] < 0 and alta_rec["date_to_year"] < 0
+
+    # Verify incremental reuse_existing=True preserves outputs cleanly
+    summary_reused = run_science_pipeline(
+        base_dir=base,
+        sources_dir=base / "sources",
+        metadata_dir=meta_dir,
+        record_dir=base / "scientific_record",
+        qa_dir=base / "qa",
+        taxonomy_path=Path(__file__).resolve().parent.parent.parent / "hellerisninger" / "taxonomy.json",
+        qa_min_fraction=0.50,
+        reuse_existing=True,
+    )
+    assert summary_reused["total_figures"] == 4
+    assert summary_reused["reused_plates"] == 4
 
     # Check Østfold unverified coordinates honestly flagged null
     ost_rec = next(r for r in recs if r["core_region"] == "ostfold")

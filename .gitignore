@@ -14,14 +14,8 @@ helleristninger/sources/*/raw/
 helleristninger/sources/*/quarantine_raw/
 helleristninger/sources/**/raw/
 helleristninger/sources/**/quarantine_raw/
-/helleristninger/jigsaw_corpus/processed/masks/
-/helleristninger/jigsaw_corpus/processed/sdf/
-/helleristninger/jigsaw_corpus/processed/contact_sheets/
-/helleristninger/jigsaw_corpus/processed/figma_sheets/
-/helleristninger/jigsaw_corpus/masks/
-/helleristninger/jigsaw_corpus/sdf/
-/helleristninger/jigsaw_corpus/contact_sheets/
-/helleristninger/jigsaw_corpus/figma_sheets/
+/helleristninger/jigsaw_corpus/processed/
+/helleristninger/jigsaw_corpus/sources/*/raw/
 /helleristninger/puzzle_750/weakest_review_packet/
 /helleristninger/puzzle_750/*.png
 /helleristninger/puzzle_750/partition.json

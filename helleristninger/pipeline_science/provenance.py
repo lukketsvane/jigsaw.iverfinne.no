@@ -584,10 +584,165 @@ def _format_entry_panel_id(entry: Dict[str, Any]) -> Optional[str]:
     return None
 
 
+def load_supplementary_site_indexes(sources_dir: Optional[Path]) -> Dict[str, Dict[str, Dict[str, Any]]]:
+    """Load fast ID and exact-name lookup tables from sites_norway.jsonl and sites_sweden.jsonl."""
+    by_id: Dict[str, Dict[str, Any]] = {}
+    by_name: Dict[str, Dict[str, Any]] = {}
+    if not sources_dir or not sources_dir.is_dir():
+        return {"by_id": by_id, "by_name": by_name}
+
+    no_path = sources_dir / "askeladden_kulturminnesok" / "sites_norway.jsonl"
+    if no_path.is_file():
+        with open(no_path, "r", encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                try:
+                    d = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                lat, lon = d.get("lat"), d.get("lon")
+                if not (isinstance(lat, (int, float)) and isinstance(lon, (int, float))):
+                    continue
+                ask_id = str(d.get("askeladden_lokalitet_id") or "").strip()
+                entry = {
+                    "site_panel_id": f"Askeladden:{ask_id}" if ask_id else None,
+                    "lat": float(lat),
+                    "lon": float(lon),
+                    "precision": "askeladden_locality_point",
+                    "provenance": str(d.get("coord_source") or "askeladden_kulturminnesok/sites_norway.jsonl"),
+                    "raw_dating": str(d.get("eksakt_datering") or d.get("datering") or ""),
+                }
+                if ask_id and ask_id not in by_id:
+                    by_id[f"askeladden:{ask_id}".lower()] = entry
+                    by_id[ask_id.lower()] = entry
+                for nm_key in ("gardsnavn", "navn"):
+                    nm = _norm_key(str(d.get(nm_key) or ""))
+                    if len(nm) >= 4:
+                        k = f"NO:{nm}"
+                        if k not in by_name:
+                            by_name[k] = entry
+
+    se_path = sources_dir / "raa_fornsok_ksamsok" / "sites_sweden.jsonl"
+    if se_path.is_file():
+        with open(se_path, "r", encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                try:
+                    d = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                c = d.get("coordinates") if isinstance(d.get("coordinates"), dict) else {}
+                lat, lon = c.get("lat"), c.get("lon")
+                if not (isinstance(lat, (int, float)) and isinstance(lon, (int, float))):
+                    continue
+                lam = str(d.get("lamning_id") or "").strip()
+                raa = str(d.get("raa_id") or "").strip()
+                pid = f"{lam} ({raa})" if (lam and raa) else (lam or raa or None)
+                entry = {
+                    "site_panel_id": pid,
+                    "lat": float(lat),
+                    "lon": float(lon),
+                    "precision": "raa_fornsok_centroid",
+                    "provenance": "raa_fornsok_ksamsok/sites_sweden.jsonl",
+                    "raw_dating": str(d.get("dating") or ""),
+                }
+                if lam and lam.lower() not in by_id:
+                    by_id[lam.lower()] = entry
+                if raa and raa.lower() not in by_id:
+                    by_id[raa.lower()] = entry
+                pl = _norm_key(str(d.get("place_label") or ""))
+                if len(pl) >= 4:
+                    k = f"SE:{pl}"
+                    if k not in by_name:
+                        by_name[k] = entry
+
+    for sub_rel, ctry in (
+        ("nordic_neighbours/sites_denmark.jsonl", "DK"),
+        ("nordic_neighbours/sites_finland.jsonl", "FI"),
+    ):
+        sp = sources_dir / sub_rel
+        if sp.is_file():
+            with open(sp, "r", encoding="utf-8") as f:
+                for line in f:
+                    if not line.strip():
+                        continue
+                    try:
+                        d = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    c = d.get("coordinates") if isinstance(d.get("coordinates"), dict) else {}
+                    lat, lon = c.get("lat"), c.get("lon")
+                    if not (isinstance(lat, (int, float)) and isinstance(lon, (int, float))):
+                        continue
+                    sid = str(d.get("site_id") or d.get("kohdetunnus") or "").strip()
+                    entry = {
+                        "site_panel_id": sid or None,
+                        "lat": float(lat),
+                        "lon": float(lon),
+                        "precision": str(c.get("precision") or f"{ctry.lower()}_register_point"),
+                        "provenance": str(c.get("provenance") or f"sources/{sub_rel}"),
+                        "raw_dating": str(d.get("raw_dating") or d.get("period_label") or ""),
+                    }
+                    if sid and sid.lower() not in by_id:
+                        by_id[sid.lower()] = entry
+                    sn = _norm_key(str(d.get("site") or ""))
+                    if len(sn) >= 4:
+                        k = f"{ctry}:{sn}"
+                        if k not in by_name:
+                            by_name[k] = entry
+
+    return {"by_id": by_id, "by_name": by_name}
+
+
+def resolve_chronology_fields(
+    record: Dict[str, Any],
+    motif_class: str,
+    raw_dating: str = "",
+    metadata_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Resolve structured numeric dating fields via helleristninger/metadata/chronology.py."""
+    try:
+        from helleristninger.metadata.chronology import resolve_chronology
+        hints = list(record.get("motif_hints") or [])
+        if motif_class and motif_class not in ("unclassified_motif", "multi_motif_panel") and motif_class not in hints:
+            hints.append(motif_class)
+        rec_copy = dict(record)
+        rec_copy["motif_hints"] = hints
+        if raw_dating and not rec_copy.get("raw_dating"):
+            rec_copy["raw_dating"] = raw_dating
+        res = resolve_chronology(rec_copy)
+        return {
+            "date_from_year": res.get("date_from_year"),
+            "date_to_year": res.get("date_to_year"),
+            "date_midpoint_year": res.get("date_midpoint_year"),
+            "dating_method": res.get("dating_method") or "unknown",
+            "dating_precision_years": res.get("dating_precision_years"),
+            "period_label": res.get("period_label") or "Unknown / Unverified Chronology",
+            "radiocarbon_refs": list(res.get("radiocarbon_refs") or []),
+            "elevation_m_asl": res.get("elevation_m_asl"),
+            "dating_citation": res.get("dating_citation"),
+        }
+    except Exception:
+        return {
+            "date_from_year": None,
+            "date_to_year": None,
+            "date_midpoint_year": None,
+            "dating_method": "unknown",
+            "dating_precision_years": None,
+            "period_label": "Unknown / Unverified Chronology",
+            "radiocarbon_refs": [],
+            "elevation_m_asl": None,
+            "dating_citation": None,
+        }
+
+
 def resolve_site_and_coords(
     record: Dict[str, Any],
     gazetteer_entries: List[Dict[str, Any]],
     core_region: str,
+    supp_indexes: Optional[Dict[str, Dict[str, Dict[str, Any]]]] = None,
 ) -> Tuple[Optional[str], str, Optional[Dict[str, Any]], Dict[str, Any]]:
     """Resolve verified site_panel_id and EPSG:4326 coordinates without ever fabricating."""
     rec_coords = record.get("coordinates") if isinstance(record.get("coordinates"), dict) else {}
@@ -688,6 +843,32 @@ def resolve_site_and_coords(
                 "provenance": src_prov,
             }
             prov = {"crs": "EPSG:4326", "status": "verified", "reason": f"gazetteer_match_score_{best_score}"}
+            return panel_id, panel_id_prov, coords, prov
+
+    # Fallback lookup against crawled Askeladden (sites_norway.jsonl) & RAÄ (sites_sweden.jsonl) registers
+    if supp_indexes:
+        by_id = supp_indexes.get("by_id", {})
+        by_name = supp_indexes.get("by_name", {})
+        supp_hit = None
+        for cand_id in (panel_id, rec_id, record.get("askeladden_id"), record.get("lamning_id"), record.get("raa_id")):
+            if cand_id and str(cand_id).strip().lower() in by_id:
+                supp_hit = by_id[str(cand_id).strip().lower()]
+                break
+        if supp_hit is None and site_str:
+            ctry = str(record.get("country") or "").upper()
+            supp_hit = by_name.get(f"{ctry}:{site_str}")
+        if supp_hit is not None:
+            if not panel_id and supp_hit.get("site_panel_id"):
+                panel_id = supp_hit["site_panel_id"]
+                panel_id_prov = f"register:{supp_hit['provenance']}"
+            coords = {
+                "crs": "EPSG:4326",
+                "lat": round(float(supp_hit["lat"]), 6),
+                "lon": round(float(supp_hit["lon"]), 6),
+                "precision": supp_hit["precision"],
+                "provenance": supp_hit["provenance"],
+            }
+            prov = {"crs": "EPSG:4326", "status": "verified", "reason": supp_hit["provenance"]}
             return panel_id, panel_id_prov, coords, prov
 
     reason = (

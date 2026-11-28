@@ -60,7 +60,7 @@ def consolidate() -> Dict[str, object]:
             **stats,
         }
 
-    for existing_name in ("sources", "metadata", "scientific_record", "qa", "pipeline_science", "science", "dataset", "explorer", "releases"):
+    for existing_name in ("sources", "metadata", "scientific_record", "qa", "pipeline_science", "science", "dataset", "explorer", "atlas", "releases"):
         p = HELLER_DIR / existing_name
         if p.exists():
             files = [f for f in p.rglob("*") if f.is_file()]

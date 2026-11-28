@@ -41,6 +41,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from helleristninger.science.plots import (  # noqa: E402
+    plot_chronology_geospatial,
     plot_corpus_overview,
     plot_dual_trace_reliability,
     plot_morphometric_comparison,
@@ -664,6 +665,99 @@ def run_dual_trace_analysis(
     }
 
 
+def run_chronological_and_geospatial_analysis(records: List[Dict[str, Any]]) -> Tuple[Dict[str, Any], List[Tuple[float, float, str]]]:
+    """Analyze numeric dating trajectories (9000 BCE - 500 CE) and EPSG:4326 geospatial gradients."""
+    dated = [r for r in records if r.get("date_midpoint_year") is not None]
+    geo = [r for r in records if r.get("lat") is not None and r.get("lon") is not None]
+
+    dm_counts = collections.Counter(str(r.get("dating_method") or "unknown") for r in records)
+    country_counts = collections.Counter(str(r.get("country") or "unknown") for r in records)
+
+    time_bin_defs = [
+        ("9000–5000 BCE", "9k–5k BCE", -9500, -5000),
+        ("5000–3500 BCE", "5k–3.5k", -5000, -3500),
+        ("3500–2000 BCE", "3.5k–2k", -3500, -2000),
+        ("2000–1100 BCE", "2k–1.1k", -2000, -1100),
+        ("1100–500 BCE", "1.1k–500", -1100, -500),
+        ("500 BCE–500 CE", "500BC–500AD", -500, 501),
+    ]
+    time_bins: List[Dict[str, Any]] = []
+    if dated:
+        for label, short_lbl, lo, hi in time_bin_defs:
+            sub = [r for r in dated if lo <= float(r["date_midpoint_year"]) < hi]
+            if not sub:
+                continue
+            fc = collections.Counter(r["motif_family"] for r in sub)
+            scis = [float(r["shape_complexity_index"]) for r in sub if r.get("shape_complexity_index") is not None]
+            elevs = [float(r["elevation_m_asl"]) for r in sub if r.get("elevation_m_asl") is not None]
+            time_bins.append({
+                "label": label,
+                "short_label": short_lbl,
+                "count": len(sub),
+                "family_counts": dict(fc),
+                "median_complexity": float(np.median(scis)) if scis else None,
+                "median_elevation_m_asl": float(np.median(elevs)) if elevs else None,
+            })
+
+    # Spearman correlations over time
+    time_trends: Dict[str, Any] = {}
+    if len(dated) >= 10:
+        for mkey, mlabel in [
+            ("aspect_ratio", "Aspect Ratio"),
+            ("compactness", "Compactness"),
+            ("solidity", "Convex Solidity"),
+            ("shape_complexity_index", "Shape Complexity (P/√A)"),
+            ("cup_marks_count", "Associated Cup Marks"),
+        ]:
+            pairs = [(float(r["date_midpoint_year"]), float(r[mkey])) for r in dated if r.get(mkey) is not None]
+            if len(pairs) >= 10:
+                xs, ys = zip(*pairs)
+                rho, pval = stats.spearmanr(xs, ys)
+                if not math.isnan(rho):
+                    time_trends[mkey] = {"label": mlabel, "n": len(pairs), "rho": float(rho), "p_value": float(pval)}
+
+    # Latitude vs Date gradient
+    lat_grad: Dict[str, Any] = {"tested": False}
+    lat_date_pairs = [
+        (float(r["lat"]), float(r["date_midpoint_year"]))
+        for r in records
+        if r.get("lat") is not None and r.get("date_midpoint_year") is not None
+    ]
+    if len(lat_date_pairs) >= 10:
+        lats_gd, dates_gd = zip(*lat_date_pairs)
+        rho, pval = stats.spearmanr(lats_gd, dates_gd)
+        if not math.isnan(rho):
+            lat_grad = {"tested": True, "n": len(lat_date_pairs), "rho": float(rho), "p_value": float(pval)}
+
+    geo_summary: Dict[str, Any] = {}
+    if geo:
+        lats = np.array([float(r["lat"]) for r in geo])
+        lons = np.array([float(r["lon"]) for r in geo])
+        geo_summary = {
+            "lat_min": float(np.min(lats)),
+            "lat_median": float(np.median(lats)),
+            "lat_max": float(np.max(lats)),
+            "lon_min": float(np.min(lons)),
+            "lon_median": float(np.median(lons)),
+            "lon_max": float(np.max(lons)),
+        }
+
+    geo_points = [(float(r["lat"]), float(r["lon"]), str(r["period_norm"])) for r in geo]
+    summary = {
+        "dated_count": len(dated),
+        "dated_pct": (100.0 * len(dated) / len(records)) if records else 0.0,
+        "geolocated_count": len(geo),
+        "geolocated_pct": (100.0 * len(geo) / len(records)) if records else 0.0,
+        "dating_method_counts": dict(dm_counts),
+        "country_counts": dict(country_counts),
+        "time_bins": time_bins,
+        "temporal_spearman_trends": time_trends,
+        "latitude_gradient": lat_grad,
+        "geospatial_extent": geo_summary,
+    }
+    return summary, geo_points
+
+
 def _fmt_num(val: Optional[float], digits: int = 2) -> str:
     if val is None:
         return "n/a"
@@ -830,7 +924,44 @@ def build_markdown_report(metrics: Dict[str, Any]) -> str:
     lines.append("")
     lines.append("---")
     lines.append("")
-    lines.append("## 5. Methodology, Reproducibility & Honest Limitations")
+    lines.append("## 5. Chronological Trajectories (9000 BCE – 500 CE) & Geospatial Gradients")
+    lines.append("")
+    cg = metrics.get("chronology_geospatial") or {}
+    lines.append(
+        f"- **Numerically Dated Figures:** `{cg.get('dated_count', 0)}` / `{ov['total_figures']}` (`{cg.get('dated_pct', 0.0):.1f}%`)\n"
+        f"- **Geolocated (EPSG:4326) Figures:** `{cg.get('geolocated_count', 0)}` / `{ov['total_figures']}` (`{cg.get('geolocated_pct', 0.0):.1f}%`)"
+    )
+    if cg.get("geospatial_extent"):
+        ge = cg["geospatial_extent"]
+        lines.append(
+            f"- **Spatial Extent:** Latitude `{ge['lat_min']:.2f}°N`–`{ge['lat_max']:.2f}°N` (median `{ge['lat_median']:.2f}°N`), "
+            f"Longitude `{ge['lon_min']:.2f}°E`–`{ge['lon_max']:.2f}°E` (median `{ge['lon_median']:.2f}°E`)"
+        )
+    if cg.get("latitude_gradient", {}).get("tested"):
+        lg = cg["latitude_gradient"]
+        lines.append(
+            f"- **North–South Chronological Gradient (Latitude vs. Midpoint Year):** Spearman $\\rho = {lg['rho']:+.3f}$ ($n = {lg['n']}$, $p = {_fmt_p(lg['p_value'])}$)"
+        )
+    lines.append("")
+    if cg.get("time_bins"):
+        lines.append("| Chronological Bin | $n$ | Animal | Vessel | Human | Symbol | Scene/Uncl. | Med. $P/\\sqrt{A}$ | Med. Elev. (m a.s.l.) |")
+        lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+        for b in cg["time_bins"]:
+            fc = b["family_counts"]
+            lines.append(
+                f"| {b['label']} | {b['count']} | {fc.get('animal', 0)} | {fc.get('vessel', 0)} | {fc.get('human', 0)} | {fc.get('symbol', 0)} | {fc.get('scene_or_unclassified', 0)} | {_fmt_num(b.get('median_complexity'))} | {_fmt_num(b.get('median_elevation_m_asl'), 1)} |"
+            )
+        lines.append("")
+    if cg.get("temporal_spearman_trends"):
+        lines.append("**Temporal Spearman Correlations (Date Midpoint Year vs. Morphology):**")
+        for _, tr in cg["temporal_spearman_trends"].items():
+            lines.append(f"- {tr['label']}: $\\rho = {tr['rho']:+.3f}$ ($n = {tr['n']}$, $p = {_fmt_p(tr['p_value'])}$)")
+        lines.append("")
+    lines.append("![Chronological and Geospatial](figures/fig5_chronology_geospatial.png)")
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("## 6. Methodology, Reproducibility & Honest Limitations")
     lines.append("")
     lines.append("### Reproducibility")
     lines.append("```powershell")
@@ -891,8 +1022,12 @@ def analyze(
             calibrated_count += 1
 
         coords = rec.get("coordinates")
+        lat_val = None
+        lon_val = None
         if isinstance(coords, dict) and coords.get("lat") is not None and coords.get("lon") is not None:
             coords_count += 1
+            lat_val = float(coords["lat"])
+            lon_val = float(coords["lon"])
 
         site_panel_id = rec.get("site_panel_id")
         if site_panel_id not in (None, "", "null", "unknown"):
@@ -958,6 +1093,14 @@ def analyze(
             "figure_id": fid,
             "region_norm": reg_norm,
             "period_norm": per_norm,
+            "country": str(rec.get("country") or "unknown"),
+            "lat": lat_val,
+            "lon": lon_val,
+            "date_from_year": rec.get("date_from_year"),
+            "date_to_year": rec.get("date_to_year"),
+            "date_midpoint_year": rec.get("date_midpoint_year"),
+            "dating_method": rec.get("dating_method") or "unknown",
+            "elevation_m_asl": rec.get("elevation_m_asl"),
             "motif_family": fam,
             "motif_class": mcls,
             "archive": archive,
@@ -1000,6 +1143,7 @@ def analyze(
     regional_results = run_regional_comparison(enriched_records)
     rec_by_id = {r["figure_id"]: r for r in enriched_records}
     qa_results = run_dual_trace_analysis(qa_report, disagreements, rec_by_id, len(enriched_records))
+    chrono_geo_results, geo_points = run_chronological_and_geospatial_analysis(enriched_records)
 
     metrics = {
         "release": "v2026.W48",
@@ -1015,6 +1159,7 @@ def analyze(
         "morphometrics_veide_vs_jordbruk": morph_results,
         "regional_iconography": regional_results,
         "dual_trace_reliability": qa_results,
+        "chronology_geospatial": chrono_geo_results,
     }
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1025,6 +1170,7 @@ def analyze(
     plot_morphometric_comparison(morph_results, raw_groups, fig_dir / "fig2_morphometrics_veide_vs_jordbruk.png")
     plot_regional_iconography(regional_results, fig_dir / "fig3_regional_iconography_heatmap.png")
     plot_dual_trace_reliability(qa_results, fig_dir / "fig4_dual_trace_reliability.png")
+    plot_chronology_geospatial(chrono_geo_results, geo_points, fig_dir / "fig5_chronology_geospatial.png")
 
     (out_dir / "findings_metrics.json").write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
     (out_dir / "findings_v2026.W48.md").write_text(build_markdown_report(metrics), encoding="utf-8")

@@ -530,3 +530,136 @@ def plot_dual_trace_reliability(qa_summary: Dict[str, Any], out_png: Path) -> No
 
     _footer(cv, "Bars = mean IoU; whiskers = IQR (25th-75th pct); dark dots = median IoU; dashed line = 0.80 threshold.")
     cv.save(out_png)
+
+
+def plot_chronology_geospatial(
+    chrono_geo: Dict[str, Any],
+    geo_points: List[Tuple[float, float, str]],
+    out_png: Path,
+) -> None:
+    """Figure 5: Chronological trajectory (9000 BCE - 500 CE) & geospatial distribution (EPSG:4326)."""
+    w, h = 1280, 680
+    cv = DualCanvas(w, h)
+    dated_n = chrono_geo.get("dated_count", 0)
+    geo_n = chrono_geo.get("geolocated_count", 0)
+    _header(
+        cv,
+        "Chronological Trajectories (9000 BCE – 500 CE) & Geospatial Distribution",
+        f"Dated figures n = {dated_n} · Geolocated (EPSG:4326) n = {geo_n}",
+    )
+
+    # Panel A: Millennium bins stacked bar by motif family
+    lx, ly, lw, lh = 48, 102, 620, 515
+    cv.rect(lx, ly, lw, lh, fill=PALETTE["panel"], stroke=PALETTE["border"], rx=8)
+    cv.text(lx + 20, ly + 30, "A. Chronological Bins (9000 BCE – 500 CE)", size=15, bold=True)
+
+    bins = chrono_geo.get("time_bins", [])
+    fam_order = ["animal", "vessel", "human", "symbol", "scene_or_unclassified"]
+    fam_cols = {
+        "animal": PALETTE["stone"],
+        "vessel": PALETTE["bronze"],
+        "human": PALETTE["sage"],
+        "symbol": PALETTE["amber"],
+        "scene_or_unclassified": PALETTE["slate"],
+    }
+    fam_labels = {
+        "animal": "Animal",
+        "vessel": "Vessel",
+        "human": "Human",
+        "symbol": "Symbol",
+        "scene_or_unclassified": "Scene/Uncl.",
+    }
+    leg_x, leg_y = lx + 20, ly + 50
+    for f in fam_order:
+        cv.rect(leg_x, leg_y, 11, 11, fill=fam_cols[f], rx=2)
+        cv.text(leg_x + 15, leg_y + 10, fam_labels[f], size=10)
+        leg_x += 95
+
+    if bins:
+        max_b = max([b["count"] for b in bins] + [1])
+        ax_x, ax_y, ax_w, ax_h = lx + 62, ly + 86, lw - 86, lh - 150
+        bw = min(64, (ax_w / max(1, len(bins))) * 0.68)
+        step = ax_w / max(1, len(bins))
+
+        for t in range(4):
+            yv = ax_y + ax_h - (t / 3.0) * ax_h
+            val_t = int(round((t / 3.0) * max_b))
+            cv.line(ax_x, yv, ax_x + ax_w, yv, stroke=PALETTE["grid"], stroke_width=1.0)
+            cv.text(ax_x - 8, yv + 4, str(val_t), size=10, fill=PALETTE["muted"], anchor="end")
+
+        for i, b in enumerate(bins):
+            cx = ax_x + (i + 0.5) * step
+            bx = cx - bw / 2
+            cur_y = ax_y + ax_h
+            fc = b.get("family_counts", {})
+            for f in fam_order:
+                val = fc.get(f, 0)
+                if val <= 0:
+                    continue
+                sh = (val / max_b) * ax_h
+                cv.rect(bx, cur_y - sh, bw, sh, fill=fam_cols[f])
+                cur_y -= sh
+            cv.text(cx, cur_y - 6, str(b["count"]), size=10, bold=True, anchor="middle")
+            cv.text(cx, ax_y + ax_h + 16, b["short_label"], size=9, anchor="middle")
+
+        # Dating method summary bar at bottom of panel A
+        dm = chrono_geo.get("dating_method_counts", {})
+        dm_str = " · ".join(f"{k}: {v}" for k, v in sorted(dm.items(), key=lambda kv: -kv[1])[:4])
+        cv.text(lx + 20, ly + lh - 18, f"Methods: {dm_str}", size=10, fill=PALETTE["muted"])
+    else:
+        cv.text(lx + lw / 2, ly + lh / 2, "No numeric dating metadata in current input.", size=12, fill=PALETTE["muted"], anchor="middle")
+
+    # Panel B: Geographic scatter (Longitude vs Latitude, EPSG:4326)
+    rx, ry0, rw, rh = 690, 102, 542, 515
+    cv.rect(rx, ry0, rw, rh, fill=PALETTE["panel"], stroke=PALETTE["border"], rx=8)
+    cv.text(rx + 20, ry0 + 30, "B. Geographic Coverage (EPSG:4326)", size=15, bold=True)
+
+    per_cols = {
+        "stone_age_hunter": PALETTE["stone"],
+        "bronze_age_agrarian": PALETTE["bronze"],
+        "mixed": PALETTE["amber"],
+        "unknown": PALETTE["slate"],
+    }
+    cv.rect(rx + 20, ry0 + 50, 11, 11, fill=PALETTE["stone"], rx=2)
+    cv.text(rx + 35, ry0 + 60, "Stone Age", size=10)
+    cv.rect(rx + 115, ry0 + 50, 11, 11, fill=PALETTE["bronze"], rx=2)
+    cv.text(rx + 130, ry0 + 60, "Bronze Age", size=10)
+    cv.rect(rx + 215, ry0 + 50, 11, 11, fill=PALETTE["amber"], rx=2)
+    cv.text(rx + 230, ry0 + 60, "Mixed", size=10)
+
+    gx, gy, gw, gh = rx + 58, ry0 + 82, rw - 82, rh - 135
+    lon_min, lon_max = 3.0, 35.0
+    lat_min, lat_max = 54.0, 72.0
+
+    for lat_t in (55, 60, 65, 70):
+        yv = gy + gh - ((lat_t - lat_min) / (lat_max - lat_min)) * gh
+        cv.line(gx, yv, gx + gw, yv, stroke=PALETTE["grid"])
+        cv.text(gx - 8, yv + 4, f"{lat_t}°N", size=10, fill=PALETTE["muted"], anchor="end")
+    for lon_t in (5, 10, 15, 20, 25, 30):
+        xv = gx + ((lon_t - lon_min) / (lon_max - lon_min)) * gw
+        cv.line(xv, gy, xv, gy + gh, stroke=PALETTE["grid"])
+        cv.text(xv, gy + gh + 16, f"{lon_t}°E", size=10, fill=PALETTE["muted"], anchor="middle")
+
+    # Deduplicate overlapping coordinates at ~0.04 deg resolution for crisp plotting
+    seen_pts: Dict[Tuple[int, int, str], Tuple[float, float, str]] = {}
+    for lat, lon, per in geo_points:
+        if lat_min <= lat <= lat_max and lon_min <= lon <= lon_max:
+            key = (int(round(lat * 25)), int(round(lon * 25)), per)
+            seen_pts[key] = (lat, lon, per)
+    for lat, lon, per in seen_pts.values():
+        px = gx + ((lon - lon_min) / (lon_max - lon_min)) * gw
+        py = gy + gh - ((lat - lat_min) / (lat_max - lat_min)) * gh
+        cv.circle(px, py, 3.2, fill=per_cols.get(per, PALETTE["slate"]))
+
+    grad = chrono_geo.get("latitude_gradient") or {}
+    if grad.get("tested"):
+        cv.text(
+            rx + 20,
+            ry0 + rh - 18,
+            f"Lat vs Date Spearman ρ = {grad['rho']:+.3f} (p = {grad['p_value']:.2e})",
+            size=10,
+            fill=PALETTE["muted"],
+        )
+
+    _footer(cv, "Dates derive from radiocarbon (14C), shoreline displacement, and metalwork typology (chronology.py); coordinates in WGS84 / EPSG:4326.")
+    cv.save(out_png)
