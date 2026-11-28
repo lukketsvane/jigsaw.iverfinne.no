@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 00_reflow_collection.js and <44KB component batch scripts for Figma section 42:17.
+"""Generate 00_reflow_collection.js and bounded (<45k characters) component batch scripts for Figma section 42:17.
 
 Usage:
   1) Generate reflow script only (while Track A curates):
@@ -21,8 +21,9 @@ SYNC_DIR = Path(__file__).resolve().parent
 BATCH_DIR = SYNC_DIR / "collection_batches"
 LEDGER_PATH = SYNC_DIR / "collection_state_ledger.json"
 
-MAX_SCRIPT_CHARS = 43500
+MAX_SCRIPT_CHARS = 45000
 MAX_ITEMS_PER_BATCH = 55
+CAT_ORDER = ("symbols", "human", "vessels", "animals", "unclassified")
 
 SET_IDS = {
     "vessels": "28:9582",
@@ -169,7 +170,10 @@ const [section, compSet] = await Promise.all([
   figma.getNodeByIdAsync(SET_ID)
 ]);
 if (!section || section.type !== "SECTION") throw new Error("Section 42:17 not found");
-if (!compSet || compSet.type !== "COMPONENT_SET") throw new Error("COMPONENT_SET not found: " + SET_ID);
+if (!compSet || compSet.type !== "COMPONENT_SET" || compSet.parent.id !== section.id) throw new Error("Unexpected destination: " + SET_ID);
+const inkStyles = (await figma.getLocalPaintStylesAsync()).filter(s => s.name === "Ink");
+if (inkStyles.length !== 1) throw new Error("Expected one local Ink paint style; no components created");
+const inkStyle = inkStyles[0];
 
 // Detect existing count & deduplicate by variant name
 const existingCount = compSet.children.length;
@@ -192,7 +196,7 @@ for (const item of ITEMS) {
     windingRule: "EVENODD",
     data: item.d
   }];
-  vec.fills = [{ type: "SOLID", color: { r: 17 / 255, g: 17 / 255, b: 17 / 255 } }];
+  await vec.setFillStyleIdAsync(inkStyle.id);
   vec.strokes = [];
 
   // Normalize to max 80px box preserving aspect ratio
@@ -285,11 +289,15 @@ def normalize_svg_path_for_figma(d: str) -> str:
 def normalize_item(raw: dict) -> dict:
     cat = raw.get("category") or raw.get("target_set") or "unclassified"
     fid = raw.get("figure_id") or raw.get("id")
+    if not isinstance(fid, str) or not fid.strip():
+        raise ValueError("Missing or invalid figure_id on curated item")
+    if cat not in CAT_ORDER:
+        raise ValueError(f"Unsupported primary collection category {cat!r} for {fid}")
     d = raw.get("d") or raw.get("path_d") or raw.get("svg_path_d")
-    if not d:
+    if not isinstance(d, str) or not d.strip():
         raise ValueError(f"Missing vector path 'd' on curated item {fid}")
     vname = raw.get("variant_name") or raw.get("name")
-    if not vname:
+    if not isinstance(vname, str) or not vname.strip():
         raise ValueError(f"Missing variant_name on curated item {fid}")
     if not vname.startswith("Property 1="):
         vname = "Property 1=" + vname
@@ -321,20 +329,22 @@ def render_batch_js(cat: str, set_id: str, batch_name: str, items: list[dict]) -
     )
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--reflow-only", action="store_true")
-    parser.add_argument("--curated", type=Path, default=None)
-    parser.add_argument("--dedup-against", type=Path, nargs="*", default=[])
-    parser.add_argument("--start-batch", type=int, default=1)
-    parser.add_argument("--manifest-name", default="batch_manifest.json")
-    args = parser.parse_args()
+def read_batch_items(script: str) -> list[dict]:
+    """Read the exact embedded JSON payload without executing JavaScript."""
+    match = re.search(r"^const ITEMS = (\[.*\]);$", script, re.MULTILINE)
+    if not match:
+        raise ValueError("Missing generated ITEMS array")
+    return json.loads(match.group(1))
 
-    BATCH_DIR.mkdir(parents=True, exist_ok=True)
-    reflow_path = BATCH_DIR / "00_reflow_collection.js"
-    reflow_path.write_text(REFLOW_JS, encoding="utf-8")
 
-    manifest = {
+def checked_filename(name: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name):
+        raise ValueError(f"Unsafe output filename: {name!r}")
+    return name
+
+
+def manifest_template() -> dict:
+    return {
         "file_key": "w0sThYnGJQo1cPrYx7GQR8",
         "page_id": "27:338",
         "reflow_script": {
@@ -345,94 +355,176 @@ def main() -> None:
         "batches": [],
     }
 
-    if not args.reflow_only and args.curated:
-        ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8")) if LEDGER_PATH.exists() else {}
-        existing_by_set = {k: set(v) for k, v in ledger.get("existing_names_by_set", {}).items()}
-        for prev_path in args.dedup_against:
-            if prev_path.exists():
-                for prev_raw in load_curated_items(prev_path):
-                    prev_it = normalize_item(prev_raw)
-                    psid = SET_IDS.get(prev_it["category"])
-                    if psid:
-                        existing_by_set.setdefault(psid, set()).add(prev_it["variant_name"])
 
-        raw_items = load_curated_items(args.curated)
-        by_cat: dict[str, list[dict]] = defaultdict(list)
-        for r in raw_items:
-            it = normalize_item(r)
-            cat = it["category"]
-            set_id = SET_IDS.get(cat)
-            if not set_id:
-                raise ValueError(f"Unknown category '{cat}' for {it['figure_id']}")
-            if it["variant_name"] in existing_by_set.get(set_id, set()):
-                continue
-            existing_by_set.setdefault(set_id, set()).add(it["variant_name"])
-            by_cat[cat].append(it)
+def plan_batches(raw_items, existing_by_set, start_batch=1, existing_figure_ids=()):
+    """Plan a complete import before writing anything; preserve input order."""
+    if start_batch < 1:
+        raise ValueError("start_batch must be positive")
+    by_cat = defaultdict(list)
+    existing = {k: set(v) for k, v in existing_by_set.items()}
+    figures = set()
+    variants = set()
+    previous_ids = set(existing_figure_ids)
+    for raw in raw_items:
+        item = normalize_item(raw)
+        cat, fid = item["category"], item["figure_id"]
+        if fid in figures:
+            raise ValueError(f"Repeated curated figure ID: {fid}")
+        figures.add(fid)
+        variant = (SET_IDS[cat], item["variant_name"])
+        if variant in variants:
+            raise ValueError(f"Repeated curated variant name: {variant}")
+        variants.add(variant)
+        names = existing.setdefault(SET_IDS[cat], set())
+        if fid not in previous_ids and item["variant_name"] not in names:
+            names.add(item["variant_name"])
+            by_cat[cat].append(item)
 
-        # Canary first (10 items in symbols when starting at batch 1), then symbols -> human -> vessels -> animals -> unclassified
-        cat_order = ["symbols", "human", "vessels", "animals", "unclassified"]
-        batch_num = args.start_batch
-        for cat in cat_order:
-            items = by_cat.get(cat, [])
-            if not items:
-                continue
-            set_id = SET_IDS[cat]
+    manifest, scripts = manifest_template(), {}
+    batch_num = start_batch
 
-            # Emit 10-item symbols canary as batch_001_symbols_canary.js
-            if cat == "symbols" and batch_num == 1:
-                canary_items = items[:10]
-                items = items[10:]
-                bname = "batch_001_symbols_canary"
-                out_file = f"{bname}.js"
-                js_canary = render_batch_js(cat, set_id, bname, canary_items)
-                (BATCH_DIR / out_file).write_text(js_canary, encoding="utf-8")
-                manifest["batches"].append({
-                    "file": out_file,
-                    "category": cat,
-                    "set_id": set_id,
-                    "count": len(canary_items),
-                    "chars": len(js_canary),
-                    "canary": True,
-                })
-                batch_num += 1
-                if not items:
-                    continue
+    def emit(cat, items, canary=False):
+        nonlocal batch_num
+        name = f"batch_{batch_num:03d}_{cat}" + ("_canary" if canary else "")
+        filename = name + ".js"
+        script = render_batch_js(cat, SET_IDS[cat], name, items)
+        if len(script) > MAX_SCRIPT_CHARS or len(items) > MAX_ITEMS_PER_BATCH:
+            raise ValueError(f"Payload exceeds batch limit: {name} ({len(script)} characters)")
+        scripts[filename] = script
+        entry = dict(file=filename, category=cat, set_id=SET_IDS[cat],
+                     count=len(items), chars=len(script))
+        if canary:
+            entry["canary"] = True
+        manifest["batches"].append(entry)
+        batch_num += 1
 
-            chunk: list[dict] = []
-            for it in items:
-                candidate = chunk + [it]
-                bname = f"batch_{batch_num:03d}_{cat}"
-                js_try = render_batch_js(cat, set_id, bname, candidate)
-                if (len(js_try) > MAX_SCRIPT_CHARS or len(candidate) > MAX_ITEMS_PER_BATCH) and chunk:
-                    out_file = f"batch_{batch_num:03d}_{cat}.js"
-                    js_final = render_batch_js(cat, set_id, bname, chunk)
-                    (BATCH_DIR / out_file).write_text(js_final, encoding="utf-8")
-                    manifest["batches"].append({
-                        "file": out_file,
-                        "category": cat,
-                        "set_id": set_id,
-                        "count": len(chunk),
-                        "chars": len(js_final),
-                    })
-                    batch_num += 1
-                    chunk = [it]
-                else:
-                    chunk = candidate
-            if chunk:
-                bname = f"batch_{batch_num:03d}_{cat}"
-                out_file = f"batch_{batch_num:03d}_{cat}.js"
-                js_final = render_batch_js(cat, set_id, bname, chunk)
-                (BATCH_DIR / out_file).write_text(js_final, encoding="utf-8")
-                manifest["batches"].append({
-                    "file": out_file,
-                    "category": cat,
-                    "set_id": set_id,
-                    "count": len(chunk),
-                    "chars": len(js_final),
-                })
-                batch_num += 1
+    for cat in CAT_ORDER:
+        items = by_cat[cat]
+        if cat == "symbols" and batch_num == 1 and items:
+            # Fit the canary within the same hard limit as every other batch.
+            size = min(10, len(items))
+            while size > 1 and len(render_batch_js(cat, SET_IDS[cat],
+                    "batch_001_symbols_canary", items[:size])) > MAX_SCRIPT_CHARS:
+                size -= 1
+            emit(cat, items[:size], canary=True)
+            items = items[size:]
+        chunk = []
+        for item in items:
+            candidate = chunk + [item]
+            name = f"batch_{batch_num:03d}_{cat}"
+            too_large = (len(candidate) > MAX_ITEMS_PER_BATCH or
+                         len(render_batch_js(cat, SET_IDS[cat], name, candidate)) > MAX_SCRIPT_CHARS)
+            if chunk and too_large:
+                emit(cat, chunk)
+                chunk = [item]
+            else:
+                chunk = candidate
+        if chunk:
+            emit(cat, chunk)
+    return manifest, scripts
 
-    (BATCH_DIR / args.manifest_name).write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+def write_outputs(directory: Path, outputs: dict[str, str], *, refresh=False):
+    """Preflight collisions before touching any existing batch or manifest."""
+    for name, content in outputs.items():
+        path = directory / checked_filename(name)
+        if path.exists() and path.read_text(encoding="utf-8") != content and not refresh:
+            raise FileExistsError(f"Refusing to overwrite {path}; use a fresh output directory")
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, content in outputs.items():
+        path = directory / name
+        if path.exists() and path.read_text(encoding="utf-8") == content:
+            continue
+        temporary = path.with_suffix(path.suffix + ".tmp")
+        temporary.write_text(content, encoding="utf-8", newline="\n")
+        temporary.replace(path)
+
+
+def refresh_manifests(directory: Path, names: list[str]):
+    """Re-render committed scripts with their exact existing payloads and names."""
+    outputs = {}
+    seen = set()
+    for name in names:
+        manifest = json.loads((directory / checked_filename(name)).read_text(encoding="utf-8"))
+        if manifest.get("file_key") != manifest_template()["file_key"]:
+            raise ValueError(f"Unexpected destination in {name}")
+        for entry in manifest["batches"]:
+            filename = checked_filename(entry["file"])
+            if filename in seen:
+                raise ValueError(f"Batch occurs in more than one manifest: {filename}")
+            seen.add(filename)
+            items = read_batch_items((directory / filename).read_text(encoding="utf-8"))
+            if len(items) != entry["count"]:
+                raise ValueError(f"Count mismatch in {filename}")
+            if SET_IDS.get(entry["category"]) != entry["set_id"]:
+                raise ValueError(f"Destination mismatch in {filename}")
+            script = render_batch_js(entry["category"], entry["set_id"], Path(filename).stem, items)
+            if len(script) > MAX_SCRIPT_CHARS:
+                raise ValueError(f"Refreshed script exceeds limit: {filename}")
+            outputs[filename] = script
+            entry["chars"] = len(script)
+        manifest["reflow_script"] = manifest_template()["reflow_script"]
+        outputs[name] = json.dumps(manifest, indent=2)
+    outputs["00_reflow_collection.js"] = REFLOW_JS
+    write_outputs(directory, outputs, refresh=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--reflow-only", action="store_true")
+    mode.add_argument("--curated", type=Path)
+    mode.add_argument("--refresh-manifests", nargs="+")
+    parser.add_argument("--dedup-against", type=Path, nargs="*", default=[])
+    parser.add_argument("--start-batch", type=int, default=1)
+    parser.add_argument("--manifest-name", default="batch_manifest.json")
+    parser.add_argument("--output-dir", type=Path, default=BATCH_DIR)
+    parser.add_argument("--ledger", type=Path, default=LEDGER_PATH)
+    args = parser.parse_args()
+    directory = args.output_dir
+
+    if args.reflow_only:
+        # A reflow-only run must never replace a real import manifest.
+        write_outputs(directory, {"00_reflow_collection.js": REFLOW_JS})
+        return
+    if args.refresh_manifests:
+        refresh_manifests(directory, args.refresh_manifests)
+        return
+
+    manifest_name = checked_filename(args.manifest_name)
+    if not manifest_name.endswith(".json"):
+        parser.error("--manifest-name must end in .json")
+    ledger = json.loads(args.ledger.read_text(encoding="utf-8"))
+    existing = {k: set(v) for k, v in ledger.get("existing_names_by_set", {}).items()}
+    existing_ids = set()
+    # A missing dedup source is an error, not permission to duplicate assets.
+    for previous in args.dedup_against:
+        for raw in load_curated_items(previous):
+            item = normalize_item(raw)
+            existing.setdefault(SET_IDS[item["category"]], set()).add(item["variant_name"])
+            existing_ids.add(item["figure_id"])
+
+    # Do not silently duplicate previously prepared waves in this directory.
+    owned_files = set()
+    for prior in directory.glob("batch_manifest*.json"):
+        if prior.name == manifest_name:
+            continue
+        prior_manifest = json.loads(prior.read_text(encoding="utf-8"))
+        for entry in prior_manifest["batches"]:
+            name = checked_filename(entry["file"])
+            owned_files.add(name)
+            items = read_batch_items((directory / name).read_text(encoding="utf-8"))
+            existing.setdefault(entry["set_id"], set()).update(i["variant_name"] for i in items)
+            existing_ids.update(i["figure_id"] for i in items)
+
+    manifest, outputs = plan_batches(load_curated_items(args.curated), existing, args.start_batch, existing_ids)
+    if owned_files.intersection(outputs):
+        parser.error("Batch filenames overlap an existing wave; select a new --start-batch")
+    if manifest_name in outputs:
+        parser.error("Manifest name collides with a batch")
+    outputs["00_reflow_collection.js"] = REFLOW_JS
+    outputs[manifest_name] = json.dumps(manifest, indent=2)
+    write_outputs(directory, outputs)
     print(json.dumps(manifest, indent=2))
 
 

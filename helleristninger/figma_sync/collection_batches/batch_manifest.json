@@ -12,7 +12,7 @@
       "category": "symbols",
       "set_id": "28:10537",
       "count": 10,
-      "chars": 20787,
+      "chars": 21010,
       "canary": true
     },
     {
@@ -20,378 +20,378 @@
       "category": "symbols",
       "set_id": "28:10537",
       "count": 36,
-      "chars": 43423
+      "chars": 43646
     },
     {
       "file": "batch_003_symbols.js",
       "category": "symbols",
       "set_id": "28:10537",
       "count": 12,
-      "chars": 12789
+      "chars": 13012
     },
     {
       "file": "batch_004_human.js",
       "category": "human",
       "set_id": "28:10388",
       "count": 23,
-      "chars": 40802
+      "chars": 41025
     },
     {
       "file": "batch_005_human.js",
       "category": "human",
       "set_id": "28:10388",
       "count": 20,
-      "chars": 41139
+      "chars": 41362
     },
     {
       "file": "batch_006_human.js",
       "category": "human",
       "set_id": "28:10388",
       "count": 25,
-      "chars": 42959
+      "chars": 43182
     },
     {
       "file": "batch_007_human.js",
       "category": "human",
       "set_id": "28:10388",
       "count": 19,
-      "chars": 42535
+      "chars": 42758
     },
     {
       "file": "batch_008_human.js",
       "category": "human",
       "set_id": "28:10388",
       "count": 25,
-      "chars": 42803
+      "chars": 43026
     },
     {
       "file": "batch_009_human.js",
       "category": "human",
       "set_id": "28:10388",
       "count": 28,
-      "chars": 42313
+      "chars": 42536
     },
     {
       "file": "batch_010_human.js",
       "category": "human",
       "set_id": "28:10388",
       "count": 30,
-      "chars": 42681
+      "chars": 42904
     },
     {
       "file": "batch_011_human.js",
       "category": "human",
       "set_id": "28:10388",
       "count": 33,
-      "chars": 43129
+      "chars": 43352
     },
     {
       "file": "batch_012_human.js",
       "category": "human",
       "set_id": "28:10388",
       "count": 36,
-      "chars": 43279
+      "chars": 43502
     },
     {
       "file": "batch_013_human.js",
       "category": "human",
       "set_id": "28:10388",
       "count": 43,
-      "chars": 43296
+      "chars": 43519
     },
     {
       "file": "batch_014_human.js",
       "category": "human",
       "set_id": "28:10388",
       "count": 17,
-      "chars": 19107
+      "chars": 19330
     },
     {
       "file": "batch_015_vessels.js",
       "category": "vessels",
       "set_id": "28:9582",
       "count": 23,
-      "chars": 41593
+      "chars": 41816
     },
     {
       "file": "batch_016_vessels.js",
       "category": "vessels",
       "set_id": "28:9582",
       "count": 23,
-      "chars": 43429
+      "chars": 43652
     },
     {
       "file": "batch_017_vessels.js",
       "category": "vessels",
       "set_id": "28:9582",
       "count": 21,
-      "chars": 43370
+      "chars": 43593
     },
     {
       "file": "batch_018_vessels.js",
       "category": "vessels",
       "set_id": "28:9582",
       "count": 23,
-      "chars": 43426
+      "chars": 43649
     },
     {
       "file": "batch_019_vessels.js",
       "category": "vessels",
       "set_id": "28:9582",
       "count": 22,
-      "chars": 43489
+      "chars": 43712
     },
     {
       "file": "batch_020_vessels.js",
       "category": "vessels",
       "set_id": "28:9582",
       "count": 29,
-      "chars": 43350
+      "chars": 43573
     },
     {
       "file": "batch_021_vessels.js",
       "category": "vessels",
       "set_id": "28:9582",
       "count": 26,
-      "chars": 43191
+      "chars": 43414
     },
     {
       "file": "batch_022_vessels.js",
       "category": "vessels",
       "set_id": "28:9582",
       "count": 28,
-      "chars": 43257
+      "chars": 43480
     },
     {
       "file": "batch_023_vessels.js",
       "category": "vessels",
       "set_id": "28:9582",
       "count": 28,
-      "chars": 42728
+      "chars": 42951
     },
     {
       "file": "batch_024_vessels.js",
       "category": "vessels",
       "set_id": "28:9582",
       "count": 28,
-      "chars": 42164
+      "chars": 42387
     },
     {
       "file": "batch_025_vessels.js",
       "category": "vessels",
       "set_id": "28:9582",
       "count": 31,
-      "chars": 43150
+      "chars": 43373
     },
     {
       "file": "batch_026_vessels.js",
       "category": "vessels",
       "set_id": "28:9582",
       "count": 32,
-      "chars": 42572
+      "chars": 42795
     },
     {
       "file": "batch_027_vessels.js",
       "category": "vessels",
       "set_id": "28:9582",
       "count": 35,
-      "chars": 42624
+      "chars": 42847
     },
     {
       "file": "batch_028_vessels.js",
       "category": "vessels",
       "set_id": "28:9582",
       "count": 33,
-      "chars": 36374
+      "chars": 36597
     },
     {
       "file": "batch_029_animals.js",
       "category": "animals",
       "set_id": "28:9945",
       "count": 27,
-      "chars": 43369
+      "chars": 43592
     },
     {
       "file": "batch_030_animals.js",
       "category": "animals",
       "set_id": "28:9945",
       "count": 24,
-      "chars": 42123
+      "chars": 42346
     },
     {
       "file": "batch_031_animals.js",
       "category": "animals",
       "set_id": "28:9945",
       "count": 31,
-      "chars": 43447
+      "chars": 43670
     },
     {
       "file": "batch_032_animals.js",
       "category": "animals",
       "set_id": "28:9945",
       "count": 43,
-      "chars": 43379
+      "chars": 43602
     },
     {
       "file": "batch_033_animals.js",
       "category": "animals",
       "set_id": "28:9945",
       "count": 46,
-      "chars": 42831
+      "chars": 43054
     },
     {
       "file": "batch_034_animals.js",
       "category": "animals",
       "set_id": "28:9945",
       "count": 44,
-      "chars": 43078
+      "chars": 43301
     },
     {
       "file": "batch_035_animals.js",
       "category": "animals",
       "set_id": "28:9945",
       "count": 7,
-      "chars": 8465
+      "chars": 8688
     },
     {
       "file": "batch_036_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 26,
-      "chars": 41889
+      "chars": 42112
     },
     {
       "file": "batch_037_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 26,
-      "chars": 42935
+      "chars": 43158
     },
     {
       "file": "batch_038_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 24,
-      "chars": 42389
+      "chars": 42612
     },
     {
       "file": "batch_039_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 25,
-      "chars": 42913
+      "chars": 43136
     },
     {
       "file": "batch_040_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 25,
-      "chars": 42841
+      "chars": 43064
     },
     {
       "file": "batch_041_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 27,
-      "chars": 43078
+      "chars": 43301
     },
     {
       "file": "batch_042_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 25,
-      "chars": 42801
+      "chars": 43024
     },
     {
       "file": "batch_043_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 23,
-      "chars": 42359
+      "chars": 42582
     },
     {
       "file": "batch_044_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 25,
-      "chars": 42728
+      "chars": 42951
     },
     {
       "file": "batch_045_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 25,
-      "chars": 41467
+      "chars": 41690
     },
     {
       "file": "batch_046_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 23,
-      "chars": 42555
+      "chars": 42778
     },
     {
       "file": "batch_047_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 25,
-      "chars": 43473
+      "chars": 43696
     },
     {
       "file": "batch_048_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 24,
-      "chars": 42099
+      "chars": 42322
     },
     {
       "file": "batch_049_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 25,
-      "chars": 42881
+      "chars": 43104
     },
     {
       "file": "batch_050_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 24,
-      "chars": 42589
+      "chars": 42812
     },
     {
       "file": "batch_051_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 23,
-      "chars": 42150
+      "chars": 42373
     },
     {
       "file": "batch_052_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 26,
-      "chars": 42646
+      "chars": 42869
     },
     {
       "file": "batch_053_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 27,
-      "chars": 43308
+      "chars": 43531
     },
     {
       "file": "batch_054_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 25,
-      "chars": 43440
+      "chars": 43663
     },
     {
       "file": "batch_055_unclassified.js",
       "category": "unclassified",
       "set_id": "28:10554",
       "count": 13,
-      "chars": 21867
+      "chars": 22090
     }
   ]
 }

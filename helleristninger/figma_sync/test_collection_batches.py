@@ -103,3 +103,114 @@ for (const name of fs.readdirSync(dir).filter(n => n.endsWith('.js'))) {
         capture_output=True, text=True, timeout=30, check=False,
     )
     assert result.returncode == 0, result.stderr
+
+def test_committed_import_ledger_covers_every_manifest_variant() -> None:
+    progress = json.loads((SYNC / "collection_sync_progress.json").read_text(encoding="utf-8"))
+    ledger = json.loads((SYNC / progress["verification_ledger"]).read_text(encoding="utf-8"))
+    expected = {}
+    batch_counts = {}
+    for wave in MANIFESTS:
+        for entry in load_wave(wave)["batches"]:
+            items = read_items((BATCHES / entry["file"]).read_text(encoding="utf-8"))
+            batch_counts[entry["file"]] = (wave, entry["category"], entry["count"])
+            for item in items:
+                expected[item["figure_id"]] = (wave, entry["category"], entry["file"], entry["set_id"], item["variant_name"])
+    assert progress["status"] == "complete"
+    assert ledger["fileKey"] == progress["fileKey"]
+    assert ledger["pageId"] == progress["pageId"]
+    assert ledger["sectionId"] == progress["sectionId"]
+    assert len(ledger["batches"]) == progress["completed_batches"] == len(batch_counts)
+    for batch in ledger["batches"]:
+        assert (batch["wave"], batch["category"], batch["count"]) == batch_counts.pop(batch["file"])
+        assert batch["status"] == "complete"
+        assert batch["verified"] == batch["count"]
+    assert not batch_counts
+    node_ids = set()
+    counts = Counter()
+    for record in ledger["records"]:
+        key = record["figure_id"]
+        assert (record["wave"], record["category"], record["batch"], record["setId"], record["name"]) == expected.pop(key)
+        assert re.fullmatch(r"\d+:\d+", record["nodeId"])
+        assert record["nodeId"] not in node_ids
+        node_ids.add(record["nodeId"])
+        counts[record["category"], record["wave"]] += 1
+    assert not expected
+    assert len(node_ids) == progress["total_curated_verified"] == ledger["total_curated_verified"]
+    assert progress["missing_curated"] == progress["invalid_curated_vectors"] == 0
+    assert ledger["duplicate_variant_names_in_primary_sets"] == 0
+    assert ledger["invalid_component_dimensions_in_primary_sets"] == 0
+    assert ledger["out_of_bounds_components_in_primary_sets"] == 0
+    total = 0
+    for cat in {c for c, wave in counts}:
+        state = progress["sets"][cat]
+        assert state["baseline"] + counts[cat, "a"] == state["target_wave_a"]
+        assert state["target_wave_a"] + counts[cat, "b"] == state["current"] == state["target_wave_b"]
+        assert state["verified_wave_a"] == counts[cat, "a"]
+        assert state["verified_wave_b"] == counts[cat, "b"]
+        total += state["current"]
+    assert total == progress["live_primary_set_components"] == ledger["live_primary_set_components"]
+
+
+def test_collection_palette_and_generated_style_binding() -> None:
+    palette = json.loads((SYNC / "collection_palette.json").read_text(encoding="utf-8"))
+    assert palette["fileKey"] == load_wave("a")["file_key"]
+    assert palette["pageId"] == load_wave("a")["page_id"]
+    styles = {s["name"]: s for s in palette["styles"]}
+    assert set(styles) == {"Ink", "Slate", "Muted", "Line", "Paper"}
+    assert len({s["id"] for s in styles.values()}) == 5
+    assert len({s["hex"] for s in styles.values()}) == 5
+    assert all(re.fullmatch(r"#[0-9A-F]{6}", s["hex"]) for s in styles.values())
+    assert sum(s["usage"] for s in styles.values()) == palette["audit"]["linkedPaintSlots"]
+    assert palette["audit"]["unlinkedPaintSlots"] == 0
+    for path in BATCHES.glob("batch_*.js"):
+        script = path.read_text(encoding="utf-8")
+        assert 's.name === "Ink"' in script, path.name
+        assert "await vec.setFillStyleIdAsync(inkStyle.id)" in script, path.name
+        assert "compSet.parent.id !== section.id" in script, path.name
+        assert "vec.fills = " not in script, path.name
+
+
+def _sample_item(fid="hr_test_001", category="symbols", d="M 0 0 L 10 0 L 10 10 Z"):
+    return {"figure_id": fid, "category": category, "variant_name": fid, "d": d}
+
+
+def test_planner_validates_duplicate_ids_unsupported_categories_and_size():
+    from helleristninger.figma_sync.build_collection_batches import plan_batches, SET_IDS
+    manifest, scripts = plan_batches([_sample_item(), _sample_item("hr_test_002", "animals")], {}, 1)
+    assert [b["file"] for b in manifest["batches"]] == ["batch_001_symbols_canary.js", "batch_002_animals.js"]
+    assert len(scripts) == 2
+    manifest, _ = plan_batches([_sample_item()], {SET_IDS["symbols"]: {"Property 1=hr_test_001"}}, 101)
+    assert not manifest["batches"]
+    with pytest.raises(ValueError, match="Repeated curated figure ID"):
+        plan_batches([_sample_item(), _sample_item(category="animals")], {})
+    with pytest.raises(ValueError, match="Unsupported primary collection category"):
+        plan_batches([_sample_item(category="tier_a_norway")], {})
+    with pytest.raises(ValueError, match="figure_id"):
+        plan_batches([_sample_item(fid="")], {})
+    with pytest.raises(ValueError, match="Payload exceeds batch limit"):
+        plan_batches([_sample_item(d="M 0 0 " + "L 1 1 " * 12000 + "Z")], {})
+    with pytest.raises(ValueError, match="positive"):
+        plan_batches([_sample_item()], {}, 0)
+
+
+def test_output_collision_preflight_and_safe_refresh(tmp_path):
+    from helleristninger.figma_sync.build_collection_batches import (
+        plan_batches, write_outputs, refresh_manifests, REFLOW_JS,
+    )
+    manifest, scripts = plan_batches([_sample_item()], {}, 1)
+    name = "batch_manifest.json"
+    outputs = {**scripts, name: json.dumps(manifest, indent=2)}
+    write_outputs(tmp_path, outputs)
+    original = (tmp_path / name).read_bytes()
+    write_outputs(tmp_path, {"00_reflow_collection.js": REFLOW_JS})
+    assert (tmp_path / name).read_bytes() == original
+    with pytest.raises(FileExistsError, match="Refusing to overwrite"):
+        write_outputs(tmp_path, {"new.js": "new", name: "{}"})
+    assert not (tmp_path / "new.js").exists()
+    assert (tmp_path / name).read_bytes() == original
+    with pytest.raises(ValueError, match="Unsafe output filename"):
+        write_outputs(tmp_path, {"../escape.js": "bad"})
+    refresh_manifests(tmp_path, [name])
+    assert (tmp_path / name).read_bytes() == original
+    for filename, code in scripts.items():
+        assert (tmp_path / filename).read_text(encoding="utf-8") == code

@@ -44,11 +44,28 @@ maintenance. Verify every release file's SHA-256, byte count and inventory with
 
 The generated batch manifests in `helleristninger/figma_sync/collection_batches/`
 describe Wave A (55 batches, 1,447 new figures) and Wave B (45 batches, 1,112 new
-figures) as of 2026-11-28. These are preparation counts, not confirmed Figma
-imports. Read `collection_sync_progress.json` and inspect the destination
-component sets before resuming imports. Run the offline manifest checks first;
-do not infer successful imports solely from the presence of batch files.
-Respect the documented collection boundaries and preserve the existing assets.
+figures) as of 2026-11-28. The live import audit on 2026-11-28 confirmed all 2,559 curated figures and 4,005
+components across the five primary sets. `collection_sync_progress.json` records
+counts and `collection_sync_verified.json` records the verified Figma node IDs;
+these are historical verification records, not a continuously updated API view.
+Inspect the destination before resuming new imports.
+
+The five local paint styles are recorded in `collection_palette.json`. The
+collection batch generator now requires the existing Ink style, links each new
+vector to it, and refuses an unexpected destination. For a new wave, choose a
+new manifest name and starting batch number (e.g. 101); prior manifests are
+automatically consulted for deduplication. Use an isolated output directory to
+preview changes. `--reflow-only` does not replace an import manifest.
+
+To refresh the existing JavaScript wrappers without changing any curated
+payload, figure identity, or batch number:
+
+```powershell
+.\.venv\Scripts\python.exe helleristninger/figma_sync/build_collection_batches.py --refresh-manifests batch_manifest.json batch_manifest_wave_b.json
+.\.venv\Scripts\python.exe -m pytest -q helleristninger/figma_sync
+```
+
+Respect the documented collection boundaries and preserve existing assets.
 
 The dataset statistics are recorded in `helleristninger/dataset/dataset_stats.json`.
 The commercial-safe split is a license-metadata filter, not institutional

@@ -14,7 +14,10 @@ const [section, compSet] = await Promise.all([
   figma.getNodeByIdAsync(SET_ID)
 ]);
 if (!section || section.type !== "SECTION") throw new Error("Section 42:17 not found");
-if (!compSet || compSet.type !== "COMPONENT_SET") throw new Error("COMPONENT_SET not found: " + SET_ID);
+if (!compSet || compSet.type !== "COMPONENT_SET" || compSet.parent.id !== section.id) throw new Error("Unexpected destination: " + SET_ID);
+const inkStyles = (await figma.getLocalPaintStylesAsync()).filter(s => s.name === "Ink");
+if (inkStyles.length !== 1) throw new Error("Expected one local Ink paint style; no components created");
+const inkStyle = inkStyles[0];
 
 // Detect existing count & deduplicate by variant name
 const existingCount = compSet.children.length;
@@ -37,7 +40,7 @@ for (const item of ITEMS) {
     windingRule: "EVENODD",
     data: item.d
   }];
-  vec.fills = [{ type: "SOLID", color: { r: 17 / 255, g: 17 / 255, b: 17 / 255 } }];
+  await vec.setFillStyleIdAsync(inkStyle.id);
   vec.strokes = [];
 
   // Normalize to max 80px box preserving aspect ratio

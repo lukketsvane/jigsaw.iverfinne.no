@@ -1,0 +1,46 @@
+{
+  "fileKey": "w0sThYnGJQo1cPrYx7GQR8",
+  "pageId": "27:338",
+  "scope": "hellerisning page only",
+  "styles": [
+    {
+      "name": "Ink",
+      "hex": "#111111",
+      "id": "S:220cfdde2147549671fabc953664aa271bc1dbb8,",
+      "usage": 5575
+    },
+    {
+      "name": "Slate",
+      "hex": "#374151",
+      "id": "S:c8f29c1a227d8d35a4d230de4b3906ca0a54e8c0,",
+      "usage": 1484
+    },
+    {
+      "name": "Muted",
+      "hex": "#6B7280",
+      "id": "S:61ba83157525f68c3f895e569fc8e52220162d99,",
+      "usage": 1504
+    },
+    {
+      "name": "Line",
+      "hex": "#E5E7EB",
+      "id": "S:992c5203966683c119ee15b6524ca55de143725a,",
+      "usage": 1462
+    },
+    {
+      "name": "Paper",
+      "hex": "#F5F4EF",
+      "id": "S:7c96dcf59a8677ad7c4567dc11a5f9897e57910e,",
+      "usage": 123,
+      "variableId": "VariableID:30:19574"
+    }
+  ],
+  "audit": {
+    "date": "2026-11-28",
+    "nodes": 15647,
+    "linkedPaintSlots": 10148,
+    "unlinkedPaintSlots": 0,
+    "nonSolidPaintSlots": 0
+  },
+  "migrationNotes": "Five local styles were created and linked on the rock-art page. The existing fill style ID was retained and renamed Ink; Paper retains the existing off-white variable. The eight formerly translucent slots were mapped to opaque Line; six invisible fills were removed. Other artwork palettes were not recolored."
+}
