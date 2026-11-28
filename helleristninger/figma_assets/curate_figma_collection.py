@@ -209,7 +209,7 @@ def _parse_d_to_geometry(d_str: str) -> Optional[Any]:
     return geom
 
 
-def _normalize_to_80px(geom: Any) -> Tuple[Any, float, float, int]:
+def _normalize_to_80px(geom: Any, simplify_tol: float = 0.35) -> Tuple[Any, float, float, int]:
     """Scale geometry preserving aspect ratio so max(w, h) == 80.0 at origin (0, 0), and simplify."""
     minx, miny, maxx, maxy = geom.bounds
     bw = max(maxx - minx, 1e-6)
@@ -217,7 +217,7 @@ def _normalize_to_80px(geom: Any) -> Tuple[Any, float, float, int]:
     s = 80.0 / max(bw, bh)
     shifted = shp_translate(geom, xoff=-minx, yoff=-miny)
     scaled = shp_scale(shifted, xfact=s, yfact=s, origin=(0.0, 0.0))
-    simp = scaled.simplify(0.35, preserve_topology=True)
+    simp = scaled.simplify(simplify_tol, preserve_topology=True)
     if not simp.is_valid:
         simp = simp.buffer(0)
     if simp.is_empty:
@@ -298,6 +298,89 @@ def _geom_to_svg_d_and_stats(geom: Any) -> Tuple[str, int, int, int]:
                 n_holes += 1
 
     return " ".join(parts), n_verts, len(polys), n_holes
+
+
+def _recover_micro_specks(geom_80: Any, mask_256: np.ndarray, mclass: str = "") -> Tuple[Any, bool]:
+    """Safely strip tiny disconnected dust specks (<3.5% of primary area) while preserving real text/cupmark gates."""
+    if geom_80.geom_type != "MultiPolygon":
+        return geom_80, False
+    polys = sorted([g for g in geom_80.geoms if g.area > 1e-3], key=lambda g: g.area, reverse=True)
+    if len(polys) <= 1:
+        return geom_80, False
+    p_areas = [float(g.area) for g in polys]
+    if len(polys) == 2 and p_areas[1] >= 0.14 * p_areas[0]:
+        return geom_80, False
+
+    # Strictly skip speck-stripping if raw shape triggers printed word/parallel-bars or cupmark cluster
+    if _is_printed_word_or_parallel_bars(geom_80, mclass=mclass) is not None:
+        return geom_80, False
+    if mclass != "footprint" and _is_cupmark_cluster(mask_256):
+        return geom_80, False
+
+    primary_area = p_areas[0]
+    total_area = sum(p_areas)
+    kept = [g for g, a in zip(polys, p_areas) if a >= 0.035 * primary_area]
+    dust = [g for g, a in zip(polys, p_areas) if a < 0.035 * primary_area]
+    if not dust or not (1 <= len(kept) <= 2):
+        return geom_80, False
+    dust_area = sum(float(g.area) for g in dust)
+    if dust_area >= 0.08 * primary_area:
+        return geom_80, False
+    if len(kept) == 1 and float(kept[0].area) < 0.88 * total_area:
+        return geom_80, False
+    if len(kept) == 2:
+        a0, a1 = float(kept[0].area), float(kept[1].area)
+        if (a0 + a1) < 0.92 * total_area or a1 < 0.14 * a0:
+            return geom_80, False
+
+    cleaned = kept[0] if len(kept) == 1 else unary_union(kept)
+    if not cleaned.is_valid:
+        cleaned = cleaned.buffer(0)
+    if cleaned.is_empty:
+        return geom_80, False
+    return cleaned, True
+
+
+def _prepare_80px_candidate(
+    geom_raw: Any,
+    mclass: str = "",
+    recover_silhouettes: bool = False,
+) -> Tuple[Any, float, float, str, int, int, int, np.ndarray, Dict[str, bool]]:
+    """Normalize geometry to 80px and optionally apply Wave C+ micro-speck & adaptive simplification recovery."""
+    flags = {"speck_recovered": False, "adaptive_simplified": False}
+    geom_80, w80, h80, _ = _normalize_to_80px(geom_raw, simplify_tol=0.35)
+    if geom_80.is_empty:
+        return geom_80, 0.0, 0.0, "", 0, 0, 0, np.zeros((256, 256), dtype=np.uint8), flags
+
+    d_80, n_verts, n_polys, n_holes = _geom_to_svg_d_and_stats(geom_80)
+    mask_256 = _rasterize_geom_mask(geom_80, size=256, pad_frac=0.10)
+
+    if recover_silhouettes:
+        source_for_simplify = geom_raw
+        cleaned_80, did_specks = _recover_micro_specks(geom_80, mask_256, mclass=mclass)
+        if did_specks:
+            flags["speck_recovered"] = True
+            source_for_simplify = cleaned_80
+            geom_80, w80, h80, _ = _normalize_to_80px(source_for_simplify, simplify_tol=0.35)
+            d_80, n_verts, n_polys, n_holes = _geom_to_svg_d_and_stats(geom_80)
+            mask_256 = _rasterize_geom_mask(geom_80, size=256, pad_frac=0.10)
+
+        if 240 < n_verts <= 520:
+            for tol in (0.55, 0.75):
+                g_try, w_try, h_try, _ = _normalize_to_80px(source_for_simplify, simplify_tol=tol)
+                if g_try.is_empty:
+                    continue
+                d_try, nv_try, np_try, nh_try = _geom_to_svg_d_and_stats(g_try)
+                if d_try:
+                    geom_80, w80, h80 = g_try, w_try, h_try
+                    d_80, n_verts, n_polys, n_holes = d_try, nv_try, np_try, nh_try
+                    flags["adaptive_simplified"] = True
+                    if n_verts <= 240:
+                        break
+            if flags["adaptive_simplified"]:
+                mask_256 = _rasterize_geom_mask(geom_80, size=256, pad_frac=0.10)
+
+    return geom_80, w80, h80, d_80, n_verts, n_polys, n_holes, mask_256, flags
 
 
 def _rasterize_geom_mask(geom: Any, size: int = 256, pad_frac: float = 0.10) -> np.ndarray:
@@ -938,10 +1021,13 @@ def curate_figma_wave(
     unclassified_cap: int = 500,
     phash_hamming_max: int = 6,
     crop_iou_max: float = 0.35,
+    recover_silhouettes: Optional[bool] = None,
 ) -> Dict[str, Any]:
     """Run full curation, artifact pruning, baseline+internal dedup, 80px normalization, and QA sheets."""
     t0 = time.time()
     wave = wave.strip().lower()
+    if recover_silhouettes is None:
+        recover_silhouettes = wave not in ("a", "b")
     sci_dir = base_dir / "scientific_record"
     figures_path = sci_dir / "figures.jsonl"
     jigsaw_dir = base_dir / "jigsaw_corpus"
@@ -971,12 +1057,16 @@ def curate_figma_wave(
             baseline_hashes.append(h0)
             baseline_hashes.append(h1)
 
-    # Exclude prior wave IDs, QA-dropped IDs, slugs, and perceptual hashes when running Wave B+
+    # Exclude ALL prior curated_wave_*.json and qa_drop_ids_wave_*.json (except self) when wave != 'a'
     prior_ids: Set[str] = set()
+    prior_waves_excluded: List[str] = []
     if wave != "a":
-        wave_a_path = out_dir / "curated_wave_a.json"
-        if wave_a_path.is_file():
-            wa = json.loads(wave_a_path.read_text(encoding="utf-8"))
+        self_curated_stem = f"curated_wave_{wave}"
+        for prior_path in sorted(out_dir.glob("curated_wave_*.json")):
+            if prior_path.stem == self_curated_stem:
+                continue
+            prior_waves_excluded.append(prior_path.name)
+            wa = json.loads(prior_path.read_text(encoding="utf-8"))
             for a in wa.get("assets", []):
                 prior_ids.add(str(a["figure_id"]))
                 if a.get("variant_name"):
@@ -985,9 +1075,12 @@ def curate_figma_wave(
                     baseline_hashes.append(int(str(a["shape_phash"]), 16))
                 if a.get("shape_phash_mirror"):
                     baseline_hashes.append(int(str(a["shape_phash_mirror"]), 16))
-        drops_a_path = out_dir / "qa_drop_ids_wave_a.json"
-        if drops_a_path.is_file():
-            d_ids, _ = _load_drop_spec(drops_a_path)
+        self_drops_stem = f"qa_drop_ids_wave_{wave}"
+        for drops_path in sorted(out_dir.glob("qa_drop_ids_wave_*.json")):
+            if drops_path.stem == self_drops_stem:
+                continue
+            prior_waves_excluded.append(drops_path.name)
+            d_ids, _ = _load_drop_spec(drops_path)
             prior_ids.update(d_ids)
 
     baseline_u64 = np.array(sorted(set(baseline_hashes)), dtype=np.uint64)
@@ -995,6 +1088,7 @@ def curate_figma_wave(
     # 2. Scan figures.jsonl, evaluate visual cleanliness & geometry
     rejects: Counter = Counter()
     media_seen: Counter = Counter()
+    recovery_counts: Counter = Counter()
     candidates: List[Dict[str, Any]] = []
     geoms_by_id: Dict[str, Any] = {}
 
@@ -1044,16 +1138,18 @@ def curate_figma_wave(
                 rejects["invalid_raw_geometry"] += 1
                 continue
 
-            geom_80, w80, h80, _ = _normalize_to_80px(geom_raw)
+            geom_80, w80, h80, d_80, n_verts, n_polys, n_holes, mask_256, rec_flags = _prepare_80px_candidate(
+                geom_raw,
+                mclass=mclass,
+                recover_silhouettes=recover_silhouettes,
+            )
             if geom_80.is_empty:
                 rejects["empty_normalized_geometry"] += 1
                 continue
-            d_80, n_verts, n_polys, n_holes = _geom_to_svg_d_and_stats(geom_80)
             if not d_80:
                 rejects["empty_d80"] += 1
                 continue
 
-            mask_256 = _rasterize_geom_mask(geom_80, size=256, pad_frac=0.10)
             ok, reason, clarity = _evaluate_candidate(
                 rec=rec,
                 geom_80=geom_80,
@@ -1068,6 +1164,10 @@ def curate_figma_wave(
             if not ok:
                 rejects[reason] += 1
                 continue
+            if rec_flags.get("speck_recovered"):
+                recovery_counts["speck_recovered"] += 1
+            if rec_flags.get("adaptive_simplified"):
+                recovery_counts["adaptive_simplified"] += 1
 
             h0, h1 = compute_phash64_pair(mask_256)
             if _min_hamming_vec((h0, h1), baseline_u64) <= phash_hamming_max:
@@ -1179,6 +1279,9 @@ def curate_figma_wave(
             "accepted_by_media": dict(Counter(a["media_type"] for a in final_assets)),
             "accepted_by_country": dict(Counter(a["country"] for a in final_assets)),
             "with_interior_holes": sum(1 for a in final_assets if a["holes_count"] > 0),
+            "recover_silhouettes": bool(recover_silhouettes),
+            "recovery_counts": dict(recovery_counts),
+            "prior_waves_excluded": prior_waves_excluded,
             "reject_reasons": dict(rejects.most_common()),
             "qa_sheets": qa_sheets,
             "svg_sheets": svg_sheets,
@@ -1310,6 +1413,8 @@ def main() -> None:
     parser.add_argument("--wave", default="a", help="Wave identifier (e.g. a, b)")
     parser.add_argument("--base-dir", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--unclassified-cap", type=int, default=500)
+    parser.add_argument("--recover-silhouettes", action="store_true", default=None, help="Enable micro-speck & adaptive simplification recovery (auto-enabled for Wave C+)")
+    parser.add_argument("--no-recover-silhouettes", action="store_false", dest="recover_silhouettes")
     parser.add_argument("--apply-drops", type=Path, default=None, help="Apply QA drop_ids JSON to curated_wave_<wave>.json")
     args = parser.parse_args()
     if args.apply_drops is not None:
@@ -1319,6 +1424,7 @@ def main() -> None:
             base_dir=args.base_dir,
             wave=args.wave,
             unclassified_cap=args.unclassified_cap,
+            recover_silhouettes=args.recover_silhouettes,
         )
     print(json.dumps(summary, indent=2, ensure_ascii=False))
 
