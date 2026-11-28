@@ -1,5 +1,5 @@
 {
-  "wave": "wave2",
+  "wave": "wave3",
   "file_key": "w0sThYnGJQo1cPrYx7GQR8",
   "page_id": "27:338",
   "protected_node_ids": [
@@ -10,8 +10,8 @@
   "scripts": [
     {
       "file": "01_overview.js",
-      "chars": 15517,
-      "bytes_utf8": 15521
+      "chars": 15520,
+      "bytes_utf8": 15524
     },
     {
       "file": "02a_specimens_shell.js",
@@ -20,8 +20,8 @@
     },
     {
       "file": "02b_specimens_batch1.js",
-      "chars": 40082,
-      "bytes_utf8": 40085
+      "chars": 38126,
+      "bytes_utf8": 38129
     },
     {
       "file": "03_puzzle750.js",

@@ -9,6 +9,7 @@ Moves legacy `docs/helleristning-750/` -> `helleristninger/docs/` and
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import shutil
@@ -136,15 +137,31 @@ def build_release_manifest(release_dir: Path) -> Dict[str, object]:
     data_dir = release_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
     for src, dst in snapshot_pairs:
-        if src.exists():
+        if not src.exists():
+            continue
+        if src.stat().st_size > 80 * 1024 * 1024:
+            if dst.exists():
+                dst.unlink()
+            gz_dst = dst.with_name(dst.name + ".gz")
+            with open(src, "rb") as f_in, open(gz_dst, "wb") as f_raw:
+                with gzip.GzipFile(filename=dst.name, mode="wb", fileobj=f_raw, mtime=0) as f_gz:
+                    shutil.copyfileobj(f_in, f_gz)
+        else:
+            gz_dst = dst.with_name(dst.name + ".gz")
+            if gz_dst.exists():
+                gz_dst.unlink()
+            if dst.exists():
+                try:
+                    dst.chmod(0o666)
+                    dst.unlink()
+                except OSError:
+                    pass
             shutil.copy2(src, dst)
 
     fig_src = HELLER_DIR / "science" / "figures"
     if fig_src.exists():
         fig_dst = release_dir / "figures"
-        if fig_dst.exists():
-            shutil.rmtree(fig_dst)
-        shutil.copytree(fig_src, fig_dst)
+        shutil.copytree(fig_src, fig_dst, dirs_exist_ok=True)
 
     manifest_file = release_dir / "RELEASE_MANIFEST.json"
     entries: List[Dict[str, object]] = []

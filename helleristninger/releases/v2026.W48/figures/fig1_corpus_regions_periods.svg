@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="680" viewBox="0 0 1280 680">
 <rect width="1280" height="680" fill="#FAF8F4"/>
 <text x="48.0" y="46.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#1C252C">Nordic Rock-Art Scientific Corpus — Geographic, Chronological &amp; Archival Coverage</text>
-<text x="48.0" y="72.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#5C666E">N = 17530 traced figures (painted_photo excluded) · Release v2026.W48</text>
+<text x="48.0" y="72.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#5C666E">N = 26260 traced figures (painted_photo excluded) · Release v2026.W48</text>
 <rect x="48.0" y="102.0" width="650.0" height="510.0" rx="8.0" fill="#FFFFFF" stroke="#D8D2C5" stroke-width="1.0"/>
 <text x="68.0" y="134.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#1C252C">A. Regional Distribution by Tradition / Period</text>
 <rect x="68.0" y="154.0" width="12.0" height="12.0" rx="2.0" fill="#2D5B75"/>
@@ -14,82 +14,84 @@
 <text x="535.0" y="164.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" fill="#1C252C">Undated</text>
 <text x="211.0" y="215.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">Alta</text>
 <rect x="223.0" y="200.0" width="405.0" height="22.0" rx="3.0" fill="#EAE5DA"/>
-<rect x="223.0" y="200.0" width="118.5" height="22.0" fill="#2D5B75"/>
-<rect x="341.5" y="200.0" width="2.3" height="22.0" fill="#C98A2C"/>
-<text x="351.8" y="215.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">2111</text>
+<rect x="223.0" y="200.0" width="60.1" height="22.0" fill="#2D5B75"/>
+<rect x="283.1" y="200.0" width="1.1" height="22.0" fill="#C98A2C"/>
+<text x="292.2" y="215.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">2252</text>
 <text x="211.0" y="267.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">Østfold</text>
 <rect x="223.0" y="252.0" width="405.0" height="22.0" rx="3.0" fill="#EAE5DA"/>
-<rect x="223.0" y="252.0" width="67.6" height="22.0" fill="#B85D3B"/>
-<text x="298.6" y="267.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">1181</text>
+<rect x="223.0" y="252.0" width="32.1" height="22.0" fill="#B85D3B"/>
+<text x="263.1" y="267.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">1181</text>
 <text x="211.0" y="319.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">Bohuslän/Tanum</text>
 <rect x="223.0" y="304.0" width="405.0" height="22.0" rx="3.0" fill="#EAE5DA"/>
-<rect x="223.0" y="304.0" width="8.8" height="22.0" fill="#2D5B75"/>
-<rect x="231.8" y="304.0" width="396.2" height="22.0" fill="#B85D3B"/>
-<text x="636.0" y="319.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">7077</text>
+<rect x="223.0" y="304.0" width="7.2" height="22.0" fill="#2D5B75"/>
+<rect x="230.2" y="304.0" width="397.8" height="22.0" fill="#B85D3B"/>
+<text x="636.0" y="319.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">14894</text>
 <text x="211.0" y="371.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">Nämforsen</text>
 <rect x="223.0" y="356.0" width="405.0" height="22.0" rx="3.0" fill="#EAE5DA"/>
-<rect x="223.0" y="356.0" width="36.9" height="22.0" fill="#2D5B75"/>
-<rect x="259.9" y="356.0" width="0.4" height="22.0" fill="#B85D3B"/>
-<text x="268.3" y="371.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">651</text>
+<rect x="223.0" y="356.0" width="17.5" height="22.0" fill="#2D5B75"/>
+<rect x="240.5" y="356.0" width="0.2" height="22.0" fill="#B85D3B"/>
+<text x="248.7" y="371.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">651</text>
 <text x="211.0" y="423.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">Vingen</text>
 <rect x="223.0" y="408.0" width="405.0" height="22.0" rx="3.0" fill="#EAE5DA"/>
-<rect x="223.0" y="408.0" width="102.7" height="22.0" fill="#2D5B75"/>
-<text x="333.7" y="423.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">1794</text>
+<rect x="223.0" y="408.0" width="48.8" height="22.0" fill="#2D5B75"/>
+<rect x="271.8" y="408.0" width="8.8" height="22.0" fill="#C98A2C"/>
+<rect x="280.6" y="408.0" width="3.3" height="22.0" fill="#7D8790"/>
+<text x="291.9" y="423.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">2241</text>
 <text x="211.0" y="475.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">Trøndelag</text>
 <rect x="223.0" y="460.0" width="405.0" height="22.0" rx="3.0" fill="#EAE5DA"/>
-<rect x="223.0" y="460.0" width="4.2" height="22.0" fill="#2D5B75"/>
-<rect x="227.2" y="460.0" width="14.3" height="22.0" fill="#B85D3B"/>
-<rect x="241.5" y="460.0" width="9.3" height="22.0" fill="#C98A2C"/>
-<text x="258.9" y="475.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">487</text>
+<rect x="223.0" y="460.0" width="2.0" height="22.0" fill="#2D5B75"/>
+<rect x="225.0" y="460.0" width="6.8" height="22.0" fill="#B85D3B"/>
+<rect x="231.8" y="460.0" width="4.4" height="22.0" fill="#C98A2C"/>
+<text x="244.2" y="475.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">487</text>
 <text x="211.0" y="527.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">Other Nordic</text>
 <rect x="223.0" y="512.0" width="405.0" height="22.0" rx="3.0" fill="#EAE5DA"/>
-<rect x="223.0" y="512.0" width="62.1" height="22.0" fill="#2D5B75"/>
-<rect x="285.1" y="512.0" width="177.6" height="22.0" fill="#B85D3B"/>
-<rect x="462.8" y="512.0" width="0.7" height="22.0" fill="#C98A2C"/>
-<rect x="463.5" y="512.0" width="1.5" height="22.0" fill="#7D8790"/>
-<text x="473.0" y="527.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">4229</text>
+<rect x="223.0" y="512.0" width="32.3" height="22.0" fill="#2D5B75"/>
+<rect x="255.3" y="512.0" width="86.9" height="22.0" fill="#B85D3B"/>
+<rect x="342.2" y="512.0" width="3.6" height="22.0" fill="#C98A2C"/>
+<rect x="345.7" y="512.0" width="1.1" height="22.0" fill="#7D8790"/>
+<text x="354.8" y="527.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">4554</text>
 <rect x="720.0" y="102.0" width="512.0" height="235.0" rx="8.0" fill="#FFFFFF" stroke="#D8D2C5" stroke-width="1.0"/>
 <text x="740.0" y="134.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#1C252C">B. Measurement &amp; Provenance Coverage</text>
 <text x="740.0" y="162.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1C252C">Physical Scale Calibrated (mm)</text>
-<text x="1212.0" y="162.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">0/17530 (0.0%)</text>
+<text x="1212.0" y="162.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">0/26260 (0.0%)</text>
 <rect x="740.0" y="169.0" width="472.0" height="12.0" rx="4.0" fill="#EAE5DA"/>
 <text x="740.0" y="204.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1C252C">Verified Coordinates (EPSG:4326)</text>
-<text x="1212.0" y="204.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">16428/17530 (93.7%)</text>
+<text x="1212.0" y="204.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">25078/26260 (95.5%)</text>
 <rect x="740.0" y="211.0" width="472.0" height="12.0" rx="4.0" fill="#EAE5DA"/>
-<rect x="740.0" y="211.0" width="442.3" height="12.0" rx="4.0" fill="#2D5B75"/>
+<rect x="740.0" y="211.0" width="450.8" height="12.0" rx="4.0" fill="#2D5B75"/>
 <text x="740.0" y="246.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1C252C">Askeladden / RAÄ FMIS ID</text>
-<text x="1212.0" y="246.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">16306/17530 (93.0%)</text>
+<text x="1212.0" y="246.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">24951/26260 (95.0%)</text>
 <rect x="740.0" y="253.0" width="472.0" height="12.0" rx="4.0" fill="#EAE5DA"/>
-<rect x="740.0" y="253.0" width="439.0" height="12.0" rx="4.0" fill="#B85D3B"/>
+<rect x="740.0" y="253.0" width="448.5" height="12.0" rx="4.0" fill="#B85D3B"/>
 <text x="740.0" y="288.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1C252C">Commercial-Eligible Licence</text>
-<text x="1212.0" y="288.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">15765/17530 (89.9%)</text>
+<text x="1212.0" y="288.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1C252C">24366/26260 (92.8%)</text>
 <rect x="740.0" y="295.0" width="472.0" height="12.0" rx="4.0" fill="#EAE5DA"/>
-<rect x="740.0" y="295.0" width="424.5" height="12.0" rx="4.0" fill="#C98A2C"/>
+<rect x="740.0" y="295.0" width="438.0" height="12.0" rx="4.0" fill="#C98A2C"/>
 <rect x="720.0" y="355.0" width="512.0" height="257.0" rx="8.0" fill="#FFFFFF" stroke="#D8D2C5" stroke-width="1.0"/>
 <text x="740.0" y="387.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#1C252C">C. Licence Distribution</text>
 <text x="740.0" y="427.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" fill="#1C252C">CC BY 4.0</text>
 <rect x="915.0" y="415.0" width="242.0" height="15.0" rx="3.0" fill="#EAE5DA"/>
 <rect x="915.0" y="415.0" width="242.0" height="15.0" rx="3.0" fill="#2D5B75"/>
-<text x="1165.0" y="427.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">12568</text>
+<text x="1165.0" y="427.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">21148</text>
 <text x="740.0" y="458.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" fill="#1C252C">CC BY-SA 4.0</text>
 <rect x="915.0" y="446.0" width="242.0" height="15.0" rx="3.0" fill="#EAE5DA"/>
-<rect x="915.0" y="446.0" width="45.4" height="15.0" rx="3.0" fill="#2D5B75"/>
-<text x="1165.0" y="458.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">2357</text>
+<rect x="915.0" y="446.0" width="27.1" height="15.0" rx="3.0" fill="#2D5B75"/>
+<text x="1165.0" y="458.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">2365</text>
 <text x="740.0" y="489.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" fill="#1C252C">Alta Museum Open Non-...</text>
 <rect x="915.0" y="477.0" width="242.0" height="15.0" rx="3.0" fill="#EAE5DA"/>
-<rect x="915.0" y="477.0" width="34.0" height="15.0" rx="3.0" fill="#6D4C6E"/>
-<text x="1165.0" y="489.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">1765</text>
+<rect x="915.0" y="477.0" width="21.7" height="15.0" rx="3.0" fill="#6D4C6E"/>
+<text x="1165.0" y="489.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">1894</text>
 <text x="740.0" y="520.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" fill="#1C252C">Public domain</text>
 <rect x="915.0" y="508.0" width="242.0" height="15.0" rx="3.0" fill="#EAE5DA"/>
-<rect x="915.0" y="508.0" width="7.8" height="15.0" rx="3.0" fill="#2D5B75"/>
+<rect x="915.0" y="508.0" width="4.6" height="15.0" rx="3.0" fill="#2D5B75"/>
 <text x="1165.0" y="520.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">406</text>
 <text x="740.0" y="551.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" fill="#1C252C">Public Domain Mark 1.0</text>
 <rect x="915.0" y="539.0" width="242.0" height="15.0" rx="3.0" fill="#EAE5DA"/>
-<rect x="915.0" y="539.0" width="7.3" height="15.0" rx="3.0" fill="#2D5B75"/>
+<rect x="915.0" y="539.0" width="4.3" height="15.0" rx="3.0" fill="#2D5B75"/>
 <text x="1165.0" y="551.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">378</text>
 <text x="740.0" y="582.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" fill="#1C252C">CC0 1.0</text>
 <rect x="915.0" y="570.0" width="242.0" height="15.0" rx="3.0" fill="#EAE5DA"/>
 <rect x="915.0" y="570.0" width="0.4" height="15.0" rx="3.0" fill="#2D5B75"/>
-<text x="1165.0" y="582.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">21</text>
+<text x="1165.0" y="582.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#1C252C">33</text>
 <text x="48.0" y="662.0" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" font-size="11" fill="#5C666E">Source: helleristninger/scientific_record/figures.jsonl. Scale-calibrated metrics strictly reflect verified archival scale bars.</text>
 </svg>

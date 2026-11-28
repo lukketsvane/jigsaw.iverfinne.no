@@ -16,6 +16,7 @@ helleristninger/sources/**/raw/
 helleristninger/sources/**/quarantine_raw/
 /helleristninger/jigsaw_corpus/processed/
 /helleristninger/jigsaw_corpus/sources/*/raw/
+/helleristninger/scientific_record/figures.jsonl
 /helleristninger/puzzle_750/weakest_review_packet/
 /helleristninger/puzzle_750/*.png
 /helleristninger/puzzle_750/partition.json

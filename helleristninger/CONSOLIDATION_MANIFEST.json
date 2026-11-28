@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-28T14:52:14Z",
+  "generated_utc": "2026-11-28T16:57:02Z",
   "consolidated_root": "helleristninger",
   "legacy_paths_moved_to_helleristninger": true,
   "runs_build_outputs_mirrored": true,
@@ -29,13 +29,13 @@
       "legacy_repo_path": "hellerisninger",
       "consolidated_path": "helleristninger/jigsaw_corpus",
       "mode": "physical_move",
-      "file_count": 6814,
-      "total_bytes": 1508525510
+      "file_count": 6815,
+      "total_bytes": 1508558719
     },
     "sources": {
       "consolidated_path": "helleristninger/sources",
-      "file_count": 4927,
-      "total_bytes": 8579764785
+      "file_count": 7056,
+      "total_bytes": 10485773996
     },
     "metadata": {
       "consolidated_path": "helleristninger/metadata",
@@ -44,28 +44,28 @@
     },
     "scientific_record": {
       "consolidated_path": "helleristninger/scientific_record",
-      "file_count": 17534,
-      "total_bytes": 283879230
+      "file_count": 26264,
+      "total_bytes": 388381980
     },
     "qa": {
       "consolidated_path": "helleristninger/qa",
-      "file_count": 881,
-      "total_bytes": 69972489
+      "file_count": 1317,
+      "total_bytes": 92455480
     },
     "pipeline_science": {
       "consolidated_path": "helleristninger/pipeline_science",
       "file_count": 17,
-      "total_bytes": 591420
+      "total_bytes": 592257
     },
     "science": {
       "consolidated_path": "helleristninger/science",
       "file_count": 16,
-      "total_bytes": 1580036
+      "total_bytes": 1591252
     },
     "dataset": {
       "consolidated_path": "helleristninger/dataset",
       "file_count": 22,
-      "total_bytes": 228481796
+      "total_bytes": 242657095
     },
     "explorer": {
       "consolidated_path": "helleristninger/explorer",
@@ -79,13 +79,13 @@
     },
     "figma_sync": {
       "consolidated_path": "helleristninger/figma_sync",
-      "file_count": 13,
-      "total_bytes": 714531
+      "file_count": 74,
+      "total_bytes": 3161038
     },
     "releases": {
       "consolidated_path": "helleristninger/releases",
       "file_count": 30,
-      "total_bytes": 93928256
+      "total_bytes": 93928316
     }
   }
 }

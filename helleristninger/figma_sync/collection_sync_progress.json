@@ -1,0 +1,15 @@
+{
+  "fileKey": "w0sThYnGJQo1cPrYx7GQR8",
+  "pageId": "27:338",
+  "sectionId": "42:17",
+  "wave": "wave_a",
+  "sets": {
+    "symbols": { "id": "28:10537", "baseline": 8, "current": 66, "target_wave_a": 66, "status": "wave_a_complete" },
+    "human": { "id": "28:10388", "baseline": 74, "current": 373, "target_wave_a": 373, "status": "wave_a_complete" },
+    "vessels": { "id": "28:9582", "baseline": 181, "current": 181, "target_wave_a": 563, "status": "in_progress" },
+    "animals": { "id": "28:9945", "baseline": 221, "current": 221, "target_wave_a": 443, "status": "pending" },
+    "unclassified": { "id": "28:10554", "baseline": 962, "current": 962, "target_wave_a": 1448, "status": "pending" },
+    "tier_a_norway": { "id": "28:10467", "baseline": 38, "current": 38, "target_wave_a": 38, "status": "baseline" },
+    "animals_tier_a": { "id": "28:10468", "baseline": 74, "current": 74, "target_wave_a": 74, "status": "baseline" }
+  }
+}

@@ -364,7 +364,7 @@ const { section, root } = createEditorialSection("True-Scale Multi-Layer Specime
 
 addSectionHeader(
   root,
-  "MULTI-LAYER VECTOR SPECIMENS · WAVE2",
+  "MULTI-LAYER VECTOR SPECIMENS · WAVE3",
   "True-Scale Multi-Layer Specimens (mm)",
   "Curated archival specimens imported directly from helleristninger/scientific_record/svg/ with preserved named layers (#figures, #cup_marks, #cracks, #uncertain dashed, #scale_bar) and complete archaeological provenance.",
   [

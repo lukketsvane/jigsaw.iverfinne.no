@@ -4,9 +4,9 @@ Self-contained repository hub for the Nordic rock-art (*helleristninger* / *häl
 
 ## Highlights (Wave 2 — Release `v2026.W48`)
 
-- **Archival Sources (`sources/`):** `4,882` unique SHA-256-verified archival records across 16 manifests (`3,177` traceable non-paint plates accepted; `512` `painted_photo` quarantined; `1,193` `photo_other` excluded; `0` duplicate SHA-256).
-- **Scientific Record (`scientific_record/`):** `17,530` traced rock-art figures & multi-layer SVGs (`#figures` closed path, `#cup_marks`, `#cracks`, `#uncertain` dashed), `16,428` (`93.7%`) verified `EPSG:4326` coordinates, `16,306` (`93.0%`) Askeladden / RAÄ FMIS IDs, `17,504` (`99.9%`) numerically dated (`9000 BCE – 500 CE`), `0` fabricated scale bars (`17,530` honestly flagged `scale_calibrated: false`).
-- **Dual-Trace QA (`qa/`):** `878` (`5.01%`) stratified independent Method A vs. Method B traces (`mean IoU = 0.5281`, `median IoU = 0.5276`, `852` disagreements logged, `878` overlay PNGs).
+- **Archival Sources (`sources/`):** `7,007` unique SHA-256-verified archival records across 18 manifests (`5,302` traceable non-paint plates accepted; `512` `painted_photo` quarantined; `1,193` `photo_other` excluded; `0` duplicate SHA-256).
+- **Scientific Record (`scientific_record/`):** `26,260` traced rock-art figures & multi-layer SVGs (`#figures` closed path, `#cup_marks`, `#cracks`, `#uncertain` dashed), `25,078` (`95.5%`) verified `EPSG:4326` coordinates, `24,951` (`95.0%`) Askeladden / RAÄ FMIS IDs, `25,813` (`98.3%`) numerically dated (`9000 BCE – 500 CE`), `0` fabricated scale bars (`26,260` honestly flagged `scale_calibrated: false`).
+- **Dual-Trace QA (`qa/`):** `1,314` (`5.00%`) stratified independent Method A vs. Method B traces (`mean IoU = 0.5599`, `median IoU = 0.5868`, `1,227` disagreements logged, `1,314` overlay PNGs).
 - **Scientific Findings (`science/`):** Non-parametric morphometrics (`veideristninger` vs. `jordbruksristninger`), regional diversity (`Alta`, `Østfold`, `Bohuslän/Tanum`, `Nämforsen`, `Vingen`, `Trøndelag`), chronological & latitudinal gradients (`ρ = -0.723`), and 5 publication-grade PNG/SVG figures.
 - **750-Piece Jigsaw & Commercial Pack (`puzzle_750/`, `commercial_pack/`, `docs/`):** `970.65 × 680.4 mm` organic board, `750` all-figurative pieces (`0` filler, `0` Alta NC-SA), `lock_margin_mm = 3.42 mm`, `worst_tip_loss_mm = 5.93 mm`, `mean IoU = 0.7209`, `6` full-scale `1:1 mm` seam samples, and `750`-row rights inventory (`639` Non-SA + `111` Unimus `CC BY-SA 4.0`, **NOT CLEARED FOR SALE**).
 
@@ -18,8 +18,8 @@ Self-contained repository hub for the Nordic rock-art (*helleristninger* / *häl
 | `metadata/` | `site_gazetteer.json`, `literature.json`, `chronology.py`, `chronology_bibliography.json`, crawl summaries |
 | `taxonomy.json` | Hierarchical Nordic rock-art motif taxonomy (`v2.0.0`) with period & SVG layer metadata |
 | `pipeline_science/` | Multi-layer SVG tracing pipeline, dual-trace QA harness, and unit tests |
-| `scientific_record/` | `17,530` multi-layer SVGs (`svg/*.svg`), `figures.jsonl`, `figures.csv`, `schema.json` |
-| `qa/` | Stratified `5.01%` dual-trace QA (`dual_trace_report.json`, `dual_trace_report.md`, `dual_trace_disagreements.jsonl`, `overlays/`) |
+| `scientific_record/` | `26,260` multi-layer SVGs (`svg/*.svg`), `figures.jsonl`, `figures.csv`, `schema.json` |
+| `qa/` | Stratified `5.00%` dual-trace QA (`dual_trace_report.json`, `dual_trace_report.md`, `dual_trace_disagreements.jsonl`, `overlays/`) |
 | `science/` | Reproducible analysis (`analyze_corpus.py`, `plots.py`), `findings_v2026.W48.md`, `findings_metrics.json`, `figures/fig1..fig5.png` |
 | `dataset/` | Hugging Face & Frictionless Parquet/GeoJSON/JSONL open dataset & validation suite |
 | `explorer/` & `atlas/` | Interactive web map + 9000 BCE–500 CE year-slider + SVG layer explorer & mobile atlas |

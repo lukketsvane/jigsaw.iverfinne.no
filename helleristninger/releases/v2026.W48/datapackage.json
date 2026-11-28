@@ -4,8 +4,8 @@
   "name": "nordic-helleristninger-corpus-v2026-w48",
   "title": "Nordic Helleristninger Scientific Corpus & Weekly Release v2026.W48",
   "version": "2026.W48",
-  "created": "2026-11-28T14:46:00Z",
-  "description": "Self-contained open archival, morphometric, multi-layer SVG (N=17,530), dual-trace QA (n=878), chronological (9000 BCE-500 CE), geolocated (EPSG:4326), and 750-piece laser-cut wooden jigsaw release for Scandinavian rock carvings.",
+  "created": "2026-11-28T16:56:00Z",
+  "description": "Self-contained open archival, morphometric, multi-layer SVG (N=26,260), dual-trace QA (n=1,314), chronological (9000 BCE-500 CE), geolocated (EPSG:4326), and 750-piece laser-cut wooden jigsaw release for Scandinavian rock carvings.",
   "homepage": "https://github.com/lukketsvane/jigsaw.iverfinne.no",
   "licenses": [
     {
@@ -31,16 +31,16 @@
   "resources": [
     {
       "name": "scientific-figures-jsonl",
-      "path": "data/figures.jsonl",
-      "title": "Master Per-Figure Scientific Record Snapshot (JSONL, N=17,530)",
+      "path": "data/figures.jsonl.gz",
+      "title": "Master Per-Figure Scientific Record Snapshot (Gzipped JSONL, N=26,260)",
       "format": "jsonl",
-      "mediatype": "application/jsonl",
+      "mediatype": "application/gzip",
       "encoding": "utf-8"
     },
     {
       "name": "scientific-figures-csv",
       "path": "data/figures.csv",
-      "title": "Master Per-Figure Scientific Record Snapshot (CSV, N=17,530)",
+      "title": "Master Per-Figure Scientific Record Snapshot (CSV, N=26,260)",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8"
