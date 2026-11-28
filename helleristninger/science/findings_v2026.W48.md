@@ -1,6 +1,6 @@
 # Nordic Helleristninger Corpus — Scientific Findings Report (v2026.W48)
 
-**Generated:** 2026-11-28T14:45:57Z  
+**Generated:** 2026-11-28T15:06:52Z  
 **Corpus Release:** `v2026.W48` (`N = 17530` verified carved figures; `painted_photo` strictly excluded)  
 **Random Seed:** `42` (`n_boot = 2000`) · **Environment:** Python `3.11.9`, SciPy `1.17.0`, NumPy `1.26.4`
 

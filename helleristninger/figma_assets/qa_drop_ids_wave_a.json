@@ -1,0 +1,924 @@
+{
+  "schema_version": "1.0.0",
+  "wave": "wave_a",
+  "total_reviewed": 1560,
+  "drop_count": 113,
+  "drops_by_category": {
+    "symbols": 25,
+    "vessels": 36,
+    "animals": 31,
+    "human": 7,
+    "unclassified": 14
+  },
+  "drop_ids": [
+    "hr_016450ba2627_001",
+    "hr_01e7aeb6bed1_007",
+    "hr_04a9f869e399_002",
+    "hr_0af167d731af_000",
+    "hr_0d0b72bbf7b2_008",
+    "hr_12b80005f9c0_011",
+    "hr_143c7a4606e7_002",
+    "hr_14a8729a3aa9_002",
+    "hr_16dd8b45fc9f_003",
+    "hr_204e8d933646_003",
+    "hr_2d4910020ea1_018",
+    "hr_2dc8282e0a18_011",
+    "hr_2dc8282e0a18_013",
+    "hr_371cf982917a_004",
+    "hr_39f663f123bc_014",
+    "hr_39f663f123bc_015",
+    "hr_39f663f123bc_018",
+    "hr_3d85a0b9e0aa_003",
+    "hr_4049e34b37a2_001",
+    "hr_44d974260659_009",
+    "hr_44d974260659_010",
+    "hr_44d974260659_015",
+    "hr_4bb966632faf_001",
+    "hr_4cebc2389cef_005",
+    "hr_50514912712f_002",
+    "hr_538572395065_001",
+    "hr_56840ddcbb8b_004",
+    "hr_59af0f6ba5a5_005",
+    "hr_5ae4bbd26241_015",
+    "hr_5c4a4e800191_006",
+    "hr_5c4a4e800191_008",
+    "hr_5c4a4e800191_011",
+    "hr_6011a09c8d49_003",
+    "hr_601b5d72acdc_009",
+    "hr_601b5d72acdc_010",
+    "hr_63c6841efc81_002",
+    "hr_663b5cfa48e5_000",
+    "hr_6ba80334665f_007",
+    "hr_6d1e6df59815_003",
+    "hr_6f7110c0e1ae_004",
+    "hr_7108c5b5d677_005",
+    "hr_71f5496cf8fc_006",
+    "hr_71f5496cf8fc_007",
+    "hr_71f5496cf8fc_010",
+    "hr_72340da05138_006",
+    "hr_7497919c998f_002",
+    "hr_81c4a3180025_002",
+    "hr_82c7d300067a_004",
+    "hr_8304d58c1b11_002",
+    "hr_846702471276_000",
+    "hr_846702471276_003",
+    "hr_846702471276_006",
+    "hr_84eced8610e7_009",
+    "hr_88fadbf22d65_005",
+    "hr_8c26aff35d4f_003",
+    "hr_9beb1f263cd1_011",
+    "hr_9c1d100add04_005",
+    "hr_9f8c3be10158_006",
+    "hr_9f8c3be10158_009",
+    "hr_9f8c3be10158_010",
+    "hr_9fbb9fc4a2db_004",
+    "hr_a0a1f0773dda_003",
+    "hr_a378cca192d9_004",
+    "hr_a8cc9e31de6e_002",
+    "hr_ab0531900b8e_006",
+    "hr_ab0531900b8e_008",
+    "hr_ab0531900b8e_010",
+    "hr_ab332242d8d9_019",
+    "hr_ac9d6025e53c_010",
+    "hr_ada8ee675f12_004",
+    "hr_aecf4a50e16d_005",
+    "hr_aecf4a50e16d_008",
+    "hr_aecf4a50e16d_013",
+    "hr_b47c8e1c9856_002",
+    "hr_b4ee178ed0c9_001",
+    "hr_b57c89946463_009",
+    "hr_b71909e59de9_001",
+    "hr_bb766442d217_004",
+    "hr_bb766442d217_005",
+    "hr_c17bc665da92_004",
+    "hr_c222a5707b9f_001",
+    "hr_c222a5707b9f_003",
+    "hr_c30a8b59c941_000",
+    "hr_c349db57fa84_002",
+    "hr_c863355c2d1b_003",
+    "hr_c863355c2d1b_008",
+    "hr_c9b5b2fe856b_003",
+    "hr_c9b5b2fe856b_004",
+    "hr_cc95e1f5fe32_005",
+    "hr_cef9a9ce373c_004",
+    "hr_cef9a9ce373c_005",
+    "hr_cf3d33ea94f4_004",
+    "hr_cf6800bd2b8b_013",
+    "hr_d5783f059043_003",
+    "hr_d67ab36d0036_001",
+    "hr_d67ab36d0036_005",
+    "hr_d6d407364bce_000",
+    "hr_d8242a3e757d_001",
+    "hr_d8242a3e757d_003",
+    "hr_d95dd8287266_007",
+    "hr_da99c107880a_003",
+    "hr_e2b0205c369b_009",
+    "hr_e892de062bab_003",
+    "hr_ebb61626ae95_014",
+    "hr_ebb61626ae95_018",
+    "hr_ebb61626ae95_020",
+    "hr_ebb61626ae95_021",
+    "hr_ec2500d3d893_006",
+    "hr_f2694bee0c3f_005",
+    "hr_f2694bee0c3f_006",
+    "hr_f2694bee0c3f_007",
+    "hr_f2694bee0c3f_008",
+    "hr_f2d48953636c_002"
+  ],
+  "items": [
+    {
+      "figure_id": "hr_d67ab36d0036_001",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R1C6",
+      "reason": "angled_frame_stick"
+    },
+    {
+      "figure_id": "hr_9f8c3be10158_006",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R1C9",
+      "reason": "arrow_right"
+    },
+    {
+      "figure_id": "hr_9beb1f263cd1_011",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R3C2",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_aecf4a50e16d_005",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R3C3",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_ebb61626ae95_014",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R3C4",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_5c4a4e800191_008",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R3C5",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_2dc8282e0a18_013",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R3C6",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_9f8c3be10158_010",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R3C7",
+      "reason": "letter_Z"
+    },
+    {
+      "figure_id": "hr_ebb61626ae95_018",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R4C1",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_39f663f123bc_014",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R4C2",
+      "reason": "rock_crack_fragment"
+    },
+    {
+      "figure_id": "hr_39f663f123bc_015",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R4C3",
+      "reason": "rock_crack_fragment"
+    },
+    {
+      "figure_id": "hr_39f663f123bc_018",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R4C4",
+      "reason": "rock_crack_fragment"
+    },
+    {
+      "figure_id": "hr_5c4a4e800191_006",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R4C5",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_d67ab36d0036_005",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R4C7",
+      "reason": "diagonal_stick"
+    },
+    {
+      "figure_id": "hr_9f8c3be10158_009",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R4C8",
+      "reason": "digit_3"
+    },
+    {
+      "figure_id": "hr_71f5496cf8fc_010",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R4C9",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_2dc8282e0a18_011",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R5C1",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_ebb61626ae95_021",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R5C2",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_5c4a4e800191_011",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R5C3",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_71f5496cf8fc_007",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R5C4",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_71f5496cf8fc_006",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R5C5",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_0af167d731af_000",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R5C6",
+      "reason": "thin_line_fragment"
+    },
+    {
+      "figure_id": "hr_aecf4a50e16d_013",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R6C2",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_aecf4a50e16d_008",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R6C3",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_ebb61626ae95_020",
+      "category": "symbols",
+      "page": 1,
+      "cell": "R6C6",
+      "reason": "rock_crack_squiggle"
+    },
+    {
+      "figure_id": "hr_f2694bee0c3f_008",
+      "category": "vessels",
+      "page": 1,
+      "cell": "R3C8",
+      "reason": "round_disc_blob"
+    },
+    {
+      "figure_id": "hr_a8cc9e31de6e_002",
+      "category": "vessels",
+      "page": 1,
+      "cell": "R3C10",
+      "reason": "scale_bar"
+    },
+    {
+      "figure_id": "hr_7497919c998f_002",
+      "category": "vessels",
+      "page": 1,
+      "cell": "R5C3",
+      "reason": "text_NO_HALLRIST"
+    },
+    {
+      "figure_id": "hr_f2694bee0c3f_007",
+      "category": "vessels",
+      "page": 1,
+      "cell": "R5C8",
+      "reason": "round_disc_blob"
+    },
+    {
+      "figure_id": "hr_f2694bee0c3f_006",
+      "category": "vessels",
+      "page": 1,
+      "cell": "R7C2",
+      "reason": "round_disc_blob"
+    },
+    {
+      "figure_id": "hr_d5783f059043_003",
+      "category": "vessels",
+      "page": 1,
+      "cell": "R7C7",
+      "reason": "text_RAA"
+    },
+    {
+      "figure_id": "hr_143c7a4606e7_002",
+      "category": "vessels",
+      "page": 1,
+      "cell": "R8C7",
+      "reason": "digit_2"
+    },
+    {
+      "figure_id": "hr_6d1e6df59815_003",
+      "category": "vessels",
+      "page": 1,
+      "cell": "R9C2",
+      "reason": "cursive_text_Frisk"
+    },
+    {
+      "figure_id": "hr_c863355c2d1b_008",
+      "category": "vessels",
+      "page": 1,
+      "cell": "R9C9",
+      "reason": "text_RA"
+    },
+    {
+      "figure_id": "hr_cf3d33ea94f4_004",
+      "category": "vessels",
+      "page": 1,
+      "cell": "R10C3",
+      "reason": "cursive_text"
+    },
+    {
+      "figure_id": "hr_b47c8e1c9856_002",
+      "category": "vessels",
+      "page": 2,
+      "cell": "R2C7",
+      "reason": "cursive_text"
+    },
+    {
+      "figure_id": "hr_01e7aeb6bed1_007",
+      "category": "vessels",
+      "page": 2,
+      "cell": "R3C1",
+      "reason": "cursive_text"
+    },
+    {
+      "figure_id": "hr_cef9a9ce373c_004",
+      "category": "vessels",
+      "page": 2,
+      "cell": "R4C5",
+      "reason": "cursive_text"
+    },
+    {
+      "figure_id": "hr_c17bc665da92_004",
+      "category": "vessels",
+      "page": 2,
+      "cell": "R4C8",
+      "reason": "digits_23"
+    },
+    {
+      "figure_id": "hr_f2694bee0c3f_005",
+      "category": "vessels",
+      "page": 2,
+      "cell": "R5C5",
+      "reason": "round_disc_blob"
+    },
+    {
+      "figure_id": "hr_84eced8610e7_009",
+      "category": "vessels",
+      "page": 2,
+      "cell": "R6C3",
+      "reason": "cursive_text_backen"
+    },
+    {
+      "figure_id": "hr_016450ba2627_001",
+      "category": "vessels",
+      "page": 2,
+      "cell": "R6C8",
+      "reason": "cursive_text"
+    },
+    {
+      "figure_id": "hr_cef9a9ce373c_005",
+      "category": "vessels",
+      "page": 2,
+      "cell": "R7C5",
+      "reason": "cursive_text"
+    },
+    {
+      "figure_id": "hr_bb766442d217_004",
+      "category": "vessels",
+      "page": 3,
+      "cell": "R1C4",
+      "reason": "north_arrow"
+    },
+    {
+      "figure_id": "hr_9fbb9fc4a2db_004",
+      "category": "vessels",
+      "page": 3,
+      "cell": "R1C9",
+      "reason": "north_arrow"
+    },
+    {
+      "figure_id": "hr_e2b0205c369b_009",
+      "category": "vessels",
+      "page": 3,
+      "cell": "R2C4",
+      "reason": "north_arrow"
+    },
+    {
+      "figure_id": "hr_59af0f6ba5a5_005",
+      "category": "vessels",
+      "page": 3,
+      "cell": "R3C10",
+      "reason": "north_arrow"
+    },
+    {
+      "figure_id": "hr_c863355c2d1b_003",
+      "category": "vessels",
+      "page": 3,
+      "cell": "R5C4",
+      "reason": "feathered_arrow"
+    },
+    {
+      "figure_id": "hr_b4ee178ed0c9_001",
+      "category": "vessels",
+      "page": 3,
+      "cell": "R5C5",
+      "reason": "feathered_arrow"
+    },
+    {
+      "figure_id": "hr_8304d58c1b11_002",
+      "category": "vessels",
+      "page": 3,
+      "cell": "R5C6",
+      "reason": "feathered_arrow"
+    },
+    {
+      "figure_id": "hr_14a8729a3aa9_002",
+      "category": "vessels",
+      "page": 3,
+      "cell": "R8C1",
+      "reason": "digit_9"
+    },
+    {
+      "figure_id": "hr_9c1d100add04_005",
+      "category": "vessels",
+      "page": 3,
+      "cell": "R9C10",
+      "reason": "arrow_fragment"
+    },
+    {
+      "figure_id": "hr_88fadbf22d65_005",
+      "category": "vessels",
+      "page": 3,
+      "cell": "R10C3",
+      "reason": "letter_Z_N"
+    },
+    {
+      "figure_id": "hr_bb766442d217_005",
+      "category": "vessels",
+      "page": 4,
+      "cell": "R1C2",
+      "reason": "letter_N"
+    },
+    {
+      "figure_id": "hr_c30a8b59c941_000",
+      "category": "vessels",
+      "page": 4,
+      "cell": "R2C4",
+      "reason": "letter_R"
+    },
+    {
+      "figure_id": "hr_ada8ee675f12_004",
+      "category": "vessels",
+      "page": 4,
+      "cell": "R8C7",
+      "reason": "digit_3"
+    },
+    {
+      "figure_id": "hr_da99c107880a_003",
+      "category": "vessels",
+      "page": 4,
+      "cell": "R8C8",
+      "reason": "digit_2"
+    },
+    {
+      "figure_id": "hr_04a9f869e399_002",
+      "category": "vessels",
+      "page": 4,
+      "cell": "R9C2",
+      "reason": "digit_2"
+    },
+    {
+      "figure_id": "hr_e892de062bab_003",
+      "category": "vessels",
+      "page": 5,
+      "cell": "R1C8",
+      "reason": "single_arc_line"
+    },
+    {
+      "figure_id": "hr_50514912712f_002",
+      "category": "vessels",
+      "page": 5,
+      "cell": "R1C9",
+      "reason": "letter_L_line"
+    },
+    {
+      "figure_id": "hr_538572395065_001",
+      "category": "vessels",
+      "page": 5,
+      "cell": "R1C10",
+      "reason": "arc_plus_dot"
+    },
+    {
+      "figure_id": "hr_6f7110c0e1ae_004",
+      "category": "animals",
+      "page": 1,
+      "cell": "R2C10",
+      "reason": "straight_stick"
+    },
+    {
+      "figure_id": "hr_44d974260659_009",
+      "category": "animals",
+      "page": 1,
+      "cell": "R3C10",
+      "reason": "parallel_bars"
+    },
+    {
+      "figure_id": "hr_8c26aff35d4f_003",
+      "category": "animals",
+      "page": 1,
+      "cell": "R6C7",
+      "reason": "text_Exf"
+    },
+    {
+      "figure_id": "hr_6011a09c8d49_003",
+      "category": "animals",
+      "page": 1,
+      "cell": "R6C10",
+      "reason": "chevron_arrow"
+    },
+    {
+      "figure_id": "hr_12b80005f9c0_011",
+      "category": "animals",
+      "page": 1,
+      "cell": "R7C9",
+      "reason": "letter_J_T"
+    },
+    {
+      "figure_id": "hr_601b5d72acdc_010",
+      "category": "animals",
+      "page": 1,
+      "cell": "R8C1",
+      "reason": "digit_1_7"
+    },
+    {
+      "figure_id": "hr_44d974260659_015",
+      "category": "animals",
+      "page": 1,
+      "cell": "R8C2",
+      "reason": "parallel_bars"
+    },
+    {
+      "figure_id": "hr_0d0b72bbf7b2_008",
+      "category": "animals",
+      "page": 1,
+      "cell": "R9C9",
+      "reason": "arrow_plus_H"
+    },
+    {
+      "figure_id": "hr_44d974260659_010",
+      "category": "animals",
+      "page": 1,
+      "cell": "R10C7",
+      "reason": "straight_sticks"
+    },
+    {
+      "figure_id": "hr_601b5d72acdc_009",
+      "category": "animals",
+      "page": 1,
+      "cell": "R10C8",
+      "reason": "stick_hook"
+    },
+    {
+      "figure_id": "hr_846702471276_000",
+      "category": "animals",
+      "page": 2,
+      "cell": "R1C8",
+      "reason": "vertical_stick"
+    },
+    {
+      "figure_id": "hr_ec2500d3d893_006",
+      "category": "animals",
+      "page": 2,
+      "cell": "R2C1",
+      "reason": "arrow_plus_N"
+    },
+    {
+      "figure_id": "hr_846702471276_003",
+      "category": "animals",
+      "page": 2,
+      "cell": "R2C9",
+      "reason": "vertical_stick"
+    },
+    {
+      "figure_id": "hr_204e8d933646_003",
+      "category": "animals",
+      "page": 2,
+      "cell": "R4C5",
+      "reason": "arrow_plus_H"
+    },
+    {
+      "figure_id": "hr_cf6800bd2b8b_013",
+      "category": "animals",
+      "page": 2,
+      "cell": "R4C6",
+      "reason": "letter_H"
+    },
+    {
+      "figure_id": "hr_371cf982917a_004",
+      "category": "animals",
+      "page": 2,
+      "cell": "R6C10",
+      "reason": "diagonal_bar"
+    },
+    {
+      "figure_id": "hr_ac9d6025e53c_010",
+      "category": "animals",
+      "page": 2,
+      "cell": "R7C1",
+      "reason": "parallel_lines"
+    },
+    {
+      "figure_id": "hr_ab0531900b8e_010",
+      "category": "animals",
+      "page": 2,
+      "cell": "R8C3",
+      "reason": "straight_line"
+    },
+    {
+      "figure_id": "hr_ab0531900b8e_006",
+      "category": "animals",
+      "page": 2,
+      "cell": "R8C10",
+      "reason": "vertical_line"
+    },
+    {
+      "figure_id": "hr_d8242a3e757d_003",
+      "category": "animals",
+      "page": 2,
+      "cell": "R9C6",
+      "reason": "vertical_line"
+    },
+    {
+      "figure_id": "hr_d8242a3e757d_001",
+      "category": "animals",
+      "page": 2,
+      "cell": "R10C2",
+      "reason": "vertical_line"
+    },
+    {
+      "figure_id": "hr_63c6841efc81_002",
+      "category": "animals",
+      "page": 3,
+      "cell": "R1C1",
+      "reason": "parallel_lines"
+    },
+    {
+      "figure_id": "hr_846702471276_006",
+      "category": "animals",
+      "page": 3,
+      "cell": "R1C3",
+      "reason": "vertical_line"
+    },
+    {
+      "figure_id": "hr_a378cca192d9_004",
+      "category": "animals",
+      "page": 3,
+      "cell": "R1C5",
+      "reason": "vertical_crack"
+    },
+    {
+      "figure_id": "hr_c9b5b2fe856b_003",
+      "category": "animals",
+      "page": 3,
+      "cell": "R2C8",
+      "reason": "digit_0_ring"
+    },
+    {
+      "figure_id": "hr_c9b5b2fe856b_004",
+      "category": "animals",
+      "page": 3,
+      "cell": "R2C9",
+      "reason": "digit_0_ring"
+    },
+    {
+      "figure_id": "hr_c349db57fa84_002",
+      "category": "animals",
+      "page": 3,
+      "cell": "R3C2",
+      "reason": "digit_0_ring"
+    },
+    {
+      "figure_id": "hr_ab332242d8d9_019",
+      "category": "animals",
+      "page": 3,
+      "cell": "R3C3",
+      "reason": "parallel_bars"
+    },
+    {
+      "figure_id": "hr_ab0531900b8e_008",
+      "category": "animals",
+      "page": 3,
+      "cell": "R3C8",
+      "reason": "straight_line"
+    },
+    {
+      "figure_id": "hr_4cebc2389cef_005",
+      "category": "animals",
+      "page": 3,
+      "cell": "R5C2",
+      "reason": "vertical_line"
+    },
+    {
+      "figure_id": "hr_b57c89946463_009",
+      "category": "animals",
+      "page": 3,
+      "cell": "R5C6",
+      "reason": "parallel_bars"
+    },
+    {
+      "figure_id": "hr_cc95e1f5fe32_005",
+      "category": "human",
+      "page": 1,
+      "cell": "R4C7",
+      "reason": "question_hook"
+    },
+    {
+      "figure_id": "hr_2d4910020ea1_018",
+      "category": "human",
+      "page": 1,
+      "cell": "R4C10",
+      "reason": "north_arrow"
+    },
+    {
+      "figure_id": "hr_16dd8b45fc9f_003",
+      "category": "human",
+      "page": 3,
+      "cell": "R2C7",
+      "reason": "arrow_plus_H"
+    },
+    {
+      "figure_id": "hr_5ae4bbd26241_015",
+      "category": "human",
+      "page": 3,
+      "cell": "R9C3",
+      "reason": "digit_0_ring"
+    },
+    {
+      "figure_id": "hr_7108c5b5d677_005",
+      "category": "human",
+      "page": 3,
+      "cell": "R10C6",
+      "reason": "digit_8_rings"
+    },
+    {
+      "figure_id": "hr_81c4a3180025_002",
+      "category": "human",
+      "page": 4,
+      "cell": "R1C2",
+      "reason": "letter_H"
+    },
+    {
+      "figure_id": "hr_f2d48953636c_002",
+      "category": "human",
+      "page": 4,
+      "cell": "R1C3",
+      "reason": "parallel_arcs"
+    },
+    {
+      "figure_id": "hr_d95dd8287266_007",
+      "category": "unclassified",
+      "page": 1,
+      "cell": "R6C3",
+      "reason": "text_IM_1972"
+    },
+    {
+      "figure_id": "hr_663b5cfa48e5_000",
+      "category": "unclassified",
+      "page": 1,
+      "cell": "R6C10",
+      "reason": "scale_ladder"
+    },
+    {
+      "figure_id": "hr_a0a1f0773dda_003",
+      "category": "unclassified",
+      "page": 2,
+      "cell": "R10C7",
+      "reason": "cursive_text"
+    },
+    {
+      "figure_id": "hr_4bb966632faf_001",
+      "category": "unclassified",
+      "page": 4,
+      "cell": "R2C2",
+      "reason": "ruled_hatch_grid"
+    },
+    {
+      "figure_id": "hr_b71909e59de9_001",
+      "category": "unclassified",
+      "page": 4,
+      "cell": "R2C5",
+      "reason": "north_arrow"
+    },
+    {
+      "figure_id": "hr_82c7d300067a_004",
+      "category": "unclassified",
+      "page": 4,
+      "cell": "R5C1",
+      "reason": "cursive_text"
+    },
+    {
+      "figure_id": "hr_4049e34b37a2_001",
+      "category": "unclassified",
+      "page": 4,
+      "cell": "R5C8",
+      "reason": "text_Hallkant"
+    },
+    {
+      "figure_id": "hr_56840ddcbb8b_004",
+      "category": "unclassified",
+      "page": 4,
+      "cell": "R7C2",
+      "reason": "arrow_plus_N"
+    },
+    {
+      "figure_id": "hr_3d85a0b9e0aa_003",
+      "category": "unclassified",
+      "page": 4,
+      "cell": "R7C8",
+      "reason": "diagonal_ruler_stick"
+    },
+    {
+      "figure_id": "hr_c222a5707b9f_001",
+      "category": "unclassified",
+      "page": 4,
+      "cell": "R8C10",
+      "reason": "cursive_text"
+    },
+    {
+      "figure_id": "hr_c222a5707b9f_003",
+      "category": "unclassified",
+      "page": 4,
+      "cell": "R9C6",
+      "reason": "cursive_text"
+    },
+    {
+      "figure_id": "hr_d6d407364bce_000",
+      "category": "unclassified",
+      "page": 5,
+      "cell": "R1C10",
+      "reason": "text_H"
+    },
+    {
+      "figure_id": "hr_72340da05138_006",
+      "category": "unclassified",
+      "page": 5,
+      "cell": "R2C8",
+      "reason": "scale_ladder"
+    },
+    {
+      "figure_id": "hr_6ba80334665f_007",
+      "category": "unclassified",
+      "page": 5,
+      "cell": "R6C8",
+      "reason": "text_SKA"
+    }
+  ],
+  "reclassification_notes": [
+    "Ring/wheel motifs in vessels/unclassified (e.g. hr_441690d05cea, hr_e58bdb0bcdf9) are genuine rock-art circle motifs that could map to symbols; solid discs hr_f2694bee0c3f are dropped."
+  ]
+}

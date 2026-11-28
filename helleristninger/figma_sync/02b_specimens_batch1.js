@@ -488,7 +488,7 @@ for (const s of SPECS) {
   importedSummary.push({ figure_id: s.figure_id, svgNodeId: svgNode.id, layers: layerNames });
 }
 
-section.resize(1400, Math.ceil(root.height));
+section.resizeWithoutConstraints(1400, Math.ceil(root.height));
 return {
   success: true,
   imported: importedSummary,

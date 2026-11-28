@@ -3,8 +3,395 @@
   "page_id": "27:338",
   "reflow_script": {
     "file": "00_reflow_collection.js",
-    "chars": 4311,
-    "bytes_utf8": 4317
+    "chars": 4329,
+    "bytes_utf8": 4335
   },
-  "batches": []
+  "batches": [
+    {
+      "file": "batch_001_symbols_canary.js",
+      "category": "symbols",
+      "set_id": "28:10537",
+      "count": 10,
+      "chars": 20787,
+      "canary": true
+    },
+    {
+      "file": "batch_002_symbols.js",
+      "category": "symbols",
+      "set_id": "28:10537",
+      "count": 36,
+      "chars": 43423
+    },
+    {
+      "file": "batch_003_symbols.js",
+      "category": "symbols",
+      "set_id": "28:10537",
+      "count": 12,
+      "chars": 12789
+    },
+    {
+      "file": "batch_004_human.js",
+      "category": "human",
+      "set_id": "28:10388",
+      "count": 23,
+      "chars": 40802
+    },
+    {
+      "file": "batch_005_human.js",
+      "category": "human",
+      "set_id": "28:10388",
+      "count": 20,
+      "chars": 41139
+    },
+    {
+      "file": "batch_006_human.js",
+      "category": "human",
+      "set_id": "28:10388",
+      "count": 25,
+      "chars": 42959
+    },
+    {
+      "file": "batch_007_human.js",
+      "category": "human",
+      "set_id": "28:10388",
+      "count": 19,
+      "chars": 42535
+    },
+    {
+      "file": "batch_008_human.js",
+      "category": "human",
+      "set_id": "28:10388",
+      "count": 25,
+      "chars": 42803
+    },
+    {
+      "file": "batch_009_human.js",
+      "category": "human",
+      "set_id": "28:10388",
+      "count": 28,
+      "chars": 42313
+    },
+    {
+      "file": "batch_010_human.js",
+      "category": "human",
+      "set_id": "28:10388",
+      "count": 30,
+      "chars": 42681
+    },
+    {
+      "file": "batch_011_human.js",
+      "category": "human",
+      "set_id": "28:10388",
+      "count": 33,
+      "chars": 43129
+    },
+    {
+      "file": "batch_012_human.js",
+      "category": "human",
+      "set_id": "28:10388",
+      "count": 36,
+      "chars": 43279
+    },
+    {
+      "file": "batch_013_human.js",
+      "category": "human",
+      "set_id": "28:10388",
+      "count": 43,
+      "chars": 43296
+    },
+    {
+      "file": "batch_014_human.js",
+      "category": "human",
+      "set_id": "28:10388",
+      "count": 17,
+      "chars": 19107
+    },
+    {
+      "file": "batch_015_vessels.js",
+      "category": "vessels",
+      "set_id": "28:9582",
+      "count": 23,
+      "chars": 41593
+    },
+    {
+      "file": "batch_016_vessels.js",
+      "category": "vessels",
+      "set_id": "28:9582",
+      "count": 23,
+      "chars": 43429
+    },
+    {
+      "file": "batch_017_vessels.js",
+      "category": "vessels",
+      "set_id": "28:9582",
+      "count": 21,
+      "chars": 43370
+    },
+    {
+      "file": "batch_018_vessels.js",
+      "category": "vessels",
+      "set_id": "28:9582",
+      "count": 23,
+      "chars": 43426
+    },
+    {
+      "file": "batch_019_vessels.js",
+      "category": "vessels",
+      "set_id": "28:9582",
+      "count": 22,
+      "chars": 43489
+    },
+    {
+      "file": "batch_020_vessels.js",
+      "category": "vessels",
+      "set_id": "28:9582",
+      "count": 29,
+      "chars": 43350
+    },
+    {
+      "file": "batch_021_vessels.js",
+      "category": "vessels",
+      "set_id": "28:9582",
+      "count": 26,
+      "chars": 43191
+    },
+    {
+      "file": "batch_022_vessels.js",
+      "category": "vessels",
+      "set_id": "28:9582",
+      "count": 28,
+      "chars": 43257
+    },
+    {
+      "file": "batch_023_vessels.js",
+      "category": "vessels",
+      "set_id": "28:9582",
+      "count": 28,
+      "chars": 42728
+    },
+    {
+      "file": "batch_024_vessels.js",
+      "category": "vessels",
+      "set_id": "28:9582",
+      "count": 28,
+      "chars": 42164
+    },
+    {
+      "file": "batch_025_vessels.js",
+      "category": "vessels",
+      "set_id": "28:9582",
+      "count": 31,
+      "chars": 43150
+    },
+    {
+      "file": "batch_026_vessels.js",
+      "category": "vessels",
+      "set_id": "28:9582",
+      "count": 32,
+      "chars": 42572
+    },
+    {
+      "file": "batch_027_vessels.js",
+      "category": "vessels",
+      "set_id": "28:9582",
+      "count": 35,
+      "chars": 42624
+    },
+    {
+      "file": "batch_028_vessels.js",
+      "category": "vessels",
+      "set_id": "28:9582",
+      "count": 33,
+      "chars": 36374
+    },
+    {
+      "file": "batch_029_animals.js",
+      "category": "animals",
+      "set_id": "28:9945",
+      "count": 27,
+      "chars": 43369
+    },
+    {
+      "file": "batch_030_animals.js",
+      "category": "animals",
+      "set_id": "28:9945",
+      "count": 24,
+      "chars": 42123
+    },
+    {
+      "file": "batch_031_animals.js",
+      "category": "animals",
+      "set_id": "28:9945",
+      "count": 31,
+      "chars": 43447
+    },
+    {
+      "file": "batch_032_animals.js",
+      "category": "animals",
+      "set_id": "28:9945",
+      "count": 43,
+      "chars": 43379
+    },
+    {
+      "file": "batch_033_animals.js",
+      "category": "animals",
+      "set_id": "28:9945",
+      "count": 46,
+      "chars": 42831
+    },
+    {
+      "file": "batch_034_animals.js",
+      "category": "animals",
+      "set_id": "28:9945",
+      "count": 44,
+      "chars": 43078
+    },
+    {
+      "file": "batch_035_animals.js",
+      "category": "animals",
+      "set_id": "28:9945",
+      "count": 7,
+      "chars": 8465
+    },
+    {
+      "file": "batch_036_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 26,
+      "chars": 41889
+    },
+    {
+      "file": "batch_037_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 26,
+      "chars": 42935
+    },
+    {
+      "file": "batch_038_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 24,
+      "chars": 42389
+    },
+    {
+      "file": "batch_039_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 25,
+      "chars": 42913
+    },
+    {
+      "file": "batch_040_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 25,
+      "chars": 42841
+    },
+    {
+      "file": "batch_041_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 27,
+      "chars": 43078
+    },
+    {
+      "file": "batch_042_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 25,
+      "chars": 42801
+    },
+    {
+      "file": "batch_043_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 23,
+      "chars": 42359
+    },
+    {
+      "file": "batch_044_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 25,
+      "chars": 42728
+    },
+    {
+      "file": "batch_045_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 25,
+      "chars": 41467
+    },
+    {
+      "file": "batch_046_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 23,
+      "chars": 42555
+    },
+    {
+      "file": "batch_047_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 25,
+      "chars": 43473
+    },
+    {
+      "file": "batch_048_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 24,
+      "chars": 42099
+    },
+    {
+      "file": "batch_049_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 25,
+      "chars": 42881
+    },
+    {
+      "file": "batch_050_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 24,
+      "chars": 42589
+    },
+    {
+      "file": "batch_051_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 23,
+      "chars": 42150
+    },
+    {
+      "file": "batch_052_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 26,
+      "chars": 42646
+    },
+    {
+      "file": "batch_053_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 27,
+      "chars": 43308
+    },
+    {
+      "file": "batch_054_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 25,
+      "chars": 43440
+    },
+    {
+      "file": "batch_055_unclassified.js",
+      "category": "unclassified",
+      "set_id": "28:10554",
+      "count": 13,
+      "chars": 21867
+    }
+  ]
 }

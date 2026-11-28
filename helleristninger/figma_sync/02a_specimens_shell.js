@@ -403,7 +403,7 @@ grid.resize(1304, 100);
 grid.layoutSizingHorizontal = "FIXED";
 grid.layoutSizingVertical = "HUG";
 
-section.resize(1400, Math.ceil(root.height));
+section.resizeWithoutConstraints(1400, Math.ceil(root.height));
 return {
   success: true,
   sectionId: section.id,

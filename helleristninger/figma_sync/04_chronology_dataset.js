@@ -385,7 +385,7 @@ midRow.layoutSizingVertical = "HUG";
 addKeyValCard(midRow, "Dating Methods (9000 BCE–500 CE)", DATA.dating_rows, 642, ["CHRONOLOGY ENGINE", "ochre", "ochreTint"]);
 addKeyValCard(midRow, "Nordic Sites, Parquet & Explorer Splits", DATA.dataset_rows, 642, ["HUGGING FACE READY", "pine", "pineTint"]);
 
-section.resize(1400, Math.ceil(root.height));
+section.resizeWithoutConstraints(1400, Math.ceil(root.height));
 return {
   success: true,
   sectionId: section.id,

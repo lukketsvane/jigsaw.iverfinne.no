@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -109,7 +110,7 @@ const otherChildren = section42_17.children
   .map(c => ({ id: c.id, name: c.name, type: c.type, x: c.x, y: c.y, w: c.width, h: c.height }));
 
 const newH = Math.max(13182, Math.ceil(maxLaneBottom + 200));
-section42_17.resize(7927, newH);
+section42_17.resizeWithoutConstraints(7927, newH);
 mutatedNodeIds.push(section42_17.id);
 
 // Move any existing editorial sections cleanly to x >= 8000
@@ -191,7 +192,7 @@ for (const item of ITEMS) {
     windingRule: "EVENODD",
     data: item.d
   }];
-  vec.fills = [{ type: "SOLID", color: { r: 0.067, g: 0.067, b: 0.067 } }];
+  vec.fills = [{ type: "SOLID", color: { r: 17 / 255, g: 17 / 255, b: 17 / 255 } }];
   vec.strokes = [];
 
   // Normalize to max 80px box preserving aspect ratio
@@ -234,7 +235,7 @@ compSet.resizeWithoutConstraints(setW, setH);
 // Ensure 42:17 height accommodates expanded set without clipping
 const neededSectionH = Math.ceil(compSet.y + compSet.height + 200);
 if (neededSectionH > section.height || section.width < 7927) {
-  section.resize(Math.max(7927, section.width), Math.max(section.height, neededSectionH));
+  section.resizeWithoutConstraints(Math.max(7927, section.width), Math.max(section.height, neededSectionH));
 }
 
 return {
@@ -273,6 +274,14 @@ def load_curated_items(curated_path: Path) -> list[dict]:
     raise ValueError(f"Unsupported curated JSON structure in {curated_path}")
 
 
+def normalize_svg_path_for_figma(d: str) -> str:
+    """Ensure space after every SVG command letter and remove commas for Figma vectorPaths."""
+    d = d.replace(",", " ")
+    d = re.sub(r"([MLCQHSTAZmlcqhstaz])(?=[0-9\-\.])", r"\1 ", d)
+    d = re.sub(r"([0-9])(?=[MLCQHSTAZmlcqhstaz])", r"\1 ", d)
+    return re.sub(r"\s+", " ", d).strip()
+
+
 def normalize_item(raw: dict) -> dict:
     cat = raw.get("category") or raw.get("target_set") or "unclassified"
     fid = raw.get("figure_id") or raw.get("id")
@@ -289,7 +298,7 @@ def normalize_item(raw: dict) -> dict:
         "figure_id": fid,
         "variant_name": vname,
         "description": (raw.get("description") or "")[:300],
-        "d": d,
+        "d": normalize_svg_path_for_figma(d),
     }
 
 
@@ -349,14 +358,35 @@ def main() -> None:
                 continue
             by_cat[cat].append(it)
 
-        # Put symbols canary batch first, then vessels, animals, human, unclassified
-        cat_order = ["symbols", "vessels", "animals", "human", "unclassified"]
+        # Canary first (10 items in symbols), then symbols -> human -> vessels -> animals -> unclassified
+        cat_order = ["symbols", "human", "vessels", "animals", "unclassified"]
         batch_num = 1
         for cat in cat_order:
             items = by_cat.get(cat, [])
             if not items:
                 continue
             set_id = SET_IDS[cat]
+
+            # Emit 10-item symbols canary as batch_001_symbols_canary.js
+            if cat == "symbols" and batch_num == 1:
+                canary_items = items[:10]
+                items = items[10:]
+                bname = "batch_001_symbols_canary"
+                out_file = f"{bname}.js"
+                js_canary = render_batch_js(cat, set_id, bname, canary_items)
+                (BATCH_DIR / out_file).write_text(js_canary, encoding="utf-8")
+                manifest["batches"].append({
+                    "file": out_file,
+                    "category": cat,
+                    "set_id": set_id,
+                    "count": len(canary_items),
+                    "chars": len(js_canary),
+                    "canary": True,
+                })
+                batch_num += 1
+                if not items:
+                    continue
+
             chunk: list[dict] = []
             for it in items:
                 candidate = chunk + [it]

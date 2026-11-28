@@ -612,7 +612,7 @@ sciCols.layoutSizingVertical = "HUG";
 addKeyValCard(sciCols, "Morphometric: Veideristninger vs Jordbruksristninger", DATA.morpho_rows, 618);
 addKeyValCard(sciCols, "Regional Diversity, Coverage & Limitations", DATA.regional_sci_rows, 618);
 
-section.resize(1400, Math.ceil(root.height));
+section.resizeWithoutConstraints(1400, Math.ceil(root.height));
 return {
   success: true,
   sectionId: section.id,
@@ -669,7 +669,7 @@ grid.resize(1304, 100);
 grid.layoutSizingHorizontal = "FIXED";
 grid.layoutSizingVertical = "HUG";
 
-section.resize(1400, Math.ceil(root.height));
+section.resizeWithoutConstraints(1400, Math.ceil(root.height));
 return {
   success: true,
   sectionId: section.id,
@@ -812,7 +812,7 @@ for (const s of SPECS) {
   importedSummary.push({ figure_id: s.figure_id, svgNodeId: svgNode.id, layers: layerNames });
 }
 
-section.resize(1400, Math.ceil(root.height));
+section.resizeWithoutConstraints(1400, Math.ceil(root.height));
 return {
   success: true,
   imported: importedSummary,
@@ -897,7 +897,7 @@ for (const d of DATA.dirs) {
   });
 }
 
-section.resize(1400, Math.ceil(root.height));
+section.resizeWithoutConstraints(1400, Math.ceil(root.height));
 return {
   success: true,
   sectionId: section.id,
@@ -937,7 +937,7 @@ midRow.layoutSizingVertical = "HUG";
 addKeyValCard(midRow, "Dating Methods (9000 BCE–500 CE)", DATA.dating_rows, 642, ["CHRONOLOGY ENGINE", "ochre", "ochreTint"]);
 addKeyValCard(midRow, "Nordic Sites, Parquet & Explorer Splits", DATA.dataset_rows, 642, ["HUGGING FACE READY", "pine", "pineTint"]);
 
-section.resize(1400, Math.ceil(root.height));
+section.resizeWithoutConstraints(1400, Math.ceil(root.height));
 return {
   success: true,
   sectionId: section.id,

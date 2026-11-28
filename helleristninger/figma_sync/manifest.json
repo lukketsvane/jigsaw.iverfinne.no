@@ -10,28 +10,28 @@
   "scripts": [
     {
       "file": "01_overview.js",
-      "chars": 15499,
-      "bytes_utf8": 15503
+      "chars": 15517,
+      "bytes_utf8": 15521
     },
     {
       "file": "02a_specimens_shell.js",
-      "chars": 12204,
-      "bytes_utf8": 12210
+      "chars": 12222,
+      "bytes_utf8": 12228
     },
     {
       "file": "02b_specimens_batch1.js",
-      "chars": 40064,
-      "bytes_utf8": 40067
+      "chars": 40082,
+      "bytes_utf8": 40085
     },
     {
       "file": "03_puzzle750.js",
-      "chars": 16278,
-      "bytes_utf8": 16282
+      "chars": 16296,
+      "bytes_utf8": 16300
     },
     {
       "file": "04_chronology_dataset.js",
-      "chars": 13882,
-      "bytes_utf8": 13888
+      "chars": 13900,
+      "bytes_utf8": 13906
     }
   ]
 }

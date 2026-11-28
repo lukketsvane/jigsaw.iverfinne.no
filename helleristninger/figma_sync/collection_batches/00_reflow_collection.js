@@ -74,7 +74,7 @@ const otherChildren = section42_17.children
   .map(c => ({ id: c.id, name: c.name, type: c.type, x: c.x, y: c.y, w: c.width, h: c.height }));
 
 const newH = Math.max(13182, Math.ceil(maxLaneBottom + 200));
-section42_17.resize(7927, newH);
+section42_17.resizeWithoutConstraints(7927, newH);
 mutatedNodeIds.push(section42_17.id);
 
 // Move any existing editorial sections cleanly to x >= 8000

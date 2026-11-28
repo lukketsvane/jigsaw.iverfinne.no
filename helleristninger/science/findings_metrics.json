@@ -1,7 +1,7 @@
 {
   "release": "v2026.W48",
   "reproducibility": {
-    "generated_utc": "2026-11-28T14:45:57Z",
+    "generated_utc": "2026-11-28T15:06:52Z",
     "random_seed": 42,
     "n_bootstrap": 2000,
     "python_version": "3.11.9",
