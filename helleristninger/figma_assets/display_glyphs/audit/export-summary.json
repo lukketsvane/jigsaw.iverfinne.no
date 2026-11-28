@@ -1,0 +1,32 @@
+{
+  "total_svg": 4005,
+  "categories": {
+    "animals": 524,
+    "human": 512,
+    "symbols": 82,
+    "unclassified": 1919,
+    "vessels": 968
+  },
+  "orientation_corrections": 115,
+  "geometry_repairs": 471,
+  "source_detail_repairs": 458,
+  "topology_repairs": 13,
+  "unique_changed": 565,
+  "detached_marks_removed": 186,
+  "annotation_review": 6,
+  "non_simple_subpath_glyphs": 0,
+  "non_simple_repaired_glyphs": 0,
+  "live_verification": "passed",
+  "verified_live_figma_vectors": 4005,
+  "ordered_path_mismatches": 0,
+  "new_component_overlaps": 0,
+  "invalid_svg_xml": 0,
+  "component_counts": {
+    "animals": 524,
+    "human": 512,
+    "symbols": 82,
+    "unclassified": 1919,
+    "vessels": 968
+  },
+  "verified_at_utc": "2026-11-28T20:41:59.165841+00:00"
+}
