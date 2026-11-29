@@ -875,11 +875,13 @@ def resolve_chronology(
         if rule.period_filter and period_val != rule.period_filter:
             continue
         if re.search(rule.pattern, search_blob, re.IGNORECASE):
-            # Guard country if explicitly known and conflicting (unless mixed Nordic archive)
-            if rule.country and country_val and country_val not in (rule.country, "NORDIC", "INTL"):
-                # Allow Kivik / Skåne objects in Danish Nationalmuseet collections
-                if not (rule.rule_id == "kivik_bredaror_14c" and country_val == "SE"):
-                    continue
+            # Guard country if explicitly known and conflicting (unless mixed Nordic/Intl archive)
+            if rule.country and country_val and country_val not in ("NORDIC", "INTL"):
+                allowed_countries = {c.strip() for c in rule.country.split(",") if c.strip()}
+                if country_val not in allowed_countries:
+                    # Allow Kivik / Skåne objects in Danish Nationalmuseet collections
+                    if not (rule.rule_id == "kivik_bredaror_14c" and country_val == "SE"):
+                        continue
             return _make_result(
                 date_from_year=rule.date_from_year,
                 date_to_year=rule.date_to_year,

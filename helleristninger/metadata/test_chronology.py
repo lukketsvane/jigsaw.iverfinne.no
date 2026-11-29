@@ -188,3 +188,41 @@ def test_vingen_subpanels_and_askeladden_raw_dating() -> None:
     assert ask_ba["dating_method"] == "composite_archival"
     assert ask_ba["date_from_year"] == -1800
     assert ask_ba["date_to_year"] == 500
+
+
+def test_global_chronology_rules_and_no_fabricated_14c() -> None:
+    cases = [
+        ("Naquane, Valcamonica", "Lombardy", "IT", "typological_stylistic", "Anati 1976"),
+        ("Vallée des Merveilles, Mont Bégo", "Alpes-Maritimes", "FR", "typological_stylistic", "de Lumley 1995"),
+        ("Canada do Inferno, Foz Côa", "Guarda", "PT", "stratigraphic", "Zilhão 1997"),
+        ("Campo Lameiro", "Galicia", "ES", "typological_stylistic", "Bradley 1997"),
+        ("Achnabreck, Kilmartin", "Argyll", "GB", "typological_stylistic", "Bradley 1997"),
+        ("Newgrange, Brú na Bóinne", "Meath", "IE", "stratigraphic", "Eogan 1986"),
+        ("Gobustan, Boyukdash", "Absheron", "AZ", "stratigraphic", "Farajova 2011"),
+        ("Tamgaly", "Almaty", "KZ", "typological_stylistic", "Rogozhinsky 2011"),
+        ("Kalbak-Tash", "Altai", "RU", "typological_stylistic", "Devlet & Devlet 2005"),
+        ("Newspaper Rock", "Utah", "US", "typological_stylistic", "Schaafsma 1980"),
+        ("Little Petroglyph Canyon, Coso Range", "California", "US", "typological_stylistic", "Whitley 2000"),
+        ("Pu'u Loa", "Hawaii", "US", "typological_stylistic", "Lee & Stasack 1999"),
+        ("Mallery Plate X, Dighton Rock", "Massachusetts", "US", "composite_archival", "Mallery 1893"),
+        ("Toro Muerto", "Arequipa", "PE", "typological_stylistic", "Guffroy 1999"),
+        ("Chug-Chug", "Atacama", "CL", "typological_stylistic", "Briones 2006"),
+        ("Toca do Boqueirão, Serra da Capivara", "Piauí", "BR", "stratigraphic", "Guidon 1986"),
+        ("Tassili n'Ajjer", "Sahara", "DZ", "typological_stylistic", "Le Quellec 2004"),
+        ("Twyfelfontein", "Kunene", "NA", "typological_stylistic", "Kinahan 2011"),
+        ("Jubbah", "Ha'il", "SA", "typological_stylistic", "Guagnin et al. 2017"),
+        ("Bangudae, Daegok-ri", "Ulsan", "KR", "typological_stylistic", "Lee & Robineau 2004"),
+        ("Bhimbetka", "Madhya Pradesh", "IN", "stratigraphic", "Misra 1985"),
+        ("Murujuga, Burrup Peninsula", "Pilbara", "AU", "typological_stylistic", "Mulvaney 2013"),
+        ("Orongo, Rapa Nui", "Easter Island", "CL", "typological_stylistic", "Lee 1992"),
+    ]
+    for site, region, country, expected_method, expected_cite in cases:
+        res = resolve_chronology(site=site, region=region, country=country)
+        assert res["dating_method"] == expected_method, f"Mismatch for {site}: {res}"
+        assert res["dating_method"] != "radiocarbon_14c"
+        assert res["radiocarbon_refs"] == []
+        assert expected_cite in res["dating_citation"]
+        assert res["date_from_year"] is not None
+        assert res["date_to_year"] is not None
+        assert res["date_from_year"] <= res["date_to_year"]
+        assert res["dating_method"] in VALID_DATING_METHODS

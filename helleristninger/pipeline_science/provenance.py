@@ -537,7 +537,8 @@ def classify_core_region(record: Dict[str, Any]) -> str:
     country = str(record.get("country") or "").strip().upper()
 
     # Preserve existing 7 Nordic classifications first (never shift existing Nordic records).
-    if any(t in blob for t in ("alta", "hjemmeluft", "kåfjord", "kafjord", "amtmannsnes", "bergbukten", "ole pedersen", "jiepmaluokta", "storsteinen", "apanes", "transfarelv", "bossekop")):
+    # Guard "alta" against non-Alta words like "Altai", "Altamira", "basalt", "Malta".
+    if re.search(r"(?:^|[^a-z])alta(?:[^a-z]|$)", blob) or any(t in blob for t in ("hjemmeluft", "kåfjord", "kafjord", "amtmannsnes", "bergbukten", "ole pedersen", "jiepmaluokta", "storsteinen", "apanes", "transfarelv", "bossekop")):
         return "alta"
     if any(t in blob for t in ("østfold", "ostfold", "begby", "solberg", "kalnes", "skjeberg", "fredrikstad", "sarpsborg", "halden", "bjørnstad", "hornes", "hafslund", "gunnarstorp", "borge")):
         return "ostfold"
@@ -547,17 +548,17 @@ def classify_core_region(record: Dict[str, Any]) -> str:
         return "namforsen"
     if any(t in blob for t in ("vingen", "vingelva", "vehammaren", "vingeneset", "bremanger")):
         return "vingen"
-    if any(t in blob for t in ("trøndelag", "trondelag", "bardal", "bøla", "bola", "steinmohaugen", "hegra", "leirfall", "stykket", "evenhus", "holtås", "stjørdal", "steinkjer", "levanger", "verdal")):
+    if re.search(r"(?:^|[^a-z])b[øo]la(?:[^a-z]|$)", blob) or any(t in blob for t in ("trøndelag", "trondelag", "bardal", "steinmohaugen", "hegra", "leirfall", "stykket", "evenhus", "holtås", "stjørdal", "steinkjer", "levanger", "verdal")):
         return "trondelag"
 
     # Global macro-regions: explicit site/region keywords first (supports mixed archives like SHFA).
     if any(t in blob for t in ("karelia_white_sea", "onega", "besov nos", "zalavruga", "kanozero", "white sea", "belomorsk", "karelia", "karjala", "peri nos")) or re.search(r"\bvyg\b", blob):
         return "karelia_white_sea"
-    if any(t in blob for t in ("alpine_europe", "valcamonica", "val camonica", "capo di ponte", "naquane", "foppe di nadro", "cemmo", "luine", "seradina", "bedolina", "paspardo", "mont bego", "mont bégo", "monte bego", "valle delle meraviglie", "vallée des merveilles", "vallee des merveilles", "fontanalba", "totes gebirge", "carschenna")):
+    if any(t in blob for t in ("alpine_europe", "valcamonica", "val camonica", "capo di ponte", "naquane", "foppe di nadro", "cemmo", "luine", "seradina", "bedolina", "paspardo", "campanine", "bagnolo", "mont bego", "mont bégo", "monte bego", "valle delle meraviglie", "vallée des merveilles", "vallee des merveilles", "fontanalba", "totes gebirge", "carschenna")):
         return "alpine_europe"
     if any(t in blob for t in ("atlantic_europe", "ilkley moor", "rombalds moor", "kilmartin", "achnabreck", "cairnbaan", "knowth", "newgrange", "dowth", "brú na bóinne", "bru na boinne", "loughcrew", "northumberland", "fowberry", "routing linn", "ballochmyle", "cup and ring", "cup-and-ring")):
         return "atlantic_europe"
-    if any(t in blob for t in ("iberian_peninsula", "foz côa", "foz coa", "fôz côa", "vale do côa", "vale do coa", "siega verde", "campo lameiro", "mogor", "tourón", "touron", "monte tetón", "monte teton", "altamira", "el castillo", "tito bustillo", "la pasiega", "cueva de la pileta", "galicia", "cantabria", "asturias", "iberia", "iberian")):
+    if any(t in blob for t in ("iberian_peninsula", "foz côa", "foz coa", "fôz côa", "vale do côa", "vale do coa", "siega verde", "campo lameiro", "mogor", "tourón", "touron", "monte tetón", "monte teton", "altamira", "el castillo", "tito bustillo", "la pasiega", "cueva de la pileta", "galicia", "cantabria", "asturias", "extremadura", "sierra morena", "iberia", "iberian")):
         return "iberian_peninsula"
     if any(t in blob for t in ("caucasus_central_asia", "gobustan", "qobustan", "gemigaya", "tamgaly", "tanbaly", "sarmishsay", "saimaluu-tash", "saimaluu tash", "saymaly-tash", "cholpon-ata", "ughtasar", "syunik", "azerbaijan", "kazakhstan", "kyrgyzstan", "uzbekistan", "armenia", "georgia")):
         return "caucasus_central_asia"
@@ -568,7 +569,7 @@ def classify_core_region(record: Dict[str, Any]) -> str:
         return "asia_oceania"
     if any(t in blob for t in ("north_america", "newspaper rock", "chaco", "fremont", "barrier canyon", "sego canyon", "petroglyph national monument", "three rivers", "coso range", "little petroglyph", "blythe intaglios", "chumash", "peterborough petroglyphs", "writing-on-stone", "aisinai'pi", "áisínai'pi", "kejimkujik", "jeffers", "pipestone", "mallery", "pu'u loa", "puu loa", "puako", "waikoloa", "caguana", "tibes", "hawaii", "utah", "arizona", "new mexico", "california", "nevada", "colorado", "baja california")):
         return "north_america"
-    if any(t in blob for t in ("south_america", "toro muerto", "majes", "serra da capivara", "pedra furada", "atacama", "chug-chug", "chug chug", "cerros pintados", "pintados", "cueva de las manos", "quebrada de humahuaca", "chiribiquete", "guaviare", "pedra do ingá", "pedra do inga", "valle del encanto", "el médano", "el medano", "miculla", "peru", "chile", "brazil", "argentina", "colombia", "bolivia")):
+    if re.search(r"\bmajes\b", blob) or any(t in blob for t in ("south_america", "toro muerto", "serra da capivara", "pedra furada", "atacama", "chug-chug", "chug chug", "cerros pintados", "pintados", "cueva de las manos", "quebrada de humahuaca", "chiribiquete", "guaviare", "pedra do ingá", "pedra do inga", "valle del encanto", "el médano", "el medano", "miculla", "peru", "chile", "brazil", "argentina", "colombia", "bolivia")):
         return "south_america"
     if any(t in blob for t in ("africa_sahara", "tassili", "tadrart", "acacus", "messak", "fezzan", "tibesti", "ennedi", "djado", "dabous", "twyfelfontein", "brandberg", "apollo 11", "drakensberg", "ukhalamba", "matobo", "tsodilo", "kondoa", "nyero", "oukaimeden", "yagour", "wadi mathendous", "sahara", "saharan", "namibia", "libya", "algeria", "niger", "chad", "morocco", "south africa", "botswana", "zimbabwe", "tanzania")):
         return "africa_sahara"

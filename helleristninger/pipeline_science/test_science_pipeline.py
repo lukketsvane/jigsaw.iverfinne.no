@@ -478,6 +478,7 @@ def test_classify_motif_scientific_explicit_nordic_terms_and_no_false_positives(
     )
     assert (fam, cls) == ("scene_or_unclassified", "unclassified_motif")
 
+
     # 2. Modern vegetation phrase ('grown with trees and grass') must NOT trigger tree
     fam, cls, _ = classify_motif_scientific(
         {
@@ -489,6 +490,7 @@ def test_classify_motif_scientific_explicit_nordic_terms_and_no_false_positives(
         num_extracted_from_source=1,
     )
     assert (fam, cls) == ("scene_or_unclassified", "unclassified_motif")
+
 
     # 3. Cupmarks-only and generic multi-motif panels without figure-level match must NOT guess
     fam, cls, _ = classify_motif_scientific(
@@ -502,6 +504,7 @@ def test_classify_motif_scientific_explicit_nordic_terms_and_no_false_positives(
     )
     assert (fam, cls) == ("scene_or_unclassified", "unclassified_motif")
 
+
     fam, cls, _ = classify_motif_scientific(
         {
             "source_archive": "unimus",
@@ -514,5 +517,70 @@ def test_classify_motif_scientific_explicit_nordic_terms_and_no_false_positives(
         shape_metrics={"aspect_ratio": 1.0, "solidity": 0.4, "circularity": 0.3},
     )
     assert (fam, cls) == ("scene_or_unclassified", "unclassified_motif")
+
+
+def test_global_core_regions_schema_and_country_preservation(tmp_path: Path) -> None:
+    from .run_science import load_verified_source_records
+    from .schema import SCIENTIFIC_RECORD_SCHEMA
+
+    expected_macros = {
+        "alta",
+        "ostfold",
+        "bohuslan_tanum",
+        "namforsen",
+        "vingen",
+        "trondelag",
+        "other",
+        "karelia_white_sea",
+        "alpine_europe",
+        "atlantic_europe",
+        "iberian_peninsula",
+        "caucasus_central_asia",
+        "siberia_altai",
+        "north_america",
+        "south_america",
+        "africa_sahara",
+        "middle_east",
+        "asia_oceania",
+    }
+    assert expected_macros.issubset(set(SCIENTIFIC_RECORD_SCHEMA["properties"]["core_region"]["enum"]))
+
+    assert classify_core_region({"site": "Madsebakke", "region": "Bornholm", "country": "DK"}) == "other"
+    assert classify_core_region({"site": "Zalavruga", "region": "Karelia", "country": "RU"}) == "karelia_white_sea"
+    assert classify_core_region({"site": "Naquane, Valcamonica", "country": "IT"}) == "alpine_europe"
+    assert classify_core_region({"site": "Achnabreck, Kilmartin", "country": "GB"}) == "atlantic_europe"
+    assert classify_core_region({"site": "Canada do Inferno, Foz Côa", "country": "PT"}) == "iberian_peninsula"
+    assert classify_core_region({"site": "Gobustan", "country": "AZ"}) == "caucasus_central_asia"
+    assert classify_core_region({"site": "Kalbak-Tash", "region": "Altai", "country": "RU"}) == "siberia_altai"
+    assert classify_core_region({"site": "Pu'u Loa", "region": "Hawaii", "country": "US"}) == "north_america"
+    assert classify_core_region({"site": "Toro Muerto", "region": "Arequipa", "country": "PE"}) == "south_america"
+    assert classify_core_region({"site": "Tassili n'Ajjer", "country": "DZ"}) == "africa_sahara"
+    assert classify_core_region({"site": "Jubbah", "country": "SA"}) == "middle_east"
+    assert classify_core_region({"site": "Bangudae", "country": "KR"}) == "asia_oceania"
+    assert classify_core_region({"site": "Orongo, Rapa Nui", "country": "CL"}) == "asia_oceania"
+
+    manifest = tmp_path / "manifest.jsonl"
+    rows = []
+    for idx, country_in in enumerate(["it", "PE", "za", "NORDIC", "INTL", "", "GLOBAL_BAD"]):
+        img_path = tmp_path / f"fig_{idx}.png"
+        Image.new("L", (16, 16), color=255 - idx).save(img_path)
+        sha = hashlib.sha256(img_path.read_bytes()).hexdigest()
+        rows.append(
+            json.dumps(
+                {
+                    "source_id": f"src_{idx}",
+                    "media_type": "bw_tracing",
+                    "raw_path": img_path.name,
+                    "sha256": sha,
+                    "licence": "CC BY 4.0",
+                    "country": country_in,
+                }
+            )
+        )
+    manifest.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    accepted, report = load_verified_source_records([manifest], tmp_path)
+    assert report["manifest_issues_count"] == 0
+    assert [r["country"] for r in accepted] == ["IT", "PE", "ZA", "NORDIC", "INTL", "NORDIC", "INTL"]
+
 
 
