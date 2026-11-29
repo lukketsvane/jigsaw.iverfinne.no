@@ -1,0 +1,82 @@
+{
+  "stats": {
+    "clipped_or_adjacent_ink": 58,
+    "plates_traced": 14,
+    "render_iou_low": 12,
+    "threshold_agreement_low": 1,
+    "vector_fidelity_low": 73
+  },
+  "source_rows": [
+    {
+      "index": 17,
+      "source_id": "ia_122921266_sudamerikanische_felszeichnungen_n102",
+      "candidates": 4
+    },
+    {
+      "index": 20,
+      "source_id": "ia_122921266_sudamerikanische_felszeichnungen_n105",
+      "candidates": 5
+    },
+    {
+      "index": 23,
+      "source_id": "ia_122921266_sudamerikanische_felszeichnungen_n108",
+      "candidates": 0
+    },
+    {
+      "index": 24,
+      "source_id": "ia_122921266_sudamerikanische_felszeichnungen_n109",
+      "candidates": 1
+    },
+    {
+      "index": 27,
+      "source_id": "ia_122921266_sudamerikanische_felszeichnungen_n111",
+      "candidates": 7
+    },
+    {
+      "index": 28,
+      "source_id": "ia_122921266_sudamerikanische_felszeichnungen_n112",
+      "candidates": 8
+    },
+    {
+      "index": 30,
+      "source_id": "ia_122921266_sudamerikanische_felszeichnungen_n114",
+      "candidates": 5
+    },
+    {
+      "index": 31,
+      "source_id": "ia_122921266_sudamerikanische_felszeichnungen_n115",
+      "candidates": 12
+    },
+    {
+      "index": 33,
+      "source_id": "ia_122921266_sudamerikanische_felszeichnungen_n118",
+      "candidates": 2
+    },
+    {
+      "index": 36,
+      "source_id": "ia_122921266_sudamerikanische_felszeichnungen_n120",
+      "candidates": 5
+    },
+    {
+      "index": 40,
+      "source_id": "ia_122921266_sudamerikanische_felszeichnungen_n124",
+      "candidates": 3
+    },
+    {
+      "index": 41,
+      "source_id": "ia_122921266_sudamerikanische_felszeichnungen_n125",
+      "candidates": 2
+    },
+    {
+      "index": 115,
+      "source_id": "wikimedia_306145",
+      "candidates": 9
+    },
+    {
+      "index": 116,
+      "source_id": "wikimedia_36309869",
+      "candidates": 13
+    }
+  ],
+  "candidate_count": 76
+}
