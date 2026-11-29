@@ -1,0 +1,618 @@
+{
+  "total_candidates": 1068,
+  "reviewed_numbers": [
+    1,
+    2,
+    4,
+    6,
+    18,
+    49,
+    58,
+    134,
+    156,
+    169,
+    186,
+    198,
+    239,
+    255,
+    256,
+    291,
+    300,
+    308,
+    376,
+    387,
+    388,
+    398,
+    431,
+    436,
+    438,
+    445,
+    447,
+    450,
+    473,
+    490,
+    491,
+    492,
+    541,
+    561,
+    598,
+    599,
+    605,
+    606,
+    627,
+    649,
+    651,
+    656,
+    676,
+    683,
+    779,
+    817,
+    820,
+    830,
+    833,
+    852,
+    860,
+    865,
+    867,
+    868,
+    871,
+    896,
+    897,
+    909,
+    910,
+    913,
+    919,
+    934,
+    939,
+    940,
+    949,
+    959,
+    964,
+    965,
+    985,
+    1002,
+    1047,
+    1049,
+    1064,
+    1065,
+    1066,
+    1067
+  ],
+  "accepted": 75,
+  "decisions": [
+    {
+      "number": 1,
+      "figure_id": "hr_eead9518e8f0_000_r2",
+      "decision": "approved",
+      "max_iou": 0.5109,
+      "nearest": "helleristning_00984"
+    },
+    {
+      "number": 2,
+      "figure_id": "hr_2b7093d1dfc8_000_r2",
+      "decision": "approved",
+      "max_iou": 0.6108,
+      "nearest": "helleristning_01649"
+    },
+    {
+      "number": 4,
+      "figure_id": "hr_a71eb66aa19c_000_r2",
+      "decision": "approved",
+      "max_iou": 0.3812,
+      "nearest": "hr_c41ffd4bc716_007"
+    },
+    {
+      "number": 6,
+      "figure_id": "hr_93ae00d70f4c_000_r2",
+      "decision": "approved",
+      "max_iou": 0.4139,
+      "nearest": "hr_87b37022b62a_003"
+    },
+    {
+      "number": 18,
+      "figure_id": "hr_66653548cdfb_001_r2",
+      "decision": "approved",
+      "max_iou": 0.39,
+      "nearest": "helleristning_00317"
+    },
+    {
+      "number": 49,
+      "figure_id": "hr_03b8cadc9692_000_r2",
+      "decision": "approved",
+      "max_iou": 0.3501,
+      "nearest": "helleristning_01421"
+    },
+    {
+      "number": 58,
+      "figure_id": "hr_d72f5839a092_000_r2",
+      "decision": "approved",
+      "max_iou": 0.4722,
+      "nearest": "hr_8e9665770efa_017"
+    },
+    {
+      "number": 134,
+      "figure_id": "hr_f76e70c36e92_001_r2",
+      "decision": "approved",
+      "max_iou": 0.3097,
+      "nearest": "helleristning_00342"
+    },
+    {
+      "number": 156,
+      "figure_id": "hr_041f4e7ff0e0_000_r2",
+      "decision": "approved",
+      "max_iou": 0.4898,
+      "nearest": "hr_250a82da863c_000"
+    },
+    {
+      "number": 169,
+      "figure_id": "hr_23d7803378d2_000_r2",
+      "decision": "approved",
+      "max_iou": 0.4745,
+      "nearest": "hr_c734ce9946fb_005"
+    },
+    {
+      "number": 186,
+      "figure_id": "hr_ade43daa81e2_000_r2",
+      "decision": "approved",
+      "max_iou": 0.3439,
+      "nearest": "hr_fb6fc1e9a679_005"
+    },
+    {
+      "number": 198,
+      "figure_id": "hr_e687fc9dc38f_000_r2",
+      "decision": "approved",
+      "max_iou": 0.3537,
+      "nearest": "helleristning_00302"
+    },
+    {
+      "number": 239,
+      "figure_id": "hr_103fa97db118_001_r2",
+      "decision": "approved",
+      "max_iou": 0.2927,
+      "nearest": "hr_7cbc3ac9bac7_010"
+    },
+    {
+      "number": 255,
+      "figure_id": "hr_35939ef76728_002_r2",
+      "decision": "approved",
+      "max_iou": 0.4902,
+      "nearest": "helleristning_00398"
+    },
+    {
+      "number": 256,
+      "figure_id": "hr_ed5d8bca233c_000_r2",
+      "decision": "approved",
+      "max_iou": 0.4043,
+      "nearest": "hr_bfb6152af703_000"
+    },
+    {
+      "number": 291,
+      "figure_id": "hr_6530efb20448_003_r2",
+      "decision": "approved",
+      "max_iou": 0.2604,
+      "nearest": "helleristning_01482"
+    },
+    {
+      "number": 300,
+      "figure_id": "hr_398cd46ec853_000_r2",
+      "decision": "approved",
+      "max_iou": 0.3441,
+      "nearest": "hr_e9679fa46053_004"
+    },
+    {
+      "number": 308,
+      "figure_id": "hr_2196a049aad5_002_r2",
+      "decision": "approved",
+      "max_iou": 0.3871,
+      "nearest": "helleristning_01263"
+    },
+    {
+      "number": 376,
+      "figure_id": "hr_fd11a29b932f_011_r2",
+      "decision": "approved",
+      "max_iou": 0.3702,
+      "nearest": "hr_f986c410fea2_004"
+    },
+    {
+      "number": 387,
+      "figure_id": "hr_68d5edbfdc09_001_r2",
+      "decision": "approved",
+      "max_iou": 0.3855,
+      "nearest": "hr_ec8df6803b34_002"
+    },
+    {
+      "number": 388,
+      "figure_id": "hr_68d5edbfdc09_000_r2",
+      "decision": "approved",
+      "max_iou": 0.281,
+      "nearest": "hr_bd5c1ee15618_cp_263_183"
+    },
+    {
+      "number": 398,
+      "figure_id": "hr_9a4f2de542c8_000_r2",
+      "decision": "approved",
+      "max_iou": 0.3801,
+      "nearest": "hr_92ebebbc0838_014"
+    },
+    {
+      "number": 431,
+      "figure_id": "hr_856da8fb0b19_004_r2",
+      "decision": "approved",
+      "max_iou": 0.189,
+      "nearest": "hr_cf6800bd2b8b_018"
+    },
+    {
+      "number": 436,
+      "figure_id": "hr_35600df7a8e2_000_r2",
+      "decision": "approved",
+      "max_iou": 0.4545,
+      "nearest": "helleristning_01650"
+    },
+    {
+      "number": 438,
+      "figure_id": "hr_b61aaebae2c5_008_r2",
+      "decision": "approved",
+      "max_iou": 0.4402,
+      "nearest": "hr_5d5f641100df_003"
+    },
+    {
+      "number": 445,
+      "figure_id": "hr_2d2b300e0346_000_r2",
+      "decision": "approved",
+      "max_iou": 0.4203,
+      "nearest": "helleristning_00375"
+    },
+    {
+      "number": 447,
+      "figure_id": "hr_36c74935ea89_000_r2",
+      "decision": "approved",
+      "max_iou": 0.3704,
+      "nearest": "hr_81d9553d031d_014"
+    },
+    {
+      "number": 450,
+      "figure_id": "hr_1f87fae7545c_000_r2",
+      "decision": "approved",
+      "max_iou": 0.2388,
+      "nearest": "helleristning_00962"
+    },
+    {
+      "number": 473,
+      "figure_id": "hr_17ca06b74b4f_001_r2",
+      "decision": "approved",
+      "max_iou": 0.3613,
+      "nearest": "helleristning_01493"
+    },
+    {
+      "number": 490,
+      "figure_id": "hr_57ff4b1a4066_000_r2",
+      "decision": "approved",
+      "max_iou": 0.5935,
+      "nearest": "helleristning_00967"
+    },
+    {
+      "number": 491,
+      "figure_id": "hr_bb10110dea67_000_r2",
+      "decision": "approved",
+      "max_iou": 0.5557,
+      "nearest": "hr_8ad51af48f07_005"
+    },
+    {
+      "number": 492,
+      "figure_id": "hr_bb10110dea67_001_r2",
+      "decision": "approved",
+      "max_iou": 0.5176,
+      "nearest": "helleristning_01649"
+    },
+    {
+      "number": 541,
+      "figure_id": "hr_bd9d3cf18efa_000_r2",
+      "decision": "near_duplicate",
+      "max_iou": 0.9029,
+      "nearest": "helleristning_00179"
+    },
+    {
+      "number": 561,
+      "figure_id": "hr_67fa367676f4_000_r2",
+      "decision": "approved",
+      "max_iou": 0.4936,
+      "nearest": "hr_9c63188d98b1_000"
+    },
+    {
+      "number": 598,
+      "figure_id": "hr_b68f45632cf7_003_r2",
+      "decision": "approved",
+      "max_iou": 0.3696,
+      "nearest": "helleristning_00844"
+    },
+    {
+      "number": 599,
+      "figure_id": "hr_3ec1d89cd42a_003_r2",
+      "decision": "approved",
+      "max_iou": 0.3921,
+      "nearest": "hr_564c2a320ef8_002"
+    },
+    {
+      "number": 605,
+      "figure_id": "hr_5df7c04b604b_003_r2",
+      "decision": "approved",
+      "max_iou": 0.6179,
+      "nearest": "hr_6db2290e6d10_003"
+    },
+    {
+      "number": 606,
+      "figure_id": "hr_fc118af9cf95_000_r2",
+      "decision": "approved",
+      "max_iou": 0.3988,
+      "nearest": "hr_c734ce9946fb_003"
+    },
+    {
+      "number": 627,
+      "figure_id": "hr_1b8b5070e4bb_000_r2",
+      "decision": "approved",
+      "max_iou": 0.3232,
+      "nearest": "helleristning_00138"
+    },
+    {
+      "number": 649,
+      "figure_id": "hr_592a30c63908_000_r2",
+      "decision": "approved",
+      "max_iou": 0.3277,
+      "nearest": "hr_520958d1049b_001"
+    },
+    {
+      "number": 651,
+      "figure_id": "hr_bb3513dd8deb_000_r2",
+      "decision": "approved",
+      "max_iou": 0.4032,
+      "nearest": "hr_bb10110dea67_000_r2"
+    },
+    {
+      "number": 656,
+      "figure_id": "hr_a4f23fd75f37_001_r2",
+      "decision": "approved",
+      "max_iou": 0.3961,
+      "nearest": "hr_0eda8f982e4d_001"
+    },
+    {
+      "number": 676,
+      "figure_id": "hr_6d1e6df59815_000_r2",
+      "decision": "approved",
+      "max_iou": 0.242,
+      "nearest": "hr_01b0c8025ad1_003"
+    },
+    {
+      "number": 683,
+      "figure_id": "hr_e8548d40d888_000_r2",
+      "decision": "approved",
+      "max_iou": 0.3376,
+      "nearest": "helleristning_00146"
+    },
+    {
+      "number": 779,
+      "figure_id": "hr_ce48ccd387ad_001_r2",
+      "decision": "approved",
+      "max_iou": 0.2758,
+      "nearest": "hr_9249ea363b4a_cp_930_106"
+    },
+    {
+      "number": 817,
+      "figure_id": "hr_6dece25794b7_001_r2",
+      "decision": "approved",
+      "max_iou": 0.4591,
+      "nearest": "hr_ff3257d19414_010"
+    },
+    {
+      "number": 820,
+      "figure_id": "hr_6ed5930b7b4d_003_r2",
+      "decision": "approved",
+      "max_iou": 0.6377,
+      "nearest": "helleristning_00454"
+    },
+    {
+      "number": 830,
+      "figure_id": "hr_67ccde9c6ad1_000_r2",
+      "decision": "approved",
+      "max_iou": 0.3744,
+      "nearest": "hr_a4e6e928cc14_010"
+    },
+    {
+      "number": 833,
+      "figure_id": "hr_43e75c52a533_000_r2",
+      "decision": "approved",
+      "max_iou": 0.5334,
+      "nearest": "hr_8998172bb479_019"
+    },
+    {
+      "number": 852,
+      "figure_id": "hr_e0fd6739bcb9_021_r2",
+      "decision": "approved",
+      "max_iou": 0.465,
+      "nearest": "helleristning_01594"
+    },
+    {
+      "number": 860,
+      "figure_id": "hr_994c68398b4e_002_r2",
+      "decision": "approved",
+      "max_iou": 0.5605,
+      "nearest": "helleristning_01507"
+    },
+    {
+      "number": 865,
+      "figure_id": "hr_79307613fc62_003_r2",
+      "decision": "approved",
+      "max_iou": 0.5421,
+      "nearest": "hr_530ba98b37d3_016"
+    },
+    {
+      "number": 867,
+      "figure_id": "hr_8e9665770efa_005_r2",
+      "decision": "approved",
+      "max_iou": 0.8289,
+      "nearest": "helleristning_01277"
+    },
+    {
+      "number": 868,
+      "figure_id": "hr_8e9665770efa_002_r2",
+      "decision": "approved",
+      "max_iou": 0.5434,
+      "nearest": "helleristning_01547"
+    },
+    {
+      "number": 871,
+      "figure_id": "hr_2ed53a647fe4_002_r2",
+      "decision": "approved",
+      "max_iou": 0.2879,
+      "nearest": "helleristning_01562"
+    },
+    {
+      "number": 896,
+      "figure_id": "hr_b6a8b964c77a_005_r2",
+      "decision": "approved",
+      "max_iou": 0.7078,
+      "nearest": "helleristning_01527"
+    },
+    {
+      "number": 897,
+      "figure_id": "hr_b6a8b964c77a_013_r2",
+      "decision": "approved",
+      "max_iou": 0.3915,
+      "nearest": "helleristning_01551"
+    },
+    {
+      "number": 909,
+      "figure_id": "hr_d06605e66261_010_r2",
+      "decision": "approved",
+      "max_iou": 0.396,
+      "nearest": "helleristning_01502"
+    },
+    {
+      "number": 910,
+      "figure_id": "hr_d06605e66261_001_r2",
+      "decision": "approved",
+      "max_iou": 0.3385,
+      "nearest": "helleristning_01292"
+    },
+    {
+      "number": 913,
+      "figure_id": "hr_258c25372c1f_004_r2",
+      "decision": "approved",
+      "max_iou": 0.5063,
+      "nearest": "helleristning_01643"
+    },
+    {
+      "number": 919,
+      "figure_id": "hr_93231b622958_002_r2",
+      "decision": "approved",
+      "max_iou": 0.6132,
+      "nearest": "helleristning_01578"
+    },
+    {
+      "number": 934,
+      "figure_id": "hr_528c38ce3c74_007_r2",
+      "decision": "approved",
+      "max_iou": 0.4721,
+      "nearest": "hr_0360fa02b53d_000"
+    },
+    {
+      "number": 939,
+      "figure_id": "hr_48739eae5dae_008_r2",
+      "decision": "approved",
+      "max_iou": 0.3722,
+      "nearest": "hr_c41ffd4bc716_007"
+    },
+    {
+      "number": 940,
+      "figure_id": "hr_48739eae5dae_022_r2",
+      "decision": "approved",
+      "max_iou": 0.4545,
+      "nearest": "hr_01e7aeb6bed1_005"
+    },
+    {
+      "number": 949,
+      "figure_id": "hr_9957d67dbccc_004_r2",
+      "decision": "approved",
+      "max_iou": 0.5612,
+      "nearest": "helleristning_01588"
+    },
+    {
+      "number": 959,
+      "figure_id": "hr_9b85df68eea6_003_r2",
+      "decision": "approved",
+      "max_iou": 0.3407,
+      "nearest": "helleristning_01587"
+    },
+    {
+      "number": 964,
+      "figure_id": "hr_5d9e0d2c1f70_000_r2",
+      "decision": "approved",
+      "max_iou": 0.4438,
+      "nearest": "helleristning_01578"
+    },
+    {
+      "number": 965,
+      "figure_id": "hr_671d8a5e0c87_004_r2",
+      "decision": "approved",
+      "max_iou": 0.4133,
+      "nearest": "helleristning_00417"
+    },
+    {
+      "number": 985,
+      "figure_id": "hr_3f1bc44697e1_000_r2",
+      "decision": "approved",
+      "max_iou": 0.5808,
+      "nearest": "hr_8a518556bccb_006"
+    },
+    {
+      "number": 1002,
+      "figure_id": "hr_d781b1800b23_000_r2",
+      "decision": "approved",
+      "max_iou": 0.3561,
+      "nearest": "helleristning_00375"
+    },
+    {
+      "number": 1047,
+      "figure_id": "hr_0c3b5932a509_003_r2",
+      "decision": "approved",
+      "max_iou": 0.346,
+      "nearest": "hr_beeef6a18abe_001"
+    },
+    {
+      "number": 1049,
+      "figure_id": "hr_36b2940339e1_005_r2",
+      "decision": "approved",
+      "max_iou": 0.3028,
+      "nearest": "hr_cd0b68c27861_006"
+    },
+    {
+      "number": 1064,
+      "figure_id": "hr_932eff34ce88_000_r2",
+      "decision": "approved",
+      "max_iou": 0.4383,
+      "nearest": "helleristning_00107"
+    },
+    {
+      "number": 1065,
+      "figure_id": "hr_8de67c3ddd38_001_r2",
+      "decision": "approved",
+      "max_iou": 0.216,
+      "nearest": "hr_5df7c04b604b_003_r2"
+    },
+    {
+      "number": 1066,
+      "figure_id": "hr_205c1aac8fd7_003_r2",
+      "decision": "approved",
+      "max_iou": 0.1407,
+      "nearest": "helleristning_00069"
+    },
+    {
+      "number": 1067,
+      "figure_id": "hr_06d69c33c925_002_r2",
+      "decision": "approved",
+      "max_iou": 0.2654,
+      "nearest": "hr_dbcdd5496b93_003"
+    }
+  ],
+  "excluded_count": 993,
+  "duplicate_iou_threshold": 0.88
+}

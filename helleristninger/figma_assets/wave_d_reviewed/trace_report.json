@@ -1,0 +1,19 @@
+{
+  "queued_crops": 6000,
+  "plates": 1762,
+  "candidate_count": 1068,
+  "stats": {
+    "source_guide_iou_low": 2619,
+    "arrow": 383,
+    "vector_fidelity_low": 485,
+    "nonwhite_background": 195,
+    "clipped_or_tiny": 37,
+    "local_threshold_disagreement": 117,
+    "prior_shape_duplicate": 494,
+    "fill_aspect_gate": 54,
+    "no_supported_ink": 67,
+    "batch_shape_duplicate": 447,
+    "resampled_fidelity_low": 9,
+    "missing_or_invalid_source": 25
+  }
+}
