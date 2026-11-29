@@ -1,0 +1,10 @@
+{
+  "selected": 746,
+  "verified_sources": 539,
+  "stats": {
+    "independent_trace_iou_low": 257,
+    "normalized_geometry_overlap_low": 138,
+    "pass": 351
+  },
+  "passed": 351
+}
